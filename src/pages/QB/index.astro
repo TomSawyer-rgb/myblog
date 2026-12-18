@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Terminal from '../../components/Terminal.astro';
+---
+<BaseLayout
+  title="题库中心 · tomsawyer@blog:~$"
+  description="tomsawyer 的个人期末复习题库与模拟自测系统"
+>
+  <div class="qb-hero">
+    <Terminal title="tomsawyer@blog: ~/QB">
+      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">ls -la ~/QB</span></div>
+      <div class="t-line t-out-accent">drwxr-xr-x  java/   面向对象程序设计（JAVA）期末模拟卷 · 2 套 / 144 题</div>
+    </Terminal>
+  </div>
+
+  <SectionHead cmd="cat ~/QB/README.md" comment="收录科目" />
+
+  <div class="qb-index-list">
+    <a href="/QB/java/" class="qb-index-card">
+      <span class="qb-index-num">01</span>
+      <div class="qb-index-body">
+        <div class="qb-index-top">
+          <h2 class="qb-index-title">《面向对象程序设计（JAVA）》期末模拟试卷</h2>
+          <span class="qb-index-tag">2 套 · 144 题</span>
+        </div>
+        <p class="qb-index-desc">
+          严格复刻期末考试题型分布（20单选 + 30多选 + 5填空 + 15判断 + 2程序 = 72题 / 100分），支持在线作答自动判分、错题筛选、背题模式与进度本地保存。
+        </p>
+        <div class="qb-index-meta">
+          <span>/QB/java</span>
+          <span>卷 A + 卷 B（零重复）</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  .qb-hero {
+    margin-top: 28px;
+  }
+  .qb-index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .qb-index-card {
+    display: flex;
+    gap: 20px;
+    padding: 22px 14px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .qb-index-card:hover {
+    background: rgb(33 196 99 / 4%);
+    border-color: var(--accent);
+  }
+  .qb-index-num {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--num);
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .qb-index-card:hover .qb-index-num {
+    color: var(--ink);
+  }
+  .qb-index-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .qb-index-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .qb-index-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .qb-index-tag {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent-dark);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 1px 8px;
+    white-space: nowrap;
+  }
+  .qb-index-desc {
+    margin: 8px 0 10px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .qb-index-meta {
+    display: flex;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--faint);
+  }
+</style>
