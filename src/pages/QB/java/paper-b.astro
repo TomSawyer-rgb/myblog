@@ -1,0 +1,7 @@
+---
+import ImmersiveExam from '../../../components/qb/ImmersiveExam.astro';
+import { JAVA_PAPERS } from '../../../data/qb/java-papers';
+
+const paperB = JAVA_PAPERS.find((p) => p.id === 'paper-b')!;
+---
+<ImmersiveExam paper={paperB} otherPaperHref="/QB/java/paper-a/" otherPaperLabel="切换模拟卷 A" />

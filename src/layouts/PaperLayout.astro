@@ -1,0 +1,178 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  immersive?: boolean;
+}
+
+const { title, description = '《面向对象程序设计（JAVA）》期末模拟考场与全量复习题库', immersive = false } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 防闪烁：默认清雅浅色纸面，仅在用户主动切换为深色时启用深夜墨卷 -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('qb:theme');
+          document.documentElement.dataset.qbTheme = saved === 'dark' ? 'dark' : 'light';
+        } catch {
+          document.documentElement.dataset.qbTheme = 'light';
+        }
+      })();
+    </script>
+    <title>{title}</title>
+  </head>
+  <body class:list={['qb-body', { 'qb-immersive-body': immersive }]}>
+    <slot />
+    <script>
+      const KEY = 'qb:theme';
+      function getTheme(): 'light' | 'dark' {
+        try {
+          return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light';
+        } catch {
+          return 'light';
+        }
+      }
+      function syncButtons(mode: 'light' | 'dark'): void {
+        document.documentElement.dataset.qbTheme = mode;
+        document.querySelectorAll<HTMLButtonElement>('[data-qb-theme-toggle]').forEach((btn) => {
+          btn.textContent = mode === 'dark' ? '浅色纸面' : '深夜墨卷';
+          btn.setAttribute('aria-label', mode === 'dark' ? '切换到浅色纸面主题' : '切换到深夜墨卷主题');
+        });
+      }
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-qb-theme-toggle]');
+        if (!btn) return;
+        const next: 'light' | 'dark' = getTheme() === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem(KEY, next);
+        } catch {
+          /* ignore */
+        }
+        syncButtons(next);
+      });
+      syncButtons(getTheme());
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root,
+  :root[data-qb-theme='light'] {
+    color-scheme: light;
+    --p-bg: #faf8f4;
+    --p-surface: #ffffff;
+    --p-surface-alt: #f3efe6;
+    --p-surface-warm: #f6f2e9;
+    --p-border: #e4dfd3;
+    --p-border-strong: #cfc7b8;
+    --p-ink: #1d2228;
+    --p-text: #2f3640;
+    --p-muted: #626b75;
+    --p-faint: #8d959e;
+    --p-accent: #2b4c7e;
+    --p-accent-hover: #203b64;
+    --p-accent-soft: #eaf0f8;
+    --p-accent-text: #ffffff;
+    --p-ok: #1e7a56;
+    --p-ok-bg: #e7f5ee;
+    --p-err: #b83b3b;
+    --p-err-bg: #fcecec;
+    --p-flag: #b06a14;
+    --p-flag-bg: #fef5e6;
+    --p-code-bg: #f4f1ea;
+    --p-code-border: #e2ddd0;
+    --p-code-text: #24303f;
+    --p-shadow: 0 2px 10px rgba(29, 34, 40, 0.045);
+    --p-grain: radial-gradient(rgba(43, 76, 126, 0.045) 1px, transparent 0);
+    --p-serif: Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+    --p-sans: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --p-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  :root[data-qb-theme='dark'] {
+    color-scheme: dark;
+    --p-bg: #15181e;
+    --p-surface: #1c2129;
+    --p-surface-alt: #242b35;
+    --p-surface-warm: #1f252e;
+    --p-border: #2d3542;
+    --p-border-strong: #3c4657;
+    --p-ink: #edeae3;
+    --p-text: #d3cfc6;
+    --p-muted: #97a0ac;
+    --p-faint: #6c7582;
+    --p-accent: #6ea0de;
+    --p-accent-hover: #89b3e8;
+    --p-accent-soft: rgba(110, 160, 222, 0.16);
+    --p-accent-text: #0f1722;
+    --p-ok: #47b88b;
+    --p-ok-bg: rgba(71, 184, 139, 0.15);
+    --p-err: #e06c6c;
+    --p-err-bg: rgba(224, 108, 108, 0.15);
+    --p-flag: #e0a24b;
+    --p-flag-bg: rgba(224, 162, 75, 0.16);
+    --p-code-bg: #12151b;
+    --p-code-border: #272f3c;
+    --p-code-text: #d6deeb;
+    --p-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+    --p-grain: radial-gradient(rgba(110, 160, 222, 0.05) 1px, transparent 0);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body.qb-body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--p-bg);
+    background-image: var(--p-grain);
+    background-size: 22px 22px;
+    color: var(--p-text);
+    font-family: var(--p-sans);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--p-accent-soft);
+    color: var(--p-ink);
+  }
+
+  .p-serif {
+    font-family: var(--p-serif);
+  }
+  .p-mono {
+    font-family: var(--p-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media print {
+    body.qb-body {
+      background: #ffffff !important;
+      color: #111111 !important;
+    }
+    .no-print {
+      display: none !important;
+    }
+  }
+</style>

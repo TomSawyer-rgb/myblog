@@ -1,0 +1,2042 @@
+---
+import PaperLayout from '../../layouts/PaperLayout.astro';
+import { SECTION_META } from '../../data/qb/java-papers';
+import type { ExamPaper } from '../../data/qb/java-papers';
+
+interface Props {
+  paper: ExamPaper;
+  otherPaperHref: string;
+  otherPaperLabel: string;
+}
+
+const { paper, otherPaperHref, otherPaperLabel } = Astro.props;
+const safePaperJson = JSON.stringify(paper).replace(/</g, '\\u003c');
+const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
+---
+<PaperLayout
+  title={`${paper.title} · 沉浸式模拟考场 · Java 期末复习`}
+  description={`${paper.title}（${paper.subtitle}），72 题 100 分全真沉浸式模拟考试。`}
+  immersive={true}
+>
+  <div class="ex-shell">
+    <!-- 顶部极简沉浸考场条 -->
+    <header class="ex-topbar no-print">
+      <div class="ex-topbar-inner">
+        <div class="ex-top-left">
+          <a href="/QB/java/" class="ex-back-btn" title="返回 Java 题库总览">← 总览</a>
+          <div class="ex-title-group">
+            <h1 class="ex-title p-serif">{paper.title}</h1>
+            <span class="ex-subtitle" id="ex-cur-indicator">准备作答 · 共 72 题</span>
+          </div>
+        </div>
+
+        <div class="ex-top-right">
+          <button type="button" class="ex-timer-pill p-mono" id="ex-timer-btn" title="点击暂停或继续计时">
+            <span class="ex-timer-dot" id="ex-timer-dot"></span>
+            <span id="ex-timer-text">02:00:00</span>
+          </button>
+
+          <div class="ex-seg" role="group" aria-label="视图模式">
+            <button type="button" class="ex-seg-btn active" id="ex-view-focus">单题聚焦</button>
+            <button type="button" class="ex-seg-btn" id="ex-view-all">整卷模式</button>
+          </div>
+
+          <button type="button" class="ex-btn ex-btn-ghost" id="ex-study-btn" aria-pressed="false">
+            背题：关
+          </button>
+
+          <button type="button" class="ex-btn ex-btn-ghost ex-mobile-only" id="ex-drawer-btn">
+            答题卡
+          </button>
+
+          <button type="button" class="ex-btn ex-btn-ghost" data-qb-theme-toggle>深夜墨卷</button>
+
+          <button type="button" class="ex-btn ex-btn-primary" id="ex-submit-btn">交卷判分</button>
+        </div>
+      </div>
+
+      <!-- 贯穿顶部的细线进度条 -->
+      <div class="ex-progress-track" aria-hidden="true">
+        <div class="ex-progress-fill" id="ex-progress-fill" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- 交卷后成绩单横幅 -->
+    <section class="ex-grade-wrap" id="ex-grade-banner" hidden aria-live="polite"></section>
+
+    <!-- 考场主画布：左侧题目 + 右侧常驻答题卡 -->
+    <div class="ex-workspace">
+      <main class="ex-main" id="ex-main">
+        <!-- 整卷模式大题筛选条 -->
+        <div class="ex-all-toolbar no-print" id="ex-all-toolbar" hidden>
+          <div class="ex-filter-row" id="ex-sec-filters">
+            <button type="button" class="ex-chip active" data-sec="all">全部 (72)</button>
+            {SECTION_META.map((sec) => (
+              <button type="button" class="ex-chip" data-sec={sec.key}>
+                {sec.label} ({sec.count})
+              </button>
+            ))}
+          </div>
+          <button type="button" class="ex-btn ex-btn-ghost" id="ex-print-btn">打印试卷</button>
+        </div>
+
+        <!-- 题目渲染容器 -->
+        <div id="ex-stage"></div>
+      </main>
+
+      <!-- 右侧常驻实体涂卡风格答题卡 -->
+      <aside class="ex-sidebar no-print" id="ex-sidebar" aria-label="答题卡面板">
+        <div class="ex-side-card">
+          <div class="ex-side-head">
+            <div>
+              <h2 class="ex-side-title p-serif">答题卡</h2>
+              <div class="ex-side-stat p-mono" id="ex-side-stat">已答 0 / 72</div>
+            </div>
+            <button type="button" class="ex-close-drawer ex-mobile-only" id="ex-close-drawer">✕</button>
+          </div>
+
+          <div class="ex-side-controls">
+            <button type="button" class="ex-mini-pill" id="ex-wrong-only-btn" hidden>只看错题</button>
+            <button type="button" class="ex-mini-pill" id="ex-flag-only-btn">仅看标记 (0)</button>
+          </div>
+
+          <div class="ex-sheet-groups" id="ex-sheet-groups"></div>
+
+          <div class="ex-legend">
+            <span><i class="lg-dot lg-cur"></i>当前</span>
+            <span><i class="lg-dot lg-ans"></i>已答</span>
+            <span><i class="lg-dot lg-flag"></i>待查</span>
+            <span><i class="lg-dot lg-ok"></i>答对</span>
+            <span><i class="lg-dot lg-err"></i>答错</span>
+          </div>
+
+          <div class="ex-side-footer">
+            <button type="button" class="ex-link-btn" id="ex-reset-btn">重做本卷</button>
+            <a href={otherPaperHref} class="ex-link-btn">{otherPaperLabel} →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 移动端抽屉遮罩 -->
+    <div class="ex-backdrop no-print" id="ex-backdrop" hidden></div>
+  </div>
+
+  <script id="ex-paper-data" type="application/json" set:html={safePaperJson}></script>
+  <script id="ex-sections-data" type="application/json" set:html={safeSectionsJson}></script>
+</PaperLayout>
+
+<script>
+  import type {
+    ExamPaper,
+    FillQuestion,
+    JudgeQuestion,
+    MultipleQuestion,
+    ProgrammingQuestion,
+    SingleQuestion,
+  } from '../../data/qb/java-papers';
+
+  interface SectionMeta {
+    key: 'single' | 'multiple' | 'fill' | 'judge' | 'programming';
+    label: string;
+    count: number;
+    perScore: number;
+    total: number;
+    range: string;
+  }
+
+  interface PaperState {
+    single: Record<number, string>;
+    multiple: Record<number, string[]>;
+    fill: Record<number, string[]>;
+    judge: Record<number, boolean>;
+    progCode: Record<number, string>;
+    progScore: Record<number, number>;
+    flags: number[];
+    submitted: boolean;
+    elapsedSec: number;
+    currentNo: number;
+  }
+
+  type UnifiedItem =
+    | { kind: 'single'; no: number; data: SingleQuestion }
+    | { kind: 'multiple'; no: number; data: MultipleQuestion }
+    | { kind: 'fill'; no: number; data: FillQuestion }
+    | { kind: 'judge'; no: number; data: JudgeQuestion }
+    | { kind: 'programming'; no: number; data: ProgrammingQuestion };
+
+  const paperEl = document.getElementById('ex-paper-data');
+  const sectionsEl = document.getElementById('ex-sections-data');
+  const PAPER: ExamPaper = JSON.parse(paperEl?.textContent || '{}');
+  const SECTIONS: SectionMeta[] = JSON.parse(sectionsEl?.textContent || '[]');
+  const STORAGE_KEY = `tomsawyer:qb:java:v1:${PAPER.id}`;
+  const EXAM_LIMIT_SEC = 120 * 60; // 120 分钟标准期末考试时长
+
+  const ALL_ITEMS: UnifiedItem[] = [
+    ...PAPER.singles.map((data) => ({ kind: 'single' as const, no: data.no, data })),
+    ...PAPER.multiples.map((data) => ({ kind: 'multiple' as const, no: data.no, data })),
+    ...PAPER.fills.map((data) => ({ kind: 'fill' as const, no: data.no, data })),
+    ...PAPER.judges.map((data) => ({ kind: 'judge' as const, no: data.no, data })),
+    ...PAPER.programmings.map((data) => ({ kind: 'programming' as const, no: data.no, data })),
+  ];
+
+  function emptyState(): PaperState {
+    return {
+      single: {},
+      multiple: {},
+      fill: {},
+      judge: {},
+      progCode: {},
+      progScore: {},
+      flags: [],
+      submitted: false,
+      elapsedSec: 0,
+      currentNo: 1,
+    };
+  }
+
+  function loadState(): PaperState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return emptyState();
+      const p = JSON.parse(raw);
+      return {
+        single: p.single ?? {},
+        multiple: p.multiple ?? {},
+        fill: p.fill ?? {},
+        judge: p.judge ?? {},
+        progCode: p.progCode ?? {},
+        progScore: p.progScore ?? {},
+        flags: Array.isArray(p.flags) ? p.flags : [],
+        submitted: Boolean(p.submitted),
+        elapsedSec: typeof p.elapsedSec === 'number' ? p.elapsedSec : 0,
+        currentNo: typeof p.currentNo === 'number' && p.currentNo >= 1 && p.currentNo <= 72 ? p.currentNo : 1,
+      };
+    } catch {
+      return emptyState();
+    }
+  }
+
+  function saveState(): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  let state: PaperState = loadState();
+  let viewMode: 'focus' | 'all' = 'focus';
+  let activeSec: 'all' | SectionMeta['key'] = 'all';
+  let studyMode = false;
+  let wrongOnly = false;
+  let flagOnly = false;
+  let timerPaused = false;
+  const revealedNos = new Set<number>();
+
+  // DOM refs
+  const stageEl = document.getElementById('ex-stage') as HTMLElement;
+  const curIndicatorEl = document.getElementById('ex-cur-indicator') as HTMLElement;
+  const progressFillEl = document.getElementById('ex-progress-fill') as HTMLElement;
+  const sideStatEl = document.getElementById('ex-side-stat') as HTMLElement;
+  const sheetGroupsEl = document.getElementById('ex-sheet-groups') as HTMLElement;
+  const gradeBannerEl = document.getElementById('ex-grade-banner') as HTMLElement;
+  const allToolbarEl = document.getElementById('ex-all-toolbar') as HTMLElement;
+  const viewFocusBtn = document.getElementById('ex-view-focus') as HTMLButtonElement;
+  const viewAllBtn = document.getElementById('ex-view-all') as HTMLButtonElement;
+  const studyBtn = document.getElementById('ex-study-btn') as HTMLButtonElement;
+  const submitBtn = document.getElementById('ex-submit-btn') as HTMLButtonElement;
+  const wrongOnlyBtn = document.getElementById('ex-wrong-only-btn') as HTMLButtonElement;
+  const flagOnlyBtn = document.getElementById('ex-flag-only-btn') as HTMLButtonElement;
+  const resetBtn = document.getElementById('ex-reset-btn') as HTMLButtonElement;
+  const printBtn = document.getElementById('ex-print-btn') as HTMLButtonElement;
+  const timerBtn = document.getElementById('ex-timer-btn') as HTMLButtonElement;
+  const timerDotEl = document.getElementById('ex-timer-dot') as HTMLElement;
+  const timerTextEl = document.getElementById('ex-timer-text') as HTMLElement;
+  const sidebarEl = document.getElementById('ex-sidebar') as HTMLElement;
+  const drawerBtn = document.getElementById('ex-drawer-btn') as HTMLButtonElement;
+  const closeDrawerBtn = document.getElementById('ex-close-drawer') as HTMLButtonElement;
+  const backdropEl = document.getElementById('ex-backdrop') as HTMLElement;
+
+  function escapeHtml(s: string): string {
+    return s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function normFill(s: string): string {
+    return s
+      .trim()
+      .replace(/；/g, ';')
+      .replace(/（/g, '(')
+      .replace(/）/g, ')')
+      .replace(/\s+/g, ' ')
+      .replace(/\s*=\s*/g, '=')
+      .replace(/;$/, '')
+      .toLowerCase();
+  }
+
+  function gradeFill(q: FillQuestion, inputs: string[] | undefined) {
+    const arr = inputs ?? [];
+    const blankOk = q.blanks.map((acc, i) => {
+      const val = normFill(arr[i] ?? '');
+      return Boolean(val) && acc.some((a) => normFill(a) === val);
+    });
+    const okCount = blankOk.filter(Boolean).length;
+    const score = Number(((okCount / q.blanks.length) * 3).toFixed(1));
+    return { score, full: okCount === q.blanks.length, blankOk };
+  }
+
+  function computeGrades() {
+    let singleScore = 0;
+    let multiScore = 0;
+    let fillScore = 0;
+    let judgeScore = 0;
+    let progScore = 0;
+    let answered = 0;
+    let wrongCount = 0;
+
+    const statusMap: Record<number, 'empty' | 'answered' | 'correct' | 'wrong' | 'self'> = {};
+
+    for (const q of PAPER.singles) {
+      const ans = state.single[q.no];
+      const has = Boolean(ans);
+      if (has) answered++;
+      if (state.submitted) {
+        if (ans === q.answer) {
+          singleScore += 1;
+          statusMap[q.no] = 'correct';
+        } else {
+          wrongCount++;
+          statusMap[q.no] = 'wrong';
+        }
+      } else {
+        statusMap[q.no] = has ? 'answered' : 'empty';
+      }
+    }
+
+    for (const q of PAPER.multiples) {
+      const arr = state.multiple[q.no] ?? [];
+      const has = arr.length > 0;
+      if (has) answered++;
+      if (state.submitted) {
+        if ([...arr].sort().join('') === [...q.answer].sort().join('')) {
+          multiScore += 1;
+          statusMap[q.no] = 'correct';
+        } else {
+          wrongCount++;
+          statusMap[q.no] = 'wrong';
+        }
+      } else {
+        statusMap[q.no] = has ? 'answered' : 'empty';
+      }
+    }
+
+    for (const q of PAPER.fills) {
+      const arr = state.fill[q.no] ?? [];
+      const has = arr.some((v) => v && v.trim().length > 0);
+      if (has) answered++;
+      if (state.submitted) {
+        const res = gradeFill(q, arr);
+        fillScore += res.score;
+        if (res.full) statusMap[q.no] = 'correct';
+        else {
+          wrongCount++;
+          statusMap[q.no] = 'wrong';
+        }
+      } else {
+        statusMap[q.no] = has ? 'answered' : 'empty';
+      }
+    }
+
+    for (const q of PAPER.judges) {
+      const has = typeof state.judge[q.no] === 'boolean';
+      if (has) answered++;
+      if (state.submitted) {
+        if (state.judge[q.no] === q.answer) {
+          judgeScore += 1;
+          statusMap[q.no] = 'correct';
+        } else {
+          wrongCount++;
+          statusMap[q.no] = 'wrong';
+        }
+      } else {
+        statusMap[q.no] = has ? 'answered' : 'empty';
+      }
+    }
+
+    for (const q of PAPER.programmings) {
+      const hasCode = Boolean(state.progCode[q.no]?.trim());
+      const sc = state.progScore[q.no];
+      if (hasCode || typeof sc === 'number') answered++;
+      if (typeof sc === 'number') progScore += sc;
+      if (state.submitted) {
+        statusMap[q.no] = typeof sc === 'number' ? (sc >= 6 ? 'correct' : 'wrong') : 'self';
+      } else {
+        statusMap[q.no] = hasCode || typeof sc === 'number' ? 'answered' : 'empty';
+      }
+    }
+
+    const objectiveTotal = Number((singleScore + multiScore + fillScore + judgeScore).toFixed(1));
+    const total = Number((objectiveTotal + progScore).toFixed(1));
+    return {
+      answered,
+      wrongCount,
+      singleScore,
+      multiScore,
+      fillScore: Number(fillScore.toFixed(1)),
+      judgeScore,
+      progScore,
+      objectiveTotal,
+      total,
+      statusMap,
+    };
+  }
+
+  function formatDuration(sec: number): string {
+    const s = Math.max(0, sec);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    return [h, m, r].map((n) => String(n).padStart(2, '0')).join(':');
+  }
+
+  function updateTimerDisplay(): void {
+    const remain = Math.max(0, EXAM_LIMIT_SEC - state.elapsedSec);
+    timerTextEl.textContent = state.submitted ? `用时 ${formatDuration(state.elapsedSec)}` : formatDuration(remain);
+    timerDotEl.classList.toggle('paused', timerPaused || state.submitted);
+    timerBtn.classList.toggle('is-urgent', !state.submitted && remain <= 10 * 60);
+  }
+
+  window.setInterval(() => {
+    if (timerPaused || state.submitted || document.hidden) return;
+    state.elapsedSec += 1;
+    if (state.elapsedSec % 5 === 0) saveState();
+    updateTimerDisplay();
+  }, 1000);
+
+  function getFilteredItems(grades: ReturnType<typeof computeGrades>): UnifiedItem[] {
+    return ALL_ITEMS.filter((item) => {
+      if (viewMode === 'all' && activeSec !== 'all' && item.kind !== activeSec) return false;
+      if (wrongOnly && state.submitted && grades.statusMap[item.no] === 'correct') return false;
+      if (flagOnly && !state.flags.includes(item.no)) return false;
+      return true;
+    });
+  }
+
+  function isAnswerVisible(no: number): boolean {
+    return studyMode || state.submitted || revealedNos.has(no);
+  }
+
+  function renderCode(code: string): string {
+    return `<pre class="ex-code p-mono"><code>${escapeHtml(code)}</code></pre>`;
+  }
+
+  function sectionLabelOf(kind: UnifiedItem['kind']): string {
+    const found = SECTIONS.find((s) => s.key === kind);
+    return found ? found.label : '';
+  }
+
+  function renderQuestionCard(item: UnifiedItem, showNav: boolean, navMeta?: { idx: number; total: number; prevNo?: number; nextNo?: number }): string {
+    const no = item.no;
+    const isFlagged = state.flags.includes(no);
+    const showAns = isAnswerVisible(no);
+    const flagBtn = `
+      <button type="button" class="ex-flag-btn ${isFlagged ? 'active' : ''}" data-act="flag" data-no="${no}">
+        ${isFlagged ? '★ 已标记待查' : '☆ 标记待查'}
+      </button>
+    `;
+    const revealBtn =
+      !state.submitted && !studyMode
+        ? `<button type="button" class="ex-mini-btn" data-act="reveal" data-no="${no}">${showAns ? '隐藏答案' : item.kind === 'programming' ? '参考代码' : '看答案'}</button>`
+        : item.kind === 'programming'
+          ? `<button type="button" class="ex-mini-btn" data-act="reveal" data-no="${no}">${showAns ? '收起代码' : '参考代码'}</button>`
+          : '';
+
+    let ptsLabel = '1 分';
+    let badgeHtml = '';
+    let bodyHtml = '';
+    let answerHtml = '';
+    let isWrongCard = false;
+
+    if (item.kind === 'single') {
+      const q = item.data;
+      const userAns = state.single[no] ?? '';
+      const ok = userAns === q.answer;
+      isWrongCard = state.submitted && !ok;
+      if (state.submitted) {
+        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +1 分' : '✕ 0 分'}</span>`;
+      }
+      bodyHtml = `
+        <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
+        ${q.code ? renderCode(q.code) : ''}
+        <div class="ex-opts">
+          ${q.options
+            .map((opt) => {
+              const sel = userAns === opt.key;
+              const cls = ['ex-opt'];
+              if (sel) cls.push('selected');
+              if (showAns && opt.key === q.answer) cls.push('is-right');
+              if (state.submitted && sel && opt.key !== q.answer) cls.push('is-wrong');
+              return `
+                <button type="button" class="${cls.join(' ')}" data-act="single" data-no="${no}" data-val="${opt.key}">
+                  <span class="ex-opt-key p-mono">${opt.key}</span>
+                  <span class="ex-opt-txt">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-ans-bar">
+            <span>标准答案：<strong class="p-mono">${q.answer}</strong></span>
+            ${state.submitted ? `<span class="ex-ans-mine p-mono">你的作答：${userAns || '未作答'}</span>` : ''}
+          </div>
+        `;
+      }
+    } else if (item.kind === 'multiple') {
+      const q = item.data;
+      ptsLabel = '多选 · 1 分';
+      const userArr = state.multiple[no] ?? [];
+      const userStr = [...userArr].sort().join('');
+      const stdStr = [...q.answer].sort().join('');
+      const ok = userStr === stdStr;
+      isWrongCard = state.submitted && !ok;
+      if (state.submitted) {
+        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +1 分' : '✕ 0 分'}</span>`;
+      }
+      bodyHtml = `
+        <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
+        ${q.code ? renderCode(q.code) : ''}
+        <div class="ex-opts">
+          ${q.options
+            .map((opt) => {
+              const sel = userArr.includes(opt.key);
+              const inStd = q.answer.includes(opt.key);
+              const cls = ['ex-opt', 'ex-opt-multi'];
+              if (sel) cls.push('selected');
+              if (showAns && inStd) cls.push('is-right');
+              if (state.submitted && sel && !inStd) cls.push('is-wrong');
+              return `
+                <button type="button" class="${cls.join(' ')}" data-act="multiple" data-no="${no}" data-val="${opt.key}">
+                  <span class="ex-opt-key p-mono">${opt.key}</span>
+                  <span class="ex-opt-txt">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-ans-bar">
+            <span>标准答案：<strong class="p-mono">${stdStr}</strong></span>
+            ${state.submitted ? `<span class="ex-ans-mine p-mono">你的作答：${userStr || '未作答'}</span>` : ''}
+          </div>
+        `;
+      }
+    } else if (item.kind === 'fill') {
+      const q = item.data;
+      ptsLabel = '填空 · 3 分';
+      const inputs = state.fill[no] ?? [];
+      const res = gradeFill(q, inputs);
+      isWrongCard = state.submitted && !res.full;
+      if (state.submitted) {
+        badgeHtml = `<span class="ex-badge ${res.full ? 'ok' : 'err'}">${res.full ? '✓ +3 分' : `+${res.score} 分`}</span>`;
+      }
+      bodyHtml = `
+        <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
+        ${q.code ? renderCode(q.code) : ''}
+        ${q.afterCode ? `<div class="ex-after-code">${escapeHtml(q.afterCode)}</div>` : ''}
+        <div class="ex-fill-list">
+          ${q.blanks
+            .map((_, idx) => {
+              const cls = ['ex-fill-input', 'p-mono'];
+              if (state.submitted) cls.push(res.blankOk[idx] ? 'is-right' : 'is-wrong');
+              return `
+                <label class="ex-fill-row">
+                  <span class="ex-fill-idx p-mono">第 ${idx + 1} 空</span>
+                  <input
+                    type="text"
+                    class="${cls.join(' ')}"
+                    data-act="fill"
+                    data-no="${no}"
+                    data-idx="${idx}"
+                    value="${escapeHtml(inputs[idx] ?? '')}"
+                    placeholder="在此输入答案..."
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </label>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-ans-bar">
+            <span>参考答案：<strong class="p-mono">${escapeHtml(q.displayAnswer)}</strong></span>
+          </div>
+        `;
+      }
+    } else if (item.kind === 'judge') {
+      const q = item.data;
+      ptsLabel = '判断 · 1 分';
+      const has = typeof state.judge[no] === 'boolean';
+      const val = state.judge[no];
+      const ok = has && val === q.answer;
+      isWrongCard = state.submitted && !ok;
+      if (state.submitted) {
+        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +1 分' : '✕ 0 分'}</span>`;
+      }
+      const choices = [
+        { v: true, key: 'T', label: '✓ 正确（对）' },
+        { v: false, key: 'F', label: '✕ 错误（错）' },
+      ];
+      bodyHtml = `
+        <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
+        <div class="ex-judge-grid">
+          ${choices
+            .map((c) => {
+              const sel = has && val === c.v;
+              const cls = ['ex-judge-btn'];
+              if (sel) cls.push('selected');
+              if (showAns && c.v === q.answer) cls.push('is-right');
+              if (state.submitted && sel && c.v !== q.answer) cls.push('is-wrong');
+              return `<button type="button" class="${cls.join(' ')}" data-act="judge" data-no="${no}" data-val="${c.v ? '1' : '0'}">${c.label}</button>`;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-ans-bar">
+            <span>标准答案：<strong>${q.answer ? '✓ 正确' : '✕ 错误'}</strong></span>
+          </div>
+        `;
+      }
+    } else {
+      const q = item.data;
+      ptsLabel = '程序设计 · 10 分';
+      const draft = state.progCode[no] ?? '';
+      const selfScore = state.progScore[no];
+      if (typeof selfScore === 'number') {
+        badgeHtml = `<span class="ex-badge ${selfScore >= 6 ? 'ok' : 'err'}">自评 ${selfScore} / 10 分</span>`;
+      }
+      bodyHtml = `
+        <h3 class="ex-prog-title p-serif">${escapeHtml(q.title)}</h3>
+        <div class="ex-prog-desc">${escapeHtml(q.stem).replace(/\n/g, '<br />')}</div>
+        <div class="ex-editor-block no-print">
+          <div class="ex-editor-head">
+            <span>代码作答区（支持 Tab 缩进，自动保存草稿）</span>
+          </div>
+          <textarea
+            class="ex-textarea p-mono"
+            data-act="prog-code"
+            data-no="${no}"
+            rows="11"
+            spellcheck="false"
+            placeholder="// 在此编写你的 Java 程序..."
+          >${escapeHtml(draft)}</textarea>
+        </div>
+        <div class="ex-self-row no-print">
+          <span class="ex-self-lbl">对照参考代码自评打分（计入总分）：</span>
+          <div class="ex-self-chips">
+            ${[0, 2, 4, 6, 8, 10]
+              .map(
+                (sc) =>
+                  `<button type="button" class="ex-score-chip p-mono ${selfScore === sc ? 'active' : ''}" data-act="prog-score" data-no="${no}" data-val="${sc}">${sc}分</button>`,
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-prog-ref">
+            <div class="ex-prog-ref-head">
+              <span>参考实现（Java）</span>
+              <button type="button" class="ex-mini-btn no-print" data-act="copy-code" data-no="${no}">复制代码</button>
+            </div>
+            ${renderCode(q.answerCode)}
+          </div>
+        `;
+      }
+    }
+
+    const focusNavHtml =
+      showNav && navMeta
+        ? `
+        <footer class="ex-card-nav no-print">
+          <button type="button" class="ex-btn ex-btn-ghost" data-act="goto" data-no="${navMeta.prevNo ?? ''}" ${navMeta.prevNo ? '' : 'disabled'}>
+            ← 上一题
+          </button>
+          <span class="ex-shortcut-hint p-mono">
+            ${navMeta.idx + 1} / ${navMeta.total} · 快捷键 ←/→ 切题${item.kind === 'single' || item.kind === 'multiple' ? ' · A-E 选答' : ''}
+          </span>
+          <button type="button" class="ex-btn ex-btn-primary" data-act="goto" data-no="${navMeta.nextNo ?? ''}" ${navMeta.nextNo ? '' : 'disabled'}>
+            下一题 →
+          </button>
+        </footer>
+      `
+        : '';
+
+    return `
+      <article class="ex-card ${isWrongCard ? 'card-wrong' : ''}" id="q-${no}">
+        <header class="ex-card-head">
+          <div class="ex-card-meta">
+            <span class="ex-qno p-mono">第 ${String(no).padStart(2, '0')} 题</span>
+            <span class="ex-pill">${ptsLabel}</span>
+            <span class="ex-tag">${escapeHtml(item.data.tag)}</span>
+            ${badgeHtml}
+          </div>
+          <div class="ex-card-tools no-print">
+            ${revealBtn}
+            ${flagBtn}
+          </div>
+        </header>
+        ${bodyHtml}
+        ${answerHtml}
+        ${focusNavHtml}
+      </article>
+    `;
+  }
+
+  function renderGradeBanner(grades: ReturnType<typeof computeGrades>): void {
+    if (!state.submitted) {
+      gradeBannerEl.hidden = true;
+      gradeBannerEl.innerHTML = '';
+      return;
+    }
+    gradeBannerEl.hidden = false;
+    gradeBannerEl.innerHTML = `
+      <div class="ex-grade-card">
+        <div class="ex-grade-left">
+          <div class="ex-grade-kicker">阅卷完成 · 用时 ${formatDuration(state.elapsedSec)}</div>
+          <div class="ex-grade-score">
+            <span class="ex-grade-num p-mono">${grades.total}</span>
+            <span class="ex-grade-den">/ 100 分</span>
+          </div>
+          <div class="ex-grade-sub">
+            客观题 <strong>${grades.objectiveTotal} / 80</strong> 分 · 程序题自评 <strong>${grades.progScore} / 20</strong> 分 · 错题/未满分 <strong>${grades.wrongCount}</strong> 题
+          </div>
+        </div>
+        <div class="ex-grade-grid">
+          <div class="ex-gd"><span>一、单选</span><strong class="p-mono">${grades.singleScore} / 20</strong></div>
+          <div class="ex-gd"><span>二、多选</span><strong class="p-mono">${grades.multiScore} / 30</strong></div>
+          <div class="ex-gd"><span>三、填空</span><strong class="p-mono">${grades.fillScore} / 15</strong></div>
+          <div class="ex-gd"><span>四、判断</span><strong class="p-mono">${grades.judgeScore} / 15</strong></div>
+          <div class="ex-gd"><span>五、程序</span><strong class="p-mono">${grades.progScore} / 20</strong></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSidebar(grades: ReturnType<typeof computeGrades>): void {
+    sideStatEl.textContent = state.submitted
+      ? `得分 ${grades.total} / 100`
+      : `已答 ${grades.answered} / ${PAPER.totalQuestions}`;
+
+    progressFillEl.style.width = `${Math.round((grades.answered / PAPER.totalQuestions) * 100)}%`;
+
+    wrongOnlyBtn.hidden = !state.submitted;
+    wrongOnlyBtn.textContent = wrongOnly ? '显示全部' : `只看错题 (${grades.wrongCount})`;
+    wrongOnlyBtn.classList.toggle('active', wrongOnly);
+
+    flagOnlyBtn.textContent = flagOnly ? '显示全部' : `仅看标记 (${state.flags.length})`;
+    flagOnlyBtn.classList.toggle('active', flagOnly);
+
+    const groups = [
+      { label: '一、单选题（20）', nos: PAPER.singles.map((q) => q.no) },
+      { label: '二、多选题（30）', nos: PAPER.multiples.map((q) => q.no) },
+      { label: '三、填空题（5）', nos: PAPER.fills.map((q) => q.no) },
+      { label: '四、判断题（15）', nos: PAPER.judges.map((q) => q.no) },
+      { label: '五、程序题（2）', nos: PAPER.programmings.map((q) => q.no) },
+    ];
+
+    sheetGroupsEl.innerHTML = groups
+      .map(
+        (g) => `
+        <div class="ex-sg">
+          <div class="ex-sg-title">${g.label}</div>
+          <div class="ex-sg-grid">
+            ${g.nos
+              .map((no) => {
+                const st = grades.statusMap[no];
+                const isCur = viewMode === 'focus' && state.currentNo === no;
+                const isFlag = state.flags.includes(no);
+                const cls = ['ex-cell', 'p-mono', `st-${st}`];
+                if (isCur) cls.push('is-cur');
+                if (isFlag) cls.push('is-flag');
+                return `<button type="button" class="${cls.join(' ')}" data-jump="${no}">${no}</button>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      `,
+      )
+      .join('');
+  }
+
+  function render(): void {
+    const grades = computeGrades();
+    const filtered = getFilteredItems(grades);
+
+    // Sync top buttons
+    viewFocusBtn.classList.toggle('active', viewMode === 'focus');
+    viewAllBtn.classList.toggle('active', viewMode === 'all');
+    allToolbarEl.hidden = viewMode !== 'all';
+    studyBtn.textContent = studyMode ? '背题：开' : '背题：关';
+    studyBtn.classList.toggle('active', studyMode);
+    studyBtn.setAttribute('aria-pressed', studyMode ? 'true' : 'false');
+    submitBtn.textContent = state.submitted ? '查看成绩' : '交卷判分';
+
+    document.querySelectorAll<HTMLButtonElement>('#ex-sec-filters .ex-chip').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.sec === activeSec);
+    });
+
+    renderGradeBanner(grades);
+    renderSidebar(grades);
+    updateTimerDisplay();
+
+    if (filtered.length === 0) {
+      curIndicatorEl.textContent = '当前筛选条件下暂无题目';
+      stageEl.innerHTML = `
+        <div class="ex-empty">
+          <p class="p-serif">当前筛选下没有符合条件的题目</p>
+          <button type="button" class="ex-btn ex-btn-primary" data-act="clear-filters">恢复显示全部题目</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (viewMode === 'focus') {
+      let curIdx = filtered.findIndex((i) => i.no === state.currentNo);
+      if (curIdx === -1) {
+        curIdx = 0;
+        state.currentNo = filtered[0].no;
+      }
+      const item = filtered[curIdx];
+      curIndicatorEl.textContent = `${sectionLabelOf(item.kind)} · 第 ${item.no} / 72 题`;
+      stageEl.innerHTML = renderQuestionCard(item, true, {
+        idx: curIdx,
+        total: filtered.length,
+        prevNo: curIdx > 0 ? filtered[curIdx - 1].no : undefined,
+        nextNo: curIdx < filtered.length - 1 ? filtered[curIdx + 1].no : undefined,
+      });
+    } else {
+      curIndicatorEl.textContent = `整卷浏览 · 共显示 ${filtered.length} 题`;
+      let lastKind = '';
+      const htmlParts: string[] = [];
+      for (const item of filtered) {
+        if (item.kind !== lastKind) {
+          lastKind = item.kind;
+          const sec = SECTIONS.find((s) => s.key === item.kind);
+          if (sec) {
+            htmlParts.push(`
+              <div class="ex-sec-divider">
+                <h2 class="p-serif">${sec.label}</h2>
+                <span class="p-mono">第 ${sec.range} 题 · 共 ${sec.count} 题 · 每题 ${sec.perScore} 分 · 小计 ${sec.total} 分</span>
+              </div>
+            `);
+          }
+        }
+        htmlParts.push(renderQuestionCard(item, false));
+      }
+      stageEl.innerHTML = htmlParts.join('');
+    }
+  }
+
+  function closeDrawer(): void {
+    sidebarEl.classList.remove('open');
+    backdropEl.hidden = true;
+  }
+
+  function jumpToQuestion(no: number): void {
+    state.currentNo = no;
+    saveState();
+    closeDrawer();
+    if (viewMode === 'focus') {
+      if (flagOnly && !state.flags.includes(no)) flagOnly = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      if (activeSec !== 'all') {
+        activeSec = 'all';
+        render();
+      }
+      const el = document.getElementById(`q-${no}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  // Stage click delegation
+  stageEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const no = Number(btn.dataset.no);
+    const val = btn.dataset.val ?? '';
+
+    if (act === 'single') {
+      if (state.submitted) return;
+      state.single[no] = val;
+      saveState();
+      render();
+    } else if (act === 'multiple') {
+      if (state.submitted) return;
+      const cur = new Set(state.multiple[no] ?? []);
+      if (cur.has(val)) cur.delete(val);
+      else cur.add(val);
+      state.multiple[no] = [...cur].sort();
+      saveState();
+      render();
+    } else if (act === 'judge') {
+      if (state.submitted) return;
+      state.judge[no] = val === '1';
+      saveState();
+      render();
+    } else if (act === 'flag') {
+      if (state.flags.includes(no)) state.flags = state.flags.filter((x) => x !== no);
+      else state.flags = [...state.flags, no];
+      saveState();
+      render();
+    } else if (act === 'reveal') {
+      if (revealedNos.has(no)) revealedNos.delete(no);
+      else revealedNos.add(no);
+      render();
+    } else if (act === 'prog-score') {
+      state.progScore[no] = Number(val);
+      saveState();
+      render();
+    } else if (act === 'copy-code') {
+      const pq = PAPER.programmings.find((p) => p.no === no);
+      if (pq && navigator.clipboard) {
+        navigator.clipboard.writeText(pq.answerCode).then(() => {
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => {
+            btn.textContent = '复制代码';
+          }, 1500);
+        });
+      }
+    } else if (act === 'goto') {
+      if (no >= 1 && no <= 72) {
+        state.currentNo = no;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } else if (act === 'clear-filters') {
+      wrongOnly = false;
+      flagOnly = false;
+      activeSec = 'all';
+      render();
+    }
+  });
+
+  // Live text persistence without re-rendering inputs
+  stageEl.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement | HTMLTextAreaElement;
+    const act = el.dataset.act;
+    if (!act) return;
+    const no = Number(el.dataset.no);
+    if (act === 'fill') {
+      const idx = Number(el.dataset.idx);
+      const arr = state.fill[no] ? [...state.fill[no]] : [];
+      arr[idx] = el.value;
+      state.fill[no] = arr;
+      saveState();
+      const grades = computeGrades();
+      renderSidebar(grades);
+    } else if (act === 'prog-code') {
+      state.progCode[no] = el.value;
+      saveState();
+      const grades = computeGrades();
+      renderSidebar(grades);
+    }
+  });
+
+  // Tab indentation in code textarea
+  stageEl.addEventListener('keydown', (e) => {
+    const el = e.target as HTMLTextAreaElement;
+    if (el.dataset.act === 'prog-code' && e.key === 'Tab') {
+      e.preventDefault();
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = el.value.slice(0, start) + '    ' + el.value.slice(end);
+      el.selectionStart = el.selectionEnd = start + 4;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+
+  // Keyboard shortcuts in focus mode
+  document.addEventListener('keydown', (e) => {
+    if (viewMode !== 'focus') return;
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const grades = computeGrades();
+    const filtered = getFilteredItems(grades);
+    const curIdx = filtered.findIndex((i) => i.no === state.currentNo);
+    if (curIdx === -1) return;
+    const item = filtered[curIdx];
+
+    if (e.key === 'ArrowLeft' && curIdx > 0) {
+      e.preventDefault();
+      jumpToQuestion(filtered[curIdx - 1].no);
+    } else if (e.key === 'ArrowRight' && curIdx < filtered.length - 1) {
+      e.preventDefault();
+      jumpToQuestion(filtered[curIdx + 1].no);
+    } else if (!state.submitted && (item.kind === 'single' || item.kind === 'multiple')) {
+      const upper = e.key.toUpperCase();
+      const matched = item.data.options.find((o) => o.key === upper);
+      if (matched) {
+        e.preventDefault();
+        if (item.kind === 'single') {
+          state.single[item.no] = upper;
+        } else {
+          const cur = new Set(state.multiple[item.no] ?? []);
+          if (cur.has(upper)) cur.delete(upper);
+          else cur.add(upper);
+          state.multiple[item.no] = [...cur].sort();
+        }
+        saveState();
+        render();
+      }
+    }
+  });
+
+  // Sheet click
+  sheetGroupsEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-jump]');
+    if (!btn) return;
+    jumpToQuestion(Number(btn.dataset.jump));
+  });
+
+  // Top controls
+  viewFocusBtn.addEventListener('click', () => {
+    viewMode = 'focus';
+    render();
+  });
+  viewAllBtn.addEventListener('click', () => {
+    viewMode = 'all';
+    render();
+  });
+  studyBtn.addEventListener('click', () => {
+    studyMode = !studyMode;
+    render();
+  });
+  timerBtn.addEventListener('click', () => {
+    if (state.submitted) return;
+    timerPaused = !timerPaused;
+    updateTimerDisplay();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('#ex-sec-filters .ex-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSec = (btn.dataset.sec as typeof activeSec) ?? 'all';
+      render();
+    });
+  });
+
+  wrongOnlyBtn.addEventListener('click', () => {
+    wrongOnly = !wrongOnly;
+    if (wrongOnly) flagOnly = false;
+    render();
+  });
+  flagOnlyBtn.addEventListener('click', () => {
+    flagOnly = !flagOnly;
+    if (flagOnly) wrongOnly = false;
+    render();
+  });
+
+  submitBtn.addEventListener('click', () => {
+    if (state.submitted) {
+      gradeBannerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const grades = computeGrades();
+    if (grades.answered < PAPER.totalQuestions) {
+      const ok = window.confirm(`当前已作答 ${grades.answered} / ${PAPER.totalQuestions} 题，确定现在交卷判分吗？`);
+      if (!ok) return;
+    }
+    state.submitted = true;
+    saveState();
+    render();
+    gradeBannerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    if (!window.confirm(`确定清空「${PAPER.title}」的作答记录、标记与计时并重新开始吗？`)) return;
+    state = emptyState();
+    wrongOnly = false;
+    flagOnly = false;
+    timerPaused = false;
+    revealedNos.clear();
+    saveState();
+    render();
+  });
+
+  printBtn.addEventListener('click', () => window.print());
+
+  drawerBtn.addEventListener('click', () => {
+    sidebarEl.classList.add('open');
+    backdropEl.hidden = false;
+  });
+  closeDrawerBtn.addEventListener('click', closeDrawer);
+  backdropEl.addEventListener('click', closeDrawer);
+
+  render();
+</script>
+
+<style is:global>
+  .ex-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 顶部沉浸考场条 */
+  .ex-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--p-surface);
+    border-bottom: 1px solid var(--p-border);
+  }
+  .ex-topbar-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ex-top-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .ex-back-btn {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .ex-back-btn:hover {
+    color: var(--p-ink);
+    background: var(--p-border);
+  }
+  .ex-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ex-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  .ex-subtitle {
+    font-size: 12.5px;
+    color: var(--p-muted);
+  }
+
+  .ex-top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ex-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface-alt);
+    color: var(--p-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ex-timer-pill.is-urgent {
+    border-color: var(--p-err);
+    color: var(--p-err);
+    background: var(--p-err-bg);
+  }
+  .ex-timer-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--p-ok);
+  }
+  .ex-timer-dot.paused {
+    background: var(--p-faint);
+  }
+
+  .ex-seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 7px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface-alt);
+  }
+  .ex-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--p-muted);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ex-seg-btn.active {
+    background: var(--p-surface);
+    color: var(--p-ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+
+  .ex-btn {
+    font-size: 12.5px;
+    padding: 6px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface);
+    color: var(--p-text);
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .ex-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .ex-btn-ghost:hover:not(:disabled) {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+  .ex-btn-ghost.active {
+    background: var(--p-accent-soft);
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .ex-btn-primary {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-accent-text);
+    font-weight: 600;
+  }
+  .ex-btn-primary:hover:not(:disabled) {
+    background: var(--p-accent-hover);
+    border-color: var(--p-accent-hover);
+  }
+
+  .ex-progress-track {
+    height: 3px;
+    background: var(--p-surface-alt);
+    width: 100%;
+  }
+  .ex-progress-fill {
+    height: 100%;
+    background: var(--p-accent);
+    transition: width 0.25s ease;
+  }
+
+  /* 成绩单横幅 */
+  .ex-grade-wrap {
+    max-width: 1220px;
+    width: 100%;
+    margin: 20px auto 0;
+    padding: 0 20px;
+  }
+  .ex-grade-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-top: 3px solid var(--p-accent);
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: var(--p-shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .ex-grade-kicker {
+    font-size: 12px;
+    color: var(--p-accent);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .ex-grade-score {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .ex-grade-num {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--p-ink);
+  }
+  .ex-grade-den {
+    font-size: 14px;
+    color: var(--p-muted);
+  }
+  .ex-grade-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--p-muted);
+  }
+  .ex-grade-sub strong {
+    color: var(--p-ink);
+  }
+  .ex-grade-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(84px, 1fr));
+    gap: 10px;
+  }
+  .ex-gd {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--p-surface-alt);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    color: var(--p-muted);
+  }
+  .ex-gd strong {
+    font-size: 14.5px;
+    color: var(--p-ink);
+  }
+
+  /* 考场主工作区：左题右卡 */
+  .ex-workspace {
+    max-width: 1220px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 276px;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .ex-all-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .ex-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .ex-chip {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface);
+    color: var(--p-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ex-chip:hover {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+  .ex-chip.active {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-accent-text);
+    font-weight: 600;
+  }
+
+  .ex-sec-divider {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--p-ink);
+  }
+  .ex-sec-divider:first-child {
+    margin-top: 0;
+  }
+  .ex-sec-divider h2 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--p-ink);
+  }
+  .ex-sec-divider span {
+    font-size: 12px;
+    color: var(--p-muted);
+  }
+
+  /* 题目主卡 */
+  .ex-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    box-shadow: var(--p-shadow);
+    margin-bottom: 16px;
+  }
+  .ex-card.card-wrong {
+    border-color: var(--p-err);
+  }
+  .ex-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--p-border);
+  }
+  .ex-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ex-qno {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 5px;
+    background: var(--p-accent-soft);
+    color: var(--p-accent);
+  }
+  .ex-pill {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
+  }
+  .ex-tag {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--p-border);
+    color: var(--p-muted);
+  }
+  .ex-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 5px;
+  }
+  .ex-badge.ok {
+    background: var(--p-ok-bg);
+    color: var(--p-ok);
+  }
+  .ex-badge.err {
+    background: var(--p-err-bg);
+    color: var(--p-err);
+  }
+  .ex-card-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .ex-mini-btn,
+  .ex-flag-btn {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--p-border);
+    background: transparent;
+    color: var(--p-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ex-mini-btn:hover {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+  .ex-flag-btn:hover {
+    border-color: var(--p-flag);
+    color: var(--p-flag);
+  }
+  .ex-flag-btn.active {
+    background: var(--p-flag-bg);
+    border-color: var(--p-flag);
+    color: var(--p-flag);
+    font-weight: 600;
+  }
+
+  .ex-stem {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--p-ink);
+    font-weight: 500;
+    margin-bottom: 14px;
+    word-break: break-word;
+  }
+  .ex-after-code {
+    margin: 10px 0 6px;
+    font-size: 14.5px;
+    color: var(--p-text);
+  }
+  .ex-code {
+    margin: 12px 0 16px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: var(--p-code-bg);
+    border: 1px solid var(--p-code-border);
+    color: var(--p-code-text);
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  /* 选项 */
+  .ex-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .ex-opt {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--p-border);
+    background: transparent;
+    color: var(--p-text);
+    font-size: 14.5px;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ex-opt:hover {
+    border-color: var(--p-border-strong);
+    background: var(--p-surface-warm);
+  }
+  .ex-opt-key {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
+    margin-top: 1px;
+  }
+  .ex-opt-multi .ex-opt-key {
+    border-radius: 5px;
+  }
+  .ex-opt.selected {
+    border-color: var(--p-accent);
+    background: var(--p-accent-soft);
+    color: var(--p-ink);
+  }
+  .ex-opt.selected .ex-opt-key {
+    background: var(--p-accent);
+    color: var(--p-accent-text);
+  }
+  .ex-opt.is-right {
+    border-color: var(--p-ok);
+    background: var(--p-ok-bg);
+    color: var(--p-ink);
+  }
+  .ex-opt.is-right .ex-opt-key {
+    background: var(--p-ok);
+    color: #ffffff;
+  }
+  .ex-opt.is-wrong {
+    border-color: var(--p-err);
+    background: var(--p-err-bg);
+    color: var(--p-ink);
+  }
+  .ex-opt.is-wrong .ex-opt-key {
+    background: var(--p-err);
+    color: #ffffff;
+  }
+
+  /* 填空 */
+  .ex-fill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .ex-fill-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ex-fill-idx {
+    min-width: 58px;
+    font-size: 12.5px;
+    color: var(--p-muted);
+  }
+  .ex-fill-input {
+    flex: 1;
+    padding: 9px 13px;
+    border-radius: 7px;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-bg);
+    color: var(--p-ink);
+    font-size: 14px;
+    outline: none;
+  }
+  .ex-fill-input:focus {
+    border-color: var(--p-accent);
+    background: var(--p-surface);
+  }
+  .ex-fill-input.is-right {
+    border-color: var(--p-ok);
+    background: var(--p-ok-bg);
+  }
+  .ex-fill-input.is-wrong {
+    border-color: var(--p-err);
+    background: var(--p-err-bg);
+  }
+
+  /* 判断 */
+  .ex-judge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .ex-judge-btn {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--p-border);
+    background: transparent;
+    color: var(--p-text);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ex-judge-btn:hover {
+    border-color: var(--p-border-strong);
+    background: var(--p-surface-warm);
+  }
+  .ex-judge-btn.selected {
+    border-color: var(--p-accent);
+    background: var(--p-accent);
+    color: var(--p-accent-text);
+    font-weight: 600;
+  }
+  .ex-judge-btn.is-right {
+    border-color: var(--p-ok);
+    background: var(--p-ok-bg);
+    color: var(--p-ok);
+    font-weight: 700;
+  }
+  .ex-judge-btn.is-wrong {
+    border-color: var(--p-err);
+    background: var(--p-err-bg);
+    color: var(--p-err);
+    font-weight: 700;
+  }
+
+  /* 程序题 */
+  .ex-prog-title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: var(--p-ink);
+  }
+  .ex-prog-desc {
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--p-text);
+  }
+  .ex-editor-block {
+    margin-top: 16px;
+  }
+  .ex-editor-head {
+    font-size: 12px;
+    color: var(--p-muted);
+    margin-bottom: 6px;
+  }
+  .ex-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--p-code-border);
+    background: var(--p-code-bg);
+    color: var(--p-code-text);
+    font-size: 13px;
+    line-height: 1.65;
+    resize: vertical;
+    outline: none;
+  }
+  .ex-textarea:focus {
+    border-color: var(--p-accent);
+  }
+  .ex-self-row {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--p-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ex-self-lbl {
+    font-size: 12.5px;
+    color: var(--p-muted);
+  }
+  .ex-self-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ex-score-chip {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface);
+    color: var(--p-muted);
+    cursor: pointer;
+  }
+  .ex-score-chip.active {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-accent-text);
+    font-weight: 600;
+  }
+  .ex-prog-ref {
+    margin-top: 16px;
+  }
+  .ex-prog-ref-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--p-ok);
+    margin-bottom: 6px;
+  }
+
+  /* 答案栏与底部翻页 */
+  .ex-ans-bar {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    background: var(--p-ok-bg);
+    color: var(--p-ok);
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ex-ans-mine {
+    font-size: 12.5px;
+    color: var(--p-muted);
+  }
+  .ex-card-nav {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--p-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ex-shortcut-hint {
+    font-size: 12px;
+    color: var(--p-faint);
+  }
+
+  /* 右侧常驻答题卡 */
+  .ex-sidebar {
+    position: sticky;
+    top: 76px;
+  }
+  .ex-side-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--p-shadow);
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+  .ex-side-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .ex-side-title {
+    margin: 0;
+    font-size: 15px;
+    color: var(--p-ink);
+  }
+  .ex-side-stat {
+    font-size: 12px;
+    color: var(--p-accent);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .ex-side-controls {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .ex-mini-pill {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
+    cursor: pointer;
+  }
+  .ex-mini-pill.active {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-accent-text);
+  }
+
+  .ex-sheet-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ex-sg-title {
+    font-size: 11.5px;
+    color: var(--p-muted);
+    margin-bottom: 6px;
+  }
+  .ex-sg-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .ex-cell {
+    position: relative;
+    height: 28px;
+    border-radius: 5px;
+    border: 1px solid var(--p-border);
+    background: transparent;
+    color: var(--p-muted);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .ex-cell:hover {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+  .ex-cell.st-answered {
+    background: var(--p-accent-soft);
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .ex-cell.st-correct {
+    background: var(--p-ok-bg);
+    border-color: var(--p-ok);
+    color: var(--p-ok);
+    font-weight: 700;
+  }
+  .ex-cell.st-wrong {
+    background: var(--p-err-bg);
+    border-color: var(--p-err);
+    color: var(--p-err);
+    font-weight: 700;
+  }
+  .ex-cell.st-self {
+    background: var(--p-flag-bg);
+    border-color: var(--p-flag);
+    color: var(--p-flag);
+  }
+  .ex-cell.is-cur {
+    background: var(--p-accent) !important;
+    border-color: var(--p-accent) !important;
+    color: var(--p-accent-text) !important;
+    font-weight: 700;
+  }
+  .ex-cell.is-flag::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--p-flag);
+  }
+
+  .ex-legend {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--p-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 11px;
+    color: var(--p-muted);
+  }
+  .ex-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .lg-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .lg-cur {
+    background: var(--p-accent);
+  }
+  .lg-ans {
+    background: var(--p-accent-soft);
+    border: 1px solid var(--p-accent);
+  }
+  .lg-flag {
+    background: var(--p-flag);
+    border-radius: 50%;
+  }
+  .lg-ok {
+    background: var(--p-ok-bg);
+    border: 1px solid var(--p-ok);
+  }
+  .lg-err {
+    background: var(--p-err-bg);
+    border: 1px solid var(--p-err);
+  }
+
+  .ex-side-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--p-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ex-link-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    font-size: 12px;
+    color: var(--p-muted);
+    cursor: pointer;
+  }
+  .ex-link-btn:hover {
+    color: var(--p-accent);
+  }
+
+  .ex-empty {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 44px 24px;
+    text-align: center;
+    color: var(--p-muted);
+  }
+
+  .ex-mobile-only {
+    display: none;
+  }
+  .ex-close-drawer {
+    border: none;
+    background: none;
+    color: var(--p-muted);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .ex-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 28, 0.45);
+    z-index: 45;
+  }
+
+  @media (max-width: 820px) {
+    .ex-workspace {
+      grid-template-columns: 1fr;
+    }
+    .ex-mobile-only {
+      display: inline-flex;
+    }
+    .ex-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 88vw);
+      z-index: 50;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+    .ex-sidebar.open {
+      transform: translateX(0);
+    }
+    .ex-side-card {
+      height: 100%;
+      max-height: 100vh;
+      border-radius: 0;
+      border: none;
+      border-left: 1px solid var(--p-border);
+    }
+    .ex-grade-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ex-card {
+      padding: 18px 16px;
+    }
+    .ex-judge-grid {
+      grid-template-columns: 1fr;
+    }
+    .ex-shortcut-hint {
+      display: none;
+    }
+  }
+</style>

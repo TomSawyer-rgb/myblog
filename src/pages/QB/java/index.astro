@@ -1,1816 +1,513 @@
 ---
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Terminal from '../../../components/Terminal.astro';
-import { JAVA_PAPERS, SECTION_META } from '../../../data/qb/java-papers';
-
-const safePapersJson = JSON.stringify(JAVA_PAPERS).replace(/</g, '\\u003c');
-const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
+import PaperLayout from '../../../layouts/PaperLayout.astro';
+import { SECTION_META } from '../../../data/qb/java-papers';
 ---
-<BaseLayout
-  title="Java 期末模拟试卷 · tomsawyer@blog:~$"
-  description="《面向对象程序设计（JAVA）》期末模拟试卷 A / B，严格对标 72 题 100 分期末题型分布，支持在线自测判分与背题复习。"
+<PaperLayout
+  title="Java 期末模拟卷与总题库 · 清雅考卷"
+  description="《面向对象程序设计（JAVA）》期末全真沉浸式模拟卷 A / B 与 735 题全量复习总题库。"
 >
-  <section class="qb-top">
-    <Terminal title="tomsawyer@blog: ~/QB/java">
-      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">cat spec.txt</span></div>
-      <div class="t-line t-out-accent">课程：面向对象程序设计（JAVA）期末考试模拟卷</div>
-      <div class="t-line t-out">题型：单选 20×1 + 多选 30×1 + 填空 5×3 + 判断 15×1 + 程序 2×10 = 72 题 / 100 分</div>
-      <div class="t-line t-out">题库：卷 A + 卷 B 共 144 题（两套零重复），自动本地保存作答进度</div>
-    </Terminal>
-  </section>
-
-  <!-- 试卷切换与模式控制 -->
-  <section class="qb-toolbar" id="qb-toolbar" aria-label="试卷控制台">
-    <div class="qb-row qb-row-between">
-      <div class="qb-paper-tabs" role="tablist" aria-label="选择试卷">
-        {JAVA_PAPERS.map((paper, idx) => (
-          <button
-            type="button"
-            role="tab"
-            class:list={['qb-tab', { active: idx === 0 }]}
-            data-paper={paper.id}
-            aria-selected={idx === 0 ? 'true' : 'false'}
-          >
-            {paper.title}
-          </button>
-        ))}
+  <div class="cv-wrap">
+    <!-- 顶部学术报头 -->
+    <header class="cv-header">
+      <div class="cv-brand">
+        <a href="/QB/" class="cv-logo p-serif">QB · 复习题库</a>
+        <span class="cv-edition">2026–2027 期末专版</span>
       </div>
-      <div class="qb-mode-group">
-        <button type="button" class="qb-btn qb-btn-ghost" id="qb-toggle-study" aria-pressed="false">
-          背题模式：关
-        </button>
-        <button type="button" class="qb-btn qb-btn-ghost" id="qb-toggle-sheet" aria-expanded="false">
-          答题卡
-        </button>
-        <button type="button" class="qb-btn qb-btn-ghost qb-print-hide" id="qb-print-btn">
-          打印
-        </button>
+      <nav class="cv-nav" aria-label="快捷导航">
+        <a href="/QB/java/paper-a/" class="cv-nav-link">模拟卷 A</a>
+        <a href="/QB/java/paper-b/" class="cv-nav-link">模拟卷 B</a>
+        <a href="/QB/java/bank/" class="cv-nav-link">总题库</a>
+        <a href="/" class="cv-nav-link cv-nav-dim">返回博客</a>
+        <button type="button" class="cv-theme-btn" data-qb-theme-toggle>深夜墨卷</button>
+      </nav>
+    </header>
+
+    <!-- 双栏学术封面 Hero -->
+    <section class="cv-hero">
+      <div class="cv-hero-left">
+        <div class="cv-kicker">Object-Oriented Programming in Java</div>
+        <h1 class="cv-title p-serif">
+          面向对象程序设计<br />期末模拟卷与全量题库
+        </h1>
+        <p class="cv-lead">
+          严格参照期末机考题型与分值分布编排，两套 72 题全真模拟卷互不重复，提供独立全宽沉浸考场；另收录完整 735 题复习母库，支持关键词检索、自动错题本与背题速览。
+        </p>
+        <div class="cv-cta-row">
+          <a href="/QB/java/paper-a/" class="cv-btn cv-btn-primary">开始模拟卷 A</a>
+          <a href="/QB/java/paper-b/" class="cv-btn cv-btn-secondary">开始模拟卷 B</a>
+          <a href="/QB/java/bank/" class="cv-btn cv-btn-outline">查阅 735 题总库</a>
+        </div>
       </div>
-    </div>
 
-    <div class="qb-paper-banner" id="qb-paper-banner"></div>
+      <!-- 右侧：典藏考纲分值单 -->
+      <aside class="cv-spec-card" aria-label="期末试卷结构明细">
+        <div class="cv-spec-head">
+          <span class="cv-spec-title p-serif">期末试卷结构明细</span>
+          <span class="cv-spec-total p-mono">满分 100 分</span>
+        </div>
+        <ul class="cv-spec-list">
+          {SECTION_META.map((sec) => (
+            <li>
+              <span class="cv-spec-name">{sec.label}</span>
+              <span class="cv-spec-val p-mono">
+                {sec.count} 题 × {sec.perScore} 分 = {sec.total} 分
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div class="cv-spec-foot">
+          <span>单卷题量：72 题</span>
+          <span>推荐时长：120 分钟</span>
+        </div>
+      </aside>
+    </section>
 
-    <!-- 题型分布筛选条 -->
-    <div class="qb-filter-bar" id="qb-filter-bar" role="tablist" aria-label="按大题筛选">
-      <button type="button" class="qb-chip active" data-sec="all">全部 (72)</button>
-      {SECTION_META.map((sec) => (
-        <button type="button" class="qb-chip" data-sec={sec.key}>
-          {sec.label} ({sec.count})
-        </button>
-      ))}
-    </div>
+    <!-- 三大独立入口卷册卡片 -->
+    <section class="cv-cards" aria-label="考试与题库入口">
+      <a href="/QB/java/paper-a/" class="cv-card cv-card-a">
+        <div>
+          <div class="cv-card-top">
+            <span class="cv-card-code p-mono">PAPER A</span>
+            <span class="cv-card-sub">72 题 · 120 分钟 · 独立考场</span>
+          </div>
+          <h2 class="cv-card-title p-serif">期末模拟卷 A</h2>
+          <p class="cv-card-desc">
+            基础与面向对象综合：覆盖 JVM、循环控制、数组与 String 常量池、继承多态、集合 IO、多线程与 UDP，含 switch 与 Shape 抽象类两道编程题。
+          </p>
+          <div class="cv-tags">
+            <span>单题聚焦 / 整卷双模式</span>
+            <span>快捷键作答</span>
+            <span>自动阅卷</span>
+          </div>
+        </div>
+        <div class="cv-card-foot">
+          <span class="cv-stat p-mono" id="stat-paper-a">进度：未开始</span>
+          <span class="cv-enter">进入考场 →</span>
+        </div>
+      </a>
 
-    <!-- 实时进度与交卷栏 -->
-    <div class="qb-status-bar">
-      <div class="qb-progress-info">
-        <span class="qb-mono" id="qb-progress-text">已答 0 / 72</span>
-        <span class="qb-dot">·</span>
-        <span class="qb-mono qb-score-pill" id="qb-score-inline">未交卷</span>
-      </div>
-      <div class="qb-action-group">
-        <button type="button" class="qb-btn qb-btn-ghost" id="qb-wrong-only" hidden>
-          只看错题
-        </button>
-        <button type="button" class="qb-btn qb-btn-ghost" id="qb-reset-btn">
-          重做本卷
-        </button>
-        <button type="button" class="qb-btn qb-btn-primary" id="qb-submit-btn">
-          交卷判分
-        </button>
-      </div>
-    </div>
+      <a href="/QB/java/paper-b/" class="cv-card cv-card-b">
+        <div>
+          <div class="cv-card-top">
+            <span class="cv-card-code p-mono">PAPER B</span>
+            <span class="cv-card-sub">72 题 · 120 分钟 · 独立考场</span>
+          </div>
+          <h2 class="cv-card-title p-serif">期末模拟卷 B</h2>
+          <p class="cv-card-desc">
+            进阶提分与易错辨析：与卷 A 144 题完全零重复，强化类型溢出、switch 穿透、finally 执行序、序列化、死锁与 TCP，含图书汇总与 Calculator 接口编程题。
+          </p>
+          <div class="cv-tags">
+            <span>与卷 A 零重复</span>
+            <span>难题标记</span>
+            <span>错题复盘</span>
+          </div>
+        </div>
+        <div class="cv-card-foot">
+          <span class="cv-stat p-mono" id="stat-paper-b">进度：未开始</span>
+          <span class="cv-enter">进入考场 →</span>
+        </div>
+      </a>
 
-    <!-- 可折叠答题卡 -->
-    <div class="qb-sheet" id="qb-sheet" hidden></div>
-  </section>
+      <a href="/QB/java/bank/" class="cv-card cv-card-bank">
+        <div>
+          <div class="cv-card-top">
+            <span class="cv-card-code p-mono">FULL BANK</span>
+            <span class="cv-card-sub">6 大题型 · 全量 735 题</span>
+          </div>
+          <h2 class="cv-card-title p-serif">Java 全量总题库</h2>
+          <p class="cv-card-desc">
+            完整收录原复习题库全部题目：单选 415 · 多选 84 · 填空 38 · 判断 95 · 编程 89 · 简答与综合实践 14，支持实时关键词搜索、错题本、收藏夹与背题模式。
+          </p>
+          <div class="cv-tags">
+            <span>全文搜索</span>
+            <span>自动错题本</span>
+            <span>背题速刷</span>
+          </div>
+        </div>
+        <div class="cv-card-foot">
+          <span class="cv-stat p-mono" id="stat-bank">共 735 题 · 已刷 0 题</span>
+          <span class="cv-enter">打开题库 →</span>
+        </div>
+      </a>
+    </section>
 
-  <!-- 交卷成绩汇总面板 -->
-  <section class="qb-summary" id="qb-summary" hidden aria-live="polite"></section>
-
-  <!-- 试卷主体 -->
-  <div id="qb-exam-root" class="qb-exam-root">
-    <noscript>
-      <p class="qb-noscript">请启用 JavaScript 以加载并作答交互式期末模拟试卷。</p>
-    </noscript>
+    <footer class="cv-footer">
+      <span>所有作答记录、错题本与收藏均安全保存在当前浏览器本地，刷新或切换页面不会丢失。</span>
+    </footer>
   </div>
-
-  <!-- 底部快捷交卷/回顶 -->
-  <div class="qb-bottom-bar qb-print-hide">
-    <button type="button" class="qb-btn qb-btn-ghost" id="qb-back-top">↑ 回到顶部</button>
-    <button type="button" class="qb-btn qb-btn-primary" id="qb-submit-bottom">交卷判分</button>
-  </div>
-
-  <script id="java-papers-data" type="application/json" set:html={safePapersJson}></script>
-  <script id="java-sections-data" type="application/json" set:html={safeSectionsJson}></script>
-</BaseLayout>
+</PaperLayout>
 
 <script>
-  import type {
-    ExamPaper,
-    FillQuestion,
-    JudgeQuestion,
-    MultipleQuestion,
-    ProgrammingQuestion,
-    SingleQuestion,
-  } from '../../../data/qb/java-papers';
-
-  interface SectionMeta {
-    key: 'single' | 'multiple' | 'fill' | 'judge' | 'programming';
-    label: string;
-    count: number;
-    perScore: number;
-    total: number;
-    range: string;
-  }
-
-  interface PaperState {
-    single: Record<number, string>;
-    multiple: Record<number, string[]>;
-    fill: Record<number, string[]>;
-    judge: Record<number, boolean>;
-    progCode: Record<number, string>;
-    progScore: Record<number, number>;
-    submitted: boolean;
-  }
-
-  const papersEl = document.getElementById('java-papers-data');
-  const sectionsEl = document.getElementById('java-sections-data');
-  const PAPERS: ExamPaper[] = papersEl ? JSON.parse(papersEl.textContent || '[]') : [];
-  const SECTIONS: SectionMeta[] = sectionsEl ? JSON.parse(sectionsEl.textContent || '[]') : [];
-
-  const STORAGE_PREFIX = 'tomsawyer:qb:java:v1:';
-  const ACTIVE_PAPER_KEY = `${STORAGE_PREFIX}activePaper`;
-
-  let activePaperId: 'paper-a' | 'paper-b' = 'paper-a';
-  let activeSection: 'all' | SectionMeta['key'] = 'all';
-  let studyMode = false;
-  let wrongOnly = false;
-  let sheetOpen = false;
-  const revealedSet = new Set<string>();
-
-  const rootEl = document.getElementById('qb-exam-root') as HTMLElement;
-  const bannerEl = document.getElementById('qb-paper-banner') as HTMLElement;
-  const summaryEl = document.getElementById('qb-summary') as HTMLElement;
-  const sheetEl = document.getElementById('qb-sheet') as HTMLElement;
-  const progressTextEl = document.getElementById('qb-progress-text') as HTMLElement;
-  const scoreInlineEl = document.getElementById('qb-score-inline') as HTMLElement;
-  const studyBtn = document.getElementById('qb-toggle-study') as HTMLButtonElement;
-  const sheetBtn = document.getElementById('qb-toggle-sheet') as HTMLButtonElement;
-  const wrongOnlyBtn = document.getElementById('qb-wrong-only') as HTMLButtonElement;
-  const submitBtn = document.getElementById('qb-submit-btn') as HTMLButtonElement;
-  const submitBottomBtn = document.getElementById('qb-submit-bottom') as HTMLButtonElement;
-  const resetBtn = document.getElementById('qb-reset-btn') as HTMLButtonElement;
-  const printBtn = document.getElementById('qb-print-btn') as HTMLButtonElement;
-  const backTopBtn = document.getElementById('qb-back-top') as HTMLButtonElement;
-
-  function emptyState(): PaperState {
-    return {
-      single: {},
-      multiple: {},
-      fill: {},
-      judge: {},
-      progCode: {},
-      progScore: {},
-      submitted: false,
-    };
-  }
-
-  function loadState(paperId: string): PaperState {
+  function countPaperProgress(key: string): { answered: number; submitted: boolean; label: string } {
     try {
-      const raw = localStorage.getItem(STORAGE_PREFIX + paperId);
-      if (!raw) return emptyState();
-      const parsed = JSON.parse(raw);
-      return {
-        single: parsed.single ?? {},
-        multiple: parsed.multiple ?? {},
-        fill: parsed.fill ?? {},
-        judge: parsed.judge ?? {},
-        progCode: parsed.progCode ?? {},
-        progScore: parsed.progScore ?? {},
-        submitted: Boolean(parsed.submitted),
-      };
+      const raw = localStorage.getItem(key);
+      if (!raw) return { answered: 0, submitted: false, label: '进度：未开始' };
+      const st = JSON.parse(raw);
+      const s = Object.keys(st.single ?? {}).length;
+      const m = Object.values(st.multiple ?? {}).filter((v: any) => Array.isArray(v) && v.length > 0).length;
+      const f = Object.values(st.fill ?? {}).filter((v: any) => Array.isArray(v) && v.some((x) => x && x.trim())).length;
+      const j = Object.keys(st.judge ?? {}).length;
+      const pSet = new Set([
+        ...Object.entries(st.progCode ?? {})
+          .filter(([, v]) => typeof v === 'string' && v.trim().length > 0)
+          .map(([k]) => k),
+        ...Object.keys(st.progScore ?? {}),
+      ]);
+      const answered = s + m + f + j + pSet.size;
+      if (st.submitted) {
+        return { answered, submitted: true, label: `已交卷 · 作答 ${answered} / 72` };
+      }
+      if (answered === 0) return { answered: 0, submitted: false, label: '进度：未开始' };
+      return { answered, submitted: false, label: `进行中：已答 ${answered} / 72` };
     } catch {
-      return emptyState();
+      return { answered: 0, submitted: false, label: '进度：未开始' };
     }
   }
 
-  function saveState(paperId: string, state: PaperState): void {
+  const statA = document.getElementById('stat-paper-a');
+  const statB = document.getElementById('stat-paper-b');
+  const statBank = document.getElementById('stat-bank');
+
+  if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:java:v1:paper-a').label;
+  if (statB) statB.textContent = countPaperProgress('tomsawyer:qb:java:v1:paper-b').label;
+
+  if (statBank) {
     try {
-      localStorage.setItem(STORAGE_PREFIX + paperId, JSON.stringify(state));
+      const raw = localStorage.getItem('tomsawyer:qb:java:bank:v1');
+      if (raw) {
+        const b = JSON.parse(raw);
+        const done = Object.keys(b.done ?? {}).length;
+        const wrong = Array.isArray(b.wrongs) ? b.wrongs.length : 0;
+        const fav = Array.isArray(b.favs) ? b.favs.length : 0;
+        statBank.textContent = `已刷 ${done} / 735 · 错题 ${wrong} · 收藏 ${fav}`;
+      }
     } catch {
-      /* ignore storage quota */
+      /* ignore */
     }
   }
-
-  const states: Record<string, PaperState> = {};
-  PAPERS.forEach((p) => {
-    states[p.id] = loadState(p.id);
-  });
-
-  try {
-    const savedActive = localStorage.getItem(ACTIVE_PAPER_KEY);
-    if (savedActive === 'paper-a' || savedActive === 'paper-b') {
-      activePaperId = savedActive;
-    }
-  } catch {
-    /* ignore */
-  }
-
-  function currentPaper(): ExamPaper {
-    return PAPERS.find((p) => p.id === activePaperId) ?? PAPERS[0];
-  }
-
-  function currentState(): PaperState {
-    return states[activePaperId];
-  }
-
-  function escapeHtml(s: string): string {
-    return s
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function normFill(s: string): string {
-    return s
-      .trim()
-      .replace(/；/g, ';')
-      .replace(/（/g, '(')
-      .replace(/）/g, ')')
-      .replace(/\s+/g, ' ')
-      .replace(/\s*=\s*/g, '=')
-      .replace(/;$/, '')
-      .toLowerCase();
-  }
-
-  function isBlankCorrect(input: string, accepted: string[]): boolean {
-    const val = normFill(input);
-    if (!val) return false;
-    return accepted.some((ans) => normFill(ans) === val);
-  }
-
-  function gradeFill(q: FillQuestion, inputs: string[] | undefined): { score: number; full: boolean; blankOk: boolean[] } {
-    const arr = inputs ?? [];
-    const blankOk = q.blanks.map((acc, i) => isBlankCorrect(arr[i] ?? '', acc));
-    const okCount = blankOk.filter(Boolean).length;
-    const score = Number(((okCount / q.blanks.length) * 3).toFixed(1));
-    return { score, full: okCount === q.blanks.length, blankOk };
-  }
-
-  function isSingleAnswered(st: PaperState, no: number): boolean {
-    return typeof st.single[no] === 'string' && st.single[no].length > 0;
-  }
-  function isMultipleAnswered(st: PaperState, no: number): boolean {
-    return Array.isArray(st.multiple[no]) && st.multiple[no].length > 0;
-  }
-  function isFillAnswered(st: PaperState, no: number): boolean {
-    const arr = st.fill[no];
-    return Array.isArray(arr) && arr.some((v) => v && v.trim().length > 0);
-  }
-  function isJudgeAnswered(st: PaperState, no: number): boolean {
-    return typeof st.judge[no] === 'boolean';
-  }
-  function isProgAnswered(st: PaperState, no: number): boolean {
-    const hasCode = typeof st.progCode[no] === 'string' && st.progCode[no].trim().length > 0;
-    const hasScore = typeof st.progScore[no] === 'number';
-    return hasCode || hasScore;
-  }
-
-  function computeGrades(paper: ExamPaper, st: PaperState) {
-    let singleScore = 0;
-    let multiScore = 0;
-    let fillScore = 0;
-    let judgeScore = 0;
-    let progScore = 0;
-    let answered = 0;
-    let wrongCount = 0;
-
-    const statusMap: Record<number, 'empty' | 'answered' | 'correct' | 'wrong' | 'self'> = {};
-
-    for (const q of paper.singles) {
-      const ans = st.single[q.no];
-      const has = isSingleAnswered(st, q.no);
-      if (has) answered++;
-      if (st.submitted) {
-        if (ans === q.answer) {
-          singleScore += 1;
-          statusMap[q.no] = 'correct';
-        } else {
-          wrongCount++;
-          statusMap[q.no] = 'wrong';
-        }
-      } else {
-        statusMap[q.no] = has ? 'answered' : 'empty';
-      }
-    }
-
-    for (const q of paper.multiples) {
-      const ans = [...(st.multiple[q.no] ?? [])].sort().join('');
-      const std = [...q.answer].sort().join('');
-      const has = isMultipleAnswered(st, q.no);
-      if (has) answered++;
-      if (st.submitted) {
-        if (ans === std) {
-          multiScore += 1;
-          statusMap[q.no] = 'correct';
-        } else {
-          wrongCount++;
-          statusMap[q.no] = 'wrong';
-        }
-      } else {
-        statusMap[q.no] = has ? 'answered' : 'empty';
-      }
-    }
-
-    for (const q of paper.fills) {
-      const has = isFillAnswered(st, q.no);
-      if (has) answered++;
-      if (st.submitted) {
-        const res = gradeFill(q, st.fill[q.no]);
-        fillScore += res.score;
-        if (res.full) {
-          statusMap[q.no] = 'correct';
-        } else {
-          wrongCount++;
-          statusMap[q.no] = 'wrong';
-        }
-      } else {
-        statusMap[q.no] = has ? 'answered' : 'empty';
-      }
-    }
-
-    for (const q of paper.judges) {
-      const has = isJudgeAnswered(st, q.no);
-      if (has) answered++;
-      if (st.submitted) {
-        if (st.judge[q.no] === q.answer) {
-          judgeScore += 1;
-          statusMap[q.no] = 'correct';
-        } else {
-          wrongCount++;
-          statusMap[q.no] = 'wrong';
-        }
-      } else {
-        statusMap[q.no] = has ? 'answered' : 'empty';
-      }
-    }
-
-    for (const q of paper.programmings) {
-      const has = isProgAnswered(st, q.no);
-      if (has) answered++;
-      const sc = st.progScore[q.no];
-      if (typeof sc === 'number') {
-        progScore += sc;
-      }
-      if (st.submitted) {
-        statusMap[q.no] = typeof sc === 'number' ? (sc >= 6 ? 'correct' : 'wrong') : 'self';
-      } else {
-        statusMap[q.no] = has ? 'answered' : 'empty';
-      }
-    }
-
-    const objectiveTotal = Number((singleScore + multiScore + fillScore + judgeScore).toFixed(1));
-    const total = Number((objectiveTotal + progScore).toFixed(1));
-
-    return {
-      answered,
-      wrongCount,
-      singleScore,
-      multiScore,
-      fillScore: Number(fillScore.toFixed(1)),
-      judgeScore,
-      progScore,
-      objectiveTotal,
-      total,
-      statusMap,
-    };
-  }
-
-  function renderCodeBlock(code: string): string {
-    return `<pre class="qb-code"><code>${escapeHtml(code)}</code></pre>`;
-  }
-
-  function revealKey(no: number): string {
-    return `${activePaperId}:${no}`;
-  }
-
-  function isAnswerVisible(no: number, st: PaperState): boolean {
-    return studyMode || st.submitted || revealedSet.has(revealKey(no));
-  }
-
-  function renderSingleCard(q: SingleQuestion, st: PaperState): string {
-    const userAns = st.single[q.no] ?? '';
-    const showAns = isAnswerVisible(q.no, st);
-    const isCorrect = userAns === q.answer;
-    const isWrong = st.submitted && !isCorrect;
-    if (wrongOnly && st.submitted && isCorrect) return '';
-
-    const optsHtml = q.options
-      .map((opt) => {
-        const selected = userAns === opt.key;
-        const classes = ['qb-opt'];
-        if (selected) classes.push('selected');
-        if (showAns && opt.key === q.answer) classes.push('is-right');
-        if (st.submitted && selected && opt.key !== q.answer) classes.push('is-wrong');
-        return `
-          <button type="button" class="${classes.join(' ')}" data-act="single" data-no="${q.no}" data-val="${opt.key}">
-            <span class="qb-opt-key">${opt.key}</span>
-            <span class="qb-opt-text">${escapeHtml(opt.text)}</span>
-          </button>
-        `;
-      })
-      .join('');
-
-    const badge = st.submitted
-      ? `<span class="qb-judge-badge ${isCorrect ? 'ok' : 'err'}">${isCorrect ? '✓ +1分' : '✕ 0分'}</span>`
-      : '';
-
-    const answerBox = showAns
-      ? `<div class="qb-ans-box">
-          <span class="qb-ans-label">标准答案：</span>
-          <strong class="qb-ans-val">${q.answer}</strong>
-          ${st.submitted && userAns ? `<span class="qb-ans-mine">你的选择：${userAns}</span>` : ''}
-          ${st.submitted && !userAns ? `<span class="qb-ans-mine">未作答</span>` : ''}
-        </div>`
-      : '';
-
-    return `
-      <article class="qb-card ${isWrong ? 'card-wrong' : ''}" id="q-${q.no}">
-        <header class="qb-card-head">
-          <div class="qb-card-left">
-            <span class="qb-qno">#${String(q.no).padStart(2, '0')}</span>
-            <span class="qb-tag">${escapeHtml(q.tag)}</span>
-            <span class="qb-pts">1分</span>
-            ${badge}
-          </div>
-          ${!st.submitted && !studyMode ? `<button type="button" class="qb-mini-btn" data-act="reveal" data-no="${q.no}">${showAns ? '隐藏答案' : '看答案'}</button>` : ''}
-        </header>
-        <div class="qb-stem">${escapeHtml(q.stem)}</div>
-        ${q.code ? renderCodeBlock(q.code) : ''}
-        <div class="qb-opts">${optsHtml}</div>
-        ${answerBox}
-      </article>
-    `;
-  }
-
-  function renderMultipleCard(q: MultipleQuestion, st: PaperState): string {
-    const userArr = st.multiple[q.no] ?? [];
-    const userStr = [...userArr].sort().join('');
-    const stdStr = [...q.answer].sort().join('');
-    const showAns = isAnswerVisible(q.no, st);
-    const isCorrect = userStr === stdStr;
-    const isWrong = st.submitted && !isCorrect;
-    if (wrongOnly && st.submitted && isCorrect) return '';
-
-    const optsHtml = q.options
-      .map((opt) => {
-        const selected = userArr.includes(opt.key);
-        const inStd = q.answer.includes(opt.key);
-        const classes = ['qb-opt', 'qb-opt-multi'];
-        if (selected) classes.push('selected');
-        if (showAns && inStd) classes.push('is-right');
-        if (st.submitted && selected && !inStd) classes.push('is-wrong');
-        return `
-          <button type="button" class="${classes.join(' ')}" data-act="multiple" data-no="${q.no}" data-val="${opt.key}">
-            <span class="qb-opt-key">${opt.key}</span>
-            <span class="qb-opt-text">${escapeHtml(opt.text)}</span>
-          </button>
-        `;
-      })
-      .join('');
-
-    const badge = st.submitted
-      ? `<span class="qb-judge-badge ${isCorrect ? 'ok' : 'err'}">${isCorrect ? '✓ +1分' : '✕ 0分'}</span>`
-      : '';
-
-    const answerBox = showAns
-      ? `<div class="qb-ans-box">
-          <span class="qb-ans-label">标准答案：</span>
-          <strong class="qb-ans-val">${stdStr}</strong>
-          ${st.submitted ? `<span class="qb-ans-mine">你的选择：${userStr || '未作答'}</span>` : ''}
-        </div>`
-      : '';
-
-    return `
-      <article class="qb-card ${isWrong ? 'card-wrong' : ''}" id="q-${q.no}">
-        <header class="qb-card-head">
-          <div class="qb-card-left">
-            <span class="qb-qno">#${String(q.no).padStart(2, '0')}</span>
-            <span class="qb-tag">${escapeHtml(q.tag)}</span>
-            <span class="qb-pts">多选 · 1分</span>
-            ${badge}
-          </div>
-          ${!st.submitted && !studyMode ? `<button type="button" class="qb-mini-btn" data-act="reveal" data-no="${q.no}">${showAns ? '隐藏答案' : '看答案'}</button>` : ''}
-        </header>
-        <div class="qb-stem">${escapeHtml(q.stem)}</div>
-        ${q.code ? renderCodeBlock(q.code) : ''}
-        <div class="qb-opts">${optsHtml}</div>
-        ${answerBox}
-      </article>
-    `;
-  }
-
-  function renderFillCard(q: FillQuestion, st: PaperState): string {
-    const inputs = st.fill[q.no] ?? [];
-    const showAns = isAnswerVisible(q.no, st);
-    const graded = gradeFill(q, inputs);
-    const isWrong = st.submitted && !graded.full;
-    if (wrongOnly && st.submitted && graded.full) return '';
-
-    const inputsHtml = q.blanks
-      .map((_, idx) => {
-        const val = inputs[idx] ?? '';
-        const cls = ['qb-fill-input'];
-        if (st.submitted) cls.push(graded.blankOk[idx] ? 'is-right' : 'is-wrong');
-        return `
-          <label class="qb-fill-row">
-            <span class="qb-fill-idx">空 (${idx + 1})</span>
-            <input
-              type="text"
-              class="${cls.join(' ')}"
-              data-act="fill"
-              data-no="${q.no}"
-              data-idx="${idx}"
-              value="${escapeHtml(val)}"
-              placeholder="请输入第 ${idx + 1} 空答案..."
-              autocomplete="off"
-              spellcheck="false"
-            />
-          </label>
-        `;
-      })
-      .join('');
-
-    const badge = st.submitted
-      ? `<span class="qb-judge-badge ${graded.full ? 'ok' : 'err'}">${graded.full ? '✓ +3分' : `${graded.score > 0 ? '△' : '✕'} +${graded.score}分`}</span>`
-      : '';
-
-    const answerBox = showAns
-      ? `<div class="qb-ans-box">
-          <span class="qb-ans-label">参考答案：</span>
-          <strong class="qb-ans-val">${escapeHtml(q.displayAnswer)}</strong>
-        </div>`
-      : '';
-
-    return `
-      <article class="qb-card ${isWrong ? 'card-wrong' : ''}" id="q-${q.no}">
-        <header class="qb-card-head">
-          <div class="qb-card-left">
-            <span class="qb-qno">#${String(q.no).padStart(2, '0')}</span>
-            <span class="qb-tag">${escapeHtml(q.tag)}</span>
-            <span class="qb-pts">填空 · 3分</span>
-            ${badge}
-          </div>
-          ${!st.submitted && !studyMode ? `<button type="button" class="qb-mini-btn" data-act="reveal" data-no="${q.no}">${showAns ? '隐藏答案' : '看答案'}</button>` : ''}
-        </header>
-        <div class="qb-stem">${escapeHtml(q.stem)}</div>
-        ${q.code ? renderCodeBlock(q.code) : ''}
-        ${q.afterCode ? `<div class="qb-after-code">${escapeHtml(q.afterCode)}</div>` : ''}
-        <div class="qb-fill-group">${inputsHtml}</div>
-        ${answerBox}
-      </article>
-    `;
-  }
-
-  function renderJudgeCard(q: JudgeQuestion, st: PaperState): string {
-    const hasAns = typeof st.judge[q.no] === 'boolean';
-    const userVal = st.judge[q.no];
-    const showAns = isAnswerVisible(q.no, st);
-    const isCorrect = hasAns && userVal === q.answer;
-    const isWrong = st.submitted && !isCorrect;
-    if (wrongOnly && st.submitted && isCorrect) return '';
-
-    const choices = [
-      { val: true, label: '✓ 正确（对）' },
-      { val: false, label: '✕ 错误（错）' },
-    ];
-
-    const optsHtml = choices
-      .map((c) => {
-        const selected = hasAns && userVal === c.val;
-        const classes = ['qb-judge-opt'];
-        if (selected) classes.push('selected');
-        if (showAns && c.val === q.answer) classes.push('is-right');
-        if (st.submitted && selected && c.val !== q.answer) classes.push('is-wrong');
-        return `
-          <button type="button" class="${classes.join(' ')}" data-act="judge" data-no="${q.no}" data-val="${c.val ? '1' : '0'}">
-            ${c.label}
-          </button>
-        `;
-      })
-      .join('');
-
-    const badge = st.submitted
-      ? `<span class="qb-judge-badge ${isCorrect ? 'ok' : 'err'}">${isCorrect ? '✓ +1分' : '✕ 0分'}</span>`
-      : '';
-
-    const answerBox = showAns
-      ? `<div class="qb-ans-box">
-          <span class="qb-ans-label">标准答案：</span>
-          <strong class="qb-ans-val">${q.answer ? '✓ 正确' : '✕ 错误'}</strong>
-        </div>`
-      : '';
-
-    return `
-      <article class="qb-card ${isWrong ? 'card-wrong' : ''}" id="q-${q.no}">
-        <header class="qb-card-head">
-          <div class="qb-card-left">
-            <span class="qb-qno">#${String(q.no).padStart(2, '0')}</span>
-            <span class="qb-tag">${escapeHtml(q.tag)}</span>
-            <span class="qb-pts">判断 · 1分</span>
-            ${badge}
-          </div>
-          ${!st.submitted && !studyMode ? `<button type="button" class="qb-mini-btn" data-act="reveal" data-no="${q.no}">${showAns ? '隐藏答案' : '看答案'}</button>` : ''}
-        </header>
-        <div class="qb-stem">${escapeHtml(q.stem)}</div>
-        <div class="qb-judge-row">${optsHtml}</div>
-        ${answerBox}
-      </article>
-    `;
-  }
-
-  function renderProgrammingCard(q: ProgrammingQuestion, st: PaperState): string {
-    const draft = st.progCode[q.no] ?? '';
-    const selfScore = st.progScore[q.no];
-    const showAns = isAnswerVisible(q.no, st);
-    if (wrongOnly && st.submitted && typeof selfScore === 'number' && selfScore >= 6) return '';
-
-    const scoreSteps = [0, 2, 4, 6, 8, 10];
-    const selfScoreBar = `
-      <div class="qb-self-score">
-        <span class="qb-self-label">程序题自评（计入总分）：</span>
-        <div class="qb-self-btns">
-          ${scoreSteps
-            .map(
-              (s) => `
-              <button type="button" class="qb-score-chip ${selfScore === s ? 'active' : ''}" data-act="prog-score" data-no="${q.no}" data-val="${s}">
-                ${s}分
-              </button>
-            `,
-            )
-            .join('')}
-        </div>
-      </div>
-    `;
-
-    return `
-      <article class="qb-card qb-card-prog" id="q-${q.no}">
-        <header class="qb-card-head">
-          <div class="qb-card-left">
-            <span class="qb-qno">#${String(q.no).padStart(2, '0')}</span>
-            <span class="qb-tag">${escapeHtml(q.tag)}</span>
-            <span class="qb-pts">程序题 · 10分</span>
-            ${typeof selfScore === 'number' ? `<span class="qb-judge-badge ${selfScore >= 6 ? 'ok' : 'err'}">自评 ${selfScore} / 10 分</span>` : ''}
-          </div>
-          <button type="button" class="qb-mini-btn" data-act="reveal" data-no="${q.no}">
-            ${showAns ? '收起参考代码' : '展开参考代码'}
-          </button>
-        </header>
-        <h3 class="qb-prog-title">${escapeHtml(q.title)}</h3>
-        <div class="qb-prog-stem">${escapeHtml(q.stem).replace(/\n/g, '<br />')}</div>
-        <div class="qb-prog-editor-wrap">
-          <div class="qb-editor-label">在线手写代码草稿区（支持 Tab 缩进，自动保存）：</div>
-          <textarea
-            class="qb-prog-textarea"
-            data-act="prog-code"
-            data-no="${q.no}"
-            rows="10"
-            spellcheck="false"
-            placeholder="// 在此编写你的 Java 代码..."
-          >${escapeHtml(draft)}</textarea>
-        </div>
-        ${selfScoreBar}
-        ${
-          showAns
-            ? `<div class="qb-prog-ans">
-                <div class="qb-prog-ans-head">
-                  <span>参考代码（Java）</span>
-                  <button type="button" class="qb-mini-btn" data-act="copy-code" data-no="${q.no}">复制代码</button>
-                </div>
-                ${renderCodeBlock(q.answerCode)}
-              </div>`
-            : ''
-        }
-      </article>
-    `;
-  }
-
-  function renderSectionHeader(sec: SectionMeta): string {
-    return `
-      <div class="qb-sec-head" id="sec-${sec.key}">
-        <span class="qb-sec-prompt">$</span>
-        <span class="qb-sec-title">${sec.label}</span>
-        <span class="qb-sec-meta"># 第 ${sec.range} 题 · 共 ${sec.count} 题 · 每题 ${sec.perScore} 分 · 小计 ${sec.total} 分</span>
-      </div>
-    `;
-  }
-
-  function renderSheet(paper: ExamPaper, grades: ReturnType<typeof computeGrades>): void {
-    const groups = [
-      { title: '一、单选', nos: paper.singles.map((q) => q.no) },
-      { title: '二、多选', nos: paper.multiples.map((q) => q.no) },
-      { title: '三、填空', nos: paper.fills.map((q) => q.no) },
-      { title: '四、判断', nos: paper.judges.map((q) => q.no) },
-      { title: '五、程序', nos: paper.programmings.map((q) => q.no) },
-    ];
-    sheetEl.innerHTML = groups
-      .map(
-        (g) => `
-        <div class="qb-sheet-group">
-          <div class="qb-sheet-title">${g.title}</div>
-          <div class="qb-sheet-grid">
-            ${g.nos
-              .map(
-                (no) => `
-                <button type="button" class="qb-sheet-cell st-${grades.statusMap[no]}" data-jump="${no}">
-                  ${no}
-                </button>
-              `,
-              )
-              .join('')}
-          </div>
-        </div>
-      `,
-      )
-      .join('');
-  }
-
-  function renderSummary(st: PaperState, grades: ReturnType<typeof computeGrades>): void {
-    if (!st.submitted) {
-      summaryEl.hidden = true;
-      summaryEl.innerHTML = '';
-      return;
-    }
-    summaryEl.hidden = false;
-    summaryEl.innerHTML = `
-      <div class="qb-summary-card">
-        <div class="qb-summary-top">
-          <div>
-            <div class="qb-summary-kicker">$ exam --grade ${activePaperId}</div>
-            <div class="qb-summary-score">
-              <span class="qb-big-num">${grades.total}</span>
-              <span class="qb-big-den">/ 100 分</span>
-            </div>
-            <div class="qb-summary-sub">
-              客观题（单选+多选+填空+判断）：<strong>${grades.objectiveTotal} / 80</strong> 分 ·
-              程序题自评：<strong>${grades.progScore} / 20</strong> 分 ·
-              错题/未满分：<strong>${grades.wrongCount}</strong> 题
-            </div>
-          </div>
-        </div>
-        <div class="qb-breakdown">
-          <div class="qb-bd-item"><span>一、单选</span><strong>${grades.singleScore} / 20</strong></div>
-          <div class="qb-bd-item"><span>二、多选</span><strong>${grades.multiScore} / 30</strong></div>
-          <div class="qb-bd-item"><span>三、填空</span><strong>${grades.fillScore} / 15</strong></div>
-          <div class="qb-bd-item"><span>四、判断</span><strong>${grades.judgeScore} / 15</strong></div>
-          <div class="qb-bd-item"><span>五、程序</span><strong>${grades.progScore} / 20</strong></div>
-        </div>
-      </div>
-    `;
-  }
-
-  function updateHeaderStats(): void {
-    const paper = currentPaper();
-    const st = currentState();
-    const grades = computeGrades(paper, st);
-
-    progressTextEl.textContent = `已答 ${grades.answered} / ${paper.totalQuestions}`;
-    if (st.submitted) {
-      scoreInlineEl.textContent = `得分 ${grades.total} / 100（客观 ${grades.objectiveTotal}/80）`;
-      scoreInlineEl.classList.add('is-graded');
-      wrongOnlyBtn.hidden = false;
-      wrongOnlyBtn.textContent = wrongOnly ? `显示全部` : `只看错题 (${grades.wrongCount})`;
-      wrongOnlyBtn.classList.toggle('active', wrongOnly);
-      submitBtn.textContent = '已交卷';
-      submitBottomBtn.textContent = '查看成绩单';
-    } else {
-      scoreInlineEl.textContent = studyMode ? '背题模式' : '答题中';
-      scoreInlineEl.classList.remove('is-graded');
-      wrongOnlyBtn.hidden = true;
-      submitBtn.textContent = '交卷判分';
-      submitBottomBtn.textContent = '交卷判分';
-    }
-
-    renderSummary(st, grades);
-    if (sheetOpen) {
-      renderSheet(paper, grades);
-    }
-  }
-
-  function renderAll(): void {
-    const paper = currentPaper();
-    const st = currentState();
-
-    // Update paper tabs
-    document.querySelectorAll<HTMLButtonElement>('.qb-tab').forEach((btn) => {
-      const isAct = btn.dataset.paper === paper.id;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-    });
-
-    // Update section chips
-    document.querySelectorAll<HTMLButtonElement>('.qb-chip').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.sec === activeSection);
-    });
-
-    // Banner
-    bannerEl.innerHTML = `
-      <div class="qb-banner-title">${escapeHtml(paper.title)} · <span>${escapeHtml(paper.subtitle)}</span></div>
-      <div class="qb-banner-focus">${escapeHtml(paper.focus)}</div>
-    `;
-
-    // Mode buttons
-    studyBtn.textContent = studyMode ? '背题模式：开' : '背题模式：关';
-    studyBtn.setAttribute('aria-pressed', studyMode ? 'true' : 'false');
-    studyBtn.classList.toggle('active', studyMode);
-    sheetEl.hidden = !sheetOpen;
-    sheetBtn.setAttribute('aria-expanded', sheetOpen ? 'true' : 'false');
-    sheetBtn.classList.toggle('active', sheetOpen);
-
-    // Build sections HTML
-    const chunks: string[] = [];
-    const want = (k: SectionMeta['key']) => activeSection === 'all' || activeSection === k;
-
-    if (want('single')) {
-      const body = paper.singles.map((q) => renderSingleCard(q, st)).filter(Boolean).join('');
-      if (body || !wrongOnly) {
-        chunks.push(renderSectionHeader(SECTIONS[0]) + (body || '<p class="qb-empty-tip">本大题全部答对，无错题 🎉</p>'));
-      }
-    }
-    if (want('multiple')) {
-      const body = paper.multiples.map((q) => renderMultipleCard(q, st)).filter(Boolean).join('');
-      if (body || !wrongOnly) {
-        chunks.push(renderSectionHeader(SECTIONS[1]) + (body || '<p class="qb-empty-tip">本大题全部答对，无错题 🎉</p>'));
-      }
-    }
-    if (want('fill')) {
-      const body = paper.fills.map((q) => renderFillCard(q, st)).filter(Boolean).join('');
-      if (body || !wrongOnly) {
-        chunks.push(renderSectionHeader(SECTIONS[2]) + (body || '<p class="qb-empty-tip">本大题全部答对，无错题 🎉</p>'));
-      }
-    }
-    if (want('judge')) {
-      const body = paper.judges.map((q) => renderJudgeCard(q, st)).filter(Boolean).join('');
-      if (body || !wrongOnly) {
-        chunks.push(renderSectionHeader(SECTIONS[3]) + (body || '<p class="qb-empty-tip">本大题全部答对，无错题 🎉</p>'));
-      }
-    }
-    if (want('programming')) {
-      const body = paper.programmings.map((q) => renderProgrammingCard(q, st)).filter(Boolean).join('');
-      if (body || !wrongOnly) {
-        chunks.push(renderSectionHeader(SECTIONS[4]) + (body || '<p class="qb-empty-tip">本大题已达标。</p>'));
-      }
-    }
-
-    rootEl.innerHTML = chunks.join('');
-    updateHeaderStats();
-  }
-
-  // Event delegation for exam questions
-  rootEl.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
-    if (!target) return;
-    const act = target.dataset.act;
-    const no = Number(target.dataset.no);
-    const val = target.dataset.val ?? '';
-    const st = currentState();
-    const paper = currentPaper();
-
-    if (act === 'single') {
-      if (st.submitted) return;
-      st.single[no] = val;
-      saveState(paper.id, st);
-      renderAll();
-    } else if (act === 'multiple') {
-      if (st.submitted) return;
-      const cur = new Set(st.multiple[no] ?? []);
-      if (cur.has(val)) cur.delete(val);
-      else cur.add(val);
-      st.multiple[no] = [...cur].sort();
-      saveState(paper.id, st);
-      renderAll();
-    } else if (act === 'judge') {
-      if (st.submitted) return;
-      st.judge[no] = val === '1';
-      saveState(paper.id, st);
-      renderAll();
-    } else if (act === 'reveal') {
-      const key = revealKey(no);
-      if (revealedSet.has(key)) revealedSet.delete(key);
-      else revealedSet.add(key);
-      renderAll();
-    } else if (act === 'prog-score') {
-      st.progScore[no] = Number(val);
-      saveState(paper.id, st);
-      renderAll();
-    } else if (act === 'copy-code') {
-      const pq = paper.programmings.find((p) => p.no === no);
-      if (pq && navigator.clipboard) {
-        navigator.clipboard.writeText(pq.answerCode).then(() => {
-          target.textContent = '已复制 ✓';
-          setTimeout(() => {
-            target.textContent = '复制代码';
-          }, 1500);
-        });
-      }
-    }
-  });
-
-  // Live input persistence without destroying focus
-  rootEl.addEventListener('input', (e) => {
-    const el = e.target as HTMLInputElement | HTMLTextAreaElement;
-    const act = el.dataset.act;
-    if (!act) return;
-    const no = Number(el.dataset.no);
-    const st = currentState();
-    const paper = currentPaper();
-
-    if (act === 'fill') {
-      const idx = Number(el.dataset.idx);
-      const arr = st.fill[no] ? [...st.fill[no]] : [];
-      arr[idx] = el.value;
-      st.fill[no] = arr;
-      saveState(paper.id, st);
-      updateHeaderStats();
-    } else if (act === 'prog-code') {
-      st.progCode[no] = el.value;
-      saveState(paper.id, st);
-      updateHeaderStats();
-    }
-  });
-
-  // Support Tab indentation inside programming textarea
-  rootEl.addEventListener('keydown', (e) => {
-    const el = e.target as HTMLTextAreaElement;
-    if (el.dataset.act === 'prog-code' && e.key === 'Tab') {
-      e.preventDefault();
-      const start = el.selectionStart;
-      const end = el.selectionEnd;
-      el.value = el.value.slice(0, start) + '    ' + el.value.slice(end);
-      el.selectionStart = el.selectionEnd = start + 4;
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-  });
-
-  // Toolbar controls
-  document.querySelectorAll<HTMLButtonElement>('.qb-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const pid = btn.dataset.paper;
-      if (pid === 'paper-a' || pid === 'paper-b') {
-        activePaperId = pid;
-        wrongOnly = false;
-        try {
-          localStorage.setItem(ACTIVE_PAPER_KEY, pid);
-        } catch {
-          /* ignore */
-        }
-        renderAll();
-      }
-    });
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('.qb-chip').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeSection = (btn.dataset.sec as typeof activeSection) ?? 'all';
-      renderAll();
-    });
-  });
-
-  studyBtn.addEventListener('click', () => {
-    studyMode = !studyMode;
-    renderAll();
-  });
-
-  sheetBtn.addEventListener('click', () => {
-    sheetOpen = !sheetOpen;
-    renderAll();
-  });
-
-  sheetEl.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-jump]');
-    if (!btn) return;
-    const no = Number(btn.dataset.jump);
-    if (activeSection !== 'all') {
-      activeSection = 'all';
-      renderAll();
-    }
-    const target = document.getElementById(`q-${no}`);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  });
-
-  function handleSubmit(): void {
-    const paper = currentPaper();
-    const st = currentState();
-    if (st.submitted) {
-      summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    const grades = computeGrades(paper, st);
-    if (grades.answered < 70) {
-      const ok = window.confirm(
-        `当前已作答 ${grades.answered} / ${paper.totalQuestions} 题，确定现在交卷并查看解析吗？`,
-      );
-      if (!ok) return;
-    }
-    st.submitted = true;
-    saveState(paper.id, st);
-    renderAll();
-    summaryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  submitBtn.addEventListener('click', handleSubmit);
-  submitBottomBtn.addEventListener('click', handleSubmit);
-
-  wrongOnlyBtn.addEventListener('click', () => {
-    wrongOnly = !wrongOnly;
-    renderAll();
-  });
-
-  resetBtn.addEventListener('click', () => {
-    const paper = currentPaper();
-    if (!window.confirm(`确定清空「${paper.title}」的全部作答记录并重新开始吗？`)) return;
-    states[paper.id] = emptyState();
-    wrongOnly = false;
-    revealedSet.clear();
-    saveState(paper.id, states[paper.id]);
-    renderAll();
-  });
-
-  printBtn.addEventListener('click', () => {
-    window.print();
-  });
-
-  backTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  renderAll();
 </script>
 
-<style is:global>
-  :root {
-    --qb-err: #cf3c3c;
-    --qb-ok-bg: rgb(33 196 99 / 10%);
-    --qb-err-bg: rgb(207 60 60 / 10%);
-    --qb-sel-bg: rgb(22 22 22 / 6%);
-    --qb-card-bg: #ffffff;
-  }
-  :root[data-theme='dark'] {
-    --qb-err: #f06a6a;
-    --qb-ok-bg: rgb(53 217 116 / 12%);
-    --qb-err-bg: rgb(240 106 106 / 14%);
-    --qb-sel-bg: rgb(234 237 230 / 8%);
-    --qb-card-bg: #131613;
+<style>
+  .cv-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
   }
 
-  .qb-top {
-    margin-top: 26px;
-  }
-
-  .qb-toolbar {
-    margin: 26px 0 18px;
-    padding: 16px 0 14px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  /* 顶部学术报头 */
+  .cv-header {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
     gap: 14px;
-  }
-
-  .qb-row {
-    display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--p-ink);
   }
-  .qb-row-between {
-    justify-content: space-between;
-  }
-
-  .qb-paper-tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .qb-tab {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 5px 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .qb-tab:hover {
-    color: var(--ink);
-    border-color: var(--muted);
-  }
-  .qb-tab.active {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
-  }
-
-  .qb-mode-group,
-  .qb-action-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .qb-btn {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    border-radius: 4px;
-    padding: 5px 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: 1px solid var(--line);
-    background: none;
-    color: var(--text);
-  }
-  .qb-btn-ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent-dark);
-  }
-  .qb-btn-ghost.active {
-    border-color: var(--accent);
-    color: var(--accent-dark);
-    background: var(--qb-ok-bg);
-  }
-  .qb-btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0b1910;
-    font-weight: 700;
-  }
-  .qb-btn-primary:hover {
-    filter: brightness(1.06);
-  }
-
-  .qb-paper-banner {
-    padding: 10px 14px;
-    border-left: 3px solid var(--accent);
-    background: var(--qb-sel-bg);
-    border-radius: 0 4px 4px 0;
-  }
-  .qb-banner-title {
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .qb-banner-title span {
-    font-weight: 400;
-    color: var(--accent-dark);
-  }
-  .qb-banner-focus {
-    margin-top: 4px;
-    font-size: 13px;
-    line-height: 1.65;
-    color: var(--muted);
-  }
-
-  .qb-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-  .qb-chip {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 3px 10px;
-    cursor: pointer;
-    transition: all 0.18s;
-  }
-  .qb-chip:hover {
-    color: var(--ink);
-    border-color: var(--muted);
-  }
-  .qb-chip.active {
-    border-color: var(--accent);
-    color: var(--accent-dark);
-    background: var(--qb-ok-bg);
-  }
-
-  .qb-status-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 4px;
-  }
-  .qb-progress-info {
+  .cv-brand {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-  .qb-mono {
-    font-family: var(--font-mono);
-  }
-  .qb-dot {
-    color: var(--faint);
-  }
-  .qb-score-pill.is-graded {
-    color: var(--accent-dark);
-    font-weight: 700;
-  }
-
-  /* 答题卡 */
-  .qb-sheet[hidden],
-  .qb-summary[hidden],
-  .qb-btn[hidden] {
-    display: none !important;
-  }
-  .qb-sheet {
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--qb-card-bg);
-    display: flex;
-    flex-direction: column;
     gap: 12px;
-  }
-  .qb-sheet-title {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .qb-sheet-grid {
-    display: flex;
     flex-wrap: wrap;
-    gap: 5px;
   }
-  .qb-sheet-cell {
-    width: 30px;
-    height: 26px;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    border-radius: 3px;
-    border: 1px solid var(--line);
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .qb-sheet-cell:hover {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-  .qb-sheet-cell.st-answered {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
-  }
-  .qb-sheet-cell.st-correct {
-    background: var(--qb-ok-bg);
-    border-color: var(--accent);
-    color: var(--accent-dark);
+  .cv-logo {
+    font-size: 18px;
     font-weight: 700;
+    color: var(--p-accent);
+    letter-spacing: 0.02em;
   }
-  .qb-sheet-cell.st-wrong {
-    background: var(--qb-err-bg);
-    border-color: var(--qb-err);
-    color: var(--qb-err);
-    font-weight: 700;
-  }
-  .qb-sheet-cell.st-self {
-    border-color: var(--amber);
-    color: var(--amber);
-  }
-
-  /* 成绩汇总 */
-  .qb-summary {
-    margin: 18px 0 8px;
-  }
-  .qb-summary-card {
-    background: var(--term-bg);
-    border: 1px solid var(--term-line);
-    border-radius: 8px;
-    padding: 18px 20px;
-    color: var(--term-text);
-    font-family: var(--font-mono);
-  }
-  .qb-summary-kicker {
+  .cv-edition {
     font-size: 12px;
-    color: var(--accent);
-    margin-bottom: 6px;
+    padding: 2px 9px;
+    border: 1px solid var(--p-border-strong);
+    color: var(--p-muted);
   }
-  .qb-summary-score {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-  .qb-big-num {
-    font-size: 34px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1.1;
-  }
-  .qb-big-den {
-    font-size: 14px;
-    color: var(--term-dim);
-  }
-  .qb-summary-sub {
-    margin-top: 8px;
-    font-size: 12.5px;
-    color: var(--term-dim);
-    font-family: var(--font-sans);
-  }
-  .qb-summary-sub strong {
-    color: var(--term-text);
-    font-family: var(--font-mono);
-  }
-  .qb-breakdown {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--term-line);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 8px;
-  }
-  .qb-bd-item {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 12px;
-    color: var(--term-dim);
-  }
-  .qb-bd-item strong {
-    font-size: 14px;
-    color: var(--term-text);
-  }
-
-  /* 大题标题 */
-  .qb-sec-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px;
-    font-family: var(--font-mono);
-    margin: 38px 0 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px dashed var(--line);
-  }
-  .qb-sec-prompt {
-    color: var(--accent);
-    font-weight: 700;
-  }
-  .qb-sec-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .qb-sec-meta {
-    font-size: 12px;
-    color: var(--faint);
-  }
-
-  /* 题目卡片 */
-  .qb-card {
-    margin: 14px 0;
-    padding: 16px 18px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--qb-card-bg);
-    transition: border-color 0.2s;
-  }
-  .qb-card.card-wrong {
-    border-color: var(--qb-err);
-  }
-  .qb-card-head {
+  .cv-nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 16px;
     flex-wrap: wrap;
-  }
-  .qb-card-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .qb-qno {
-    font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
   }
-  .qb-tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 0 7px;
-    line-height: 1.7;
+  .cv-nav-link {
+    color: var(--p-text);
+    transition: color 0.16s;
   }
-  .qb-pts {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--faint);
+  .cv-nav-link:hover {
+    color: var(--p-accent);
   }
-  .qb-judge-badge {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 1px 7px;
-    border-radius: 3px;
+  .cv-nav-dim {
+    color: var(--p-muted);
   }
-  .qb-judge-badge.ok {
-    background: var(--qb-ok-bg);
-    color: var(--accent-dark);
-  }
-  .qb-judge-badge.err {
-    background: var(--qb-err-bg);
-    color: var(--qb-err);
-  }
-  .qb-mini-btn {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--muted);
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 2px 8px;
-    cursor: pointer;
-    transition: all 0.18s;
-  }
-  .qb-mini-btn:hover {
-    color: var(--accent-dark);
-    border-color: var(--accent);
-  }
-
-  .qb-stem {
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--ink);
-    word-break: break-word;
-  }
-  .qb-after-code {
-    margin-top: 8px;
-    font-size: 14px;
-    color: var(--text);
-  }
-
-  .qb-code {
-    margin: 10px 0 12px;
-    padding: 12px 14px;
-    background: var(--term-bg);
-    border: 1px solid var(--term-line);
-    border-radius: 6px;
-    overflow-x: auto;
-    font-family: var(--font-mono);
-    font-size: 12.8px;
-    line-height: 1.65;
-    color: var(--term-text);
-  }
-
-  /* 选项 */
-  .qb-opts {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .qb-opt {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    width: 100%;
-    text-align: left;
-    padding: 8px 12px;
-    border: 1px solid var(--line);
+  .cv-theme-btn {
+    font-size: 12px;
+    padding: 4px 11px;
     border-radius: 5px;
-    background: none;
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.6;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-surface);
+    color: var(--p-ink);
     cursor: pointer;
-    transition: all 0.15s;
+    transition: border-color 0.16s, color 0.16s;
   }
-  .qb-opt:hover {
-    border-color: var(--muted);
-    background: var(--qb-sel-bg);
+  .cv-theme-btn:hover {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
   }
-  .qb-opt-key {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
+
+  /* 双栏学术封面 Hero */
+  .cv-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 36px;
+    align-items: center;
+    padding: 44px 0 40px;
+    border-bottom: 1px solid var(--p-border);
+  }
+  .cv-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .cv-title {
+    margin: 12px 0 16px;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.28;
+    font-weight: 700;
+    color: var(--p-ink);
+    letter-spacing: -0.01em;
+  }
+  .cv-lead {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--p-muted);
+    max-width: 560px;
+  }
+  .cv-cta-row {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+  }
+  .cv-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    color: var(--muted);
-    margin-top: 1px;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.18s;
   }
-  .qb-opt-multi .qb-opt-key {
-    border-radius: 4px;
+  .cv-btn-primary {
+    background: var(--p-accent);
+    color: var(--p-accent-text);
+    border: 1px solid var(--p-accent);
   }
-  .qb-opt.selected {
-    border-color: var(--ink);
-    background: var(--qb-sel-bg);
+  .cv-btn-primary:hover {
+    background: var(--p-accent-hover);
+    border-color: var(--p-accent-hover);
   }
-  .qb-opt.selected .qb-opt-key {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
-  }
-  .qb-opt.is-right {
-    border-color: var(--accent);
-    background: var(--qb-ok-bg);
-  }
-  .qb-opt.is-right .qb-opt-key {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0b1910;
-  }
-  .qb-opt.is-wrong {
-    border-color: var(--qb-err);
-    background: var(--qb-err-bg);
-  }
-  .qb-opt.is-wrong .qb-opt-key {
-    background: var(--qb-err);
-    border-color: var(--qb-err);
+  .cv-btn-secondary {
+    background: var(--p-ok);
     color: #ffffff;
+    border: 1px solid var(--p-ok);
+  }
+  .cv-btn-secondary:hover {
+    filter: brightness(1.06);
+  }
+  .cv-btn-outline {
+    background: var(--p-surface);
+    color: var(--p-ink);
+    border: 1px solid var(--p-border-strong);
+  }
+  .cv-btn-outline:hover {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
   }
 
-  /* 填空 */
-  .qb-fill-group {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  /* 右侧典藏考纲分值单 */
+  .cv-spec-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    box-shadow: var(--p-shadow);
   }
-  .qb-fill-row {
+  .cv-spec-head {
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--p-border-strong);
   }
-  .qb-fill-idx {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    color: var(--muted);
-    min-width: 48px;
+  .cv-spec-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--p-ink);
   }
-  .qb-fill-input {
-    flex: 1;
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    padding: 7px 11px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--ink);
-    outline: none;
-    transition: border-color 0.18s;
-  }
-  .qb-fill-input:focus {
-    border-color: var(--accent);
-  }
-  .qb-fill-input.is-right {
-    border-color: var(--accent);
-    background: var(--qb-ok-bg);
-  }
-  .qb-fill-input.is-wrong {
-    border-color: var(--qb-err);
-    background: var(--qb-err-bg);
-  }
-
-  /* 判断 */
-  .qb-judge-row {
-    margin-top: 12px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .qb-judge-opt {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    padding: 8px 12px;
-    border: 1px solid var(--line);
+  .cv-spec-total {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
     border-radius: 5px;
-    background: none;
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s;
+    background: var(--p-accent-soft);
+    color: var(--p-accent);
   }
-  .qb-judge-opt:hover {
-    border-color: var(--muted);
-    background: var(--qb-sel-bg);
-  }
-  .qb-judge-opt.selected {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
-  }
-  .qb-judge-opt.is-right {
-    border-color: var(--accent);
-    background: var(--qb-ok-bg);
-    color: var(--accent-dark);
-    font-weight: 700;
-  }
-  .qb-judge-opt.is-wrong {
-    border-color: var(--qb-err);
-    background: var(--qb-err-bg);
-    color: var(--qb-err);
-    font-weight: 700;
-  }
-
-  /* 答案条 */
-  .qb-ans-box {
-    margin-top: 12px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    background: var(--qb-ok-bg);
-    border-left: 3px solid var(--accent);
-    font-size: 13px;
+  .cv-spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 10px;
+  }
+  .cv-spec-list li {
+    display: flex;
     align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
   }
-  .qb-ans-label {
-    color: var(--muted);
+  .cv-spec-name {
+    color: var(--p-ink);
   }
-  .qb-ans-val {
-    font-family: var(--font-mono);
-    color: var(--accent-dark);
+  .cv-spec-val {
+    color: var(--p-muted);
+    font-size: 12.5px;
+    white-space: nowrap;
   }
-  .qb-ans-mine {
-    font-family: var(--font-mono);
+  .cv-spec-foot {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--p-border);
+    display: flex;
+    justify-content: space-between;
     font-size: 12px;
-    color: var(--muted);
-    margin-left: auto;
+    color: var(--p-muted);
   }
 
-  /* 程序题 */
-  .qb-prog-title {
-    margin: 2px 0 8px;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink);
+  /* 三大入口卡片 */
+  .cv-cards {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
-  .qb-prog-stem {
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: var(--text);
-  }
-  .qb-prog-editor-wrap {
-    margin-top: 14px;
-  }
-  .qb-editor-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .qb-prog-textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--term-line);
-    border-radius: 6px;
-    background: var(--term-bg);
-    color: var(--term-text);
-    font-family: var(--font-mono);
-    font-size: 12.8px;
-    line-height: 1.6;
-    resize: vertical;
-    outline: none;
-  }
-  .qb-prog-textarea:focus {
-    border-color: var(--accent);
-  }
-  .qb-self-score {
-    margin-top: 12px;
+  .cv-card {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    border-radius: 10px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    box-shadow: var(--p-shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .cv-card:hover {
+    transform: translateY(-3px);
+  }
+  .cv-card-a {
+    border-top: 3.5px solid var(--p-accent);
+  }
+  .cv-card-a .cv-card-code,
+  .cv-card-a .cv-enter {
+    color: var(--p-accent);
+  }
+  .cv-card-b {
+    border-top: 3.5px solid var(--p-ok);
+  }
+  .cv-card-b .cv-card-code,
+  .cv-card-b .cv-enter {
+    color: var(--p-ok);
+  }
+  .cv-card-bank {
+    background: var(--p-surface-warm);
+    border-top: 3.5px solid var(--p-flag);
+  }
+  .cv-card-bank .cv-card-code,
+  .cv-card-bank .cv-enter {
+    color: var(--p-flag);
+  }
+
+  .cv-card-top {
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--line);
+    font-size: 11.5px;
+    margin-bottom: 10px;
   }
-  .qb-self-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
+  .cv-card-code {
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
-  .qb-self-btns {
+  .cv-card-sub {
+    color: var(--p-muted);
+  }
+  .cv-card-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  .cv-card-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--p-muted);
+  }
+  .cv-tags {
+    margin-top: 14px;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
-  .qb-score-chip {
-    font-family: var(--font-mono);
+  .cv-tags span {
     font-size: 11.5px;
-    padding: 3px 9px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
   }
-  .qb-score-chip:hover {
-    border-color: var(--accent);
-    color: var(--accent-dark);
-  }
-  .qb-score-chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0b1910;
-    font-weight: 700;
-  }
-  .qb-prog-ans {
-    margin-top: 14px;
-  }
-  .qb-prog-ans-head {
+  .cv-card-foot {
+    margin-top: 22px;
+    padding-top: 13px;
+    border-top: 1px solid var(--p-border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: var(--font-mono);
+    gap: 8px;
     font-size: 12px;
-    color: var(--accent-dark);
-    margin-bottom: 4px;
+  }
+  .cv-stat {
+    color: var(--p-muted);
+  }
+  .cv-enter {
+    font-weight: 700;
+    white-space: nowrap;
   }
 
-  .qb-empty-tip {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--accent-dark);
-    padding: 12px 0;
-  }
-
-  .qb-bottom-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 34px 0 42px;
+  .cv-footer {
+    margin-top: 40px;
     padding-top: 18px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--p-border);
+    font-size: 12.5px;
+    color: var(--p-faint);
+    text-align: center;
   }
 
-  .qb-noscript {
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    color: var(--muted);
-  }
-
-  @media (max-width: 600px) {
-    .qb-card {
-      padding: 14px 13px;
-    }
-    .qb-judge-row {
+  @media (max-width: 900px) {
+    .cv-hero {
       grid-template-columns: 1fr;
+      padding: 32px 0;
     }
-  }
-
-  @media print {
-    .site-header,
-    .site-footer,
-    .qb-toolbar,
-    .qb-mini-btn,
-    .qb-self-score,
-    .qb-prog-editor-wrap,
-    .qb-print-hide {
-      display: none !important;
-    }
-    .site-wrap {
-      max-width: 100% !important;
-      padding: 0 !important;
-    }
-    .qb-card {
-      break-inside: avoid;
-      border-color: #cccccc;
-    }
-    .qb-code {
-      background: #f5f5f5;
-      color: #111111;
-      border-color: #cccccc;
+    .cv-cards {
+      grid-template-columns: 1fr;
     }
   }
 </style>
