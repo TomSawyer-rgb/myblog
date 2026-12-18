@@ -5,12 +5,16 @@ import { SECTION_META } from '../../../data/qb/java-papers';
 <PaperLayout
   title="Java 期末模拟卷与总题库 · 清雅考卷"
   description="《面向对象程序设计（JAVA）》期末全真沉浸式模拟卷 A / B 与 735 题全量复习总题库。"
+  favicon="/QB/java/java-favicon.png"
 >
   <div class="cv-wrap">
     <!-- 顶部学术报头 -->
     <header class="cv-header">
       <div class="cv-brand">
-        <a href="/QB/" class="cv-logo p-serif">QB · 复习题库</a>
+        <a href="/QB/" class="cv-logo p-serif">
+          <img src="/QB/java/java-logo.png" alt="Java 图标" class="cv-logo-img" width="28" height="28" />
+          <span>QB · 复习题库</span>
+        </a>
         <span class="cv-edition">2026–2027 期末专版</span>
       </div>
       <nav class="cv-nav" aria-label="快捷导航">
@@ -211,10 +215,24 @@ import { SECTION_META } from '../../../data/qb/java-papers';
     flex-wrap: wrap;
   }
   .cv-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 18px;
     font-weight: 700;
     color: var(--p-accent);
     letter-spacing: 0.02em;
+  }
+  .cv-logo-img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 5px;
+  }
+  :global(:root[data-qb-theme='dark']) .cv-logo-img {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 2px;
   }
   .cv-edition {
     font-size: 12px;

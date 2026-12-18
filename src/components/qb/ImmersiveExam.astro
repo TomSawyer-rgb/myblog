@@ -17,6 +17,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
   title={`${paper.title} · 沉浸式模拟考场 · Java 期末复习`}
   description={`${paper.title}（${paper.subtitle}），72 题 100 分全真沉浸式模拟考试。`}
   immersive={true}
+  favicon="/QB/java/java-favicon.png"
 >
   <div class="ex-shell">
     <!-- 顶部极简沉浸考场条 -->
@@ -25,6 +26,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
         <div class="ex-top-left">
           <a href="/QB/java/" class="ex-back-btn" title="返回 Java 题库总览">← 总览</a>
           <div class="ex-title-group">
+            <img src="/QB/java/java-logo.png" alt="Java 图标" class="ex-logo-img" width="24" height="24" />
             <h1 class="ex-title p-serif">{paper.title}</h1>
             <span class="ex-subtitle" id="ex-cur-indicator">准备作答 · 共 72 题</span>
           </div>
@@ -1140,9 +1142,20 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
   }
   .ex-title-group {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    align-items: center;
+    gap: 9px;
     flex-wrap: wrap;
+  }
+  .ex-logo-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 5px;
+  }
+  :root[data-qb-theme='dark'] .ex-logo-img {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 2px;
   }
   .ex-title {
     margin: 0;

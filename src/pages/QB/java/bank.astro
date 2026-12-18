@@ -4,6 +4,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
 <PaperLayout
   title="Java 全量总题库（735 题）· 清雅考卷"
   description="《面向对象程序设计（JAVA）》全量 735 题复习母库：单选 415、多选 84、填空 38、判断 95、编程 89、简答与实践 14，支持搜索、即时判分、错题本与背题模式。"
+  favicon="/QB/java/java-favicon.png"
 >
   <div class="bk-wrap">
     <!-- 顶部报头 -->
@@ -11,6 +12,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
       <div class="bk-brand">
         <a href="/QB/java/" class="bk-back">← 返回 Java 总览</a>
         <div class="bk-title-box">
+          <img src="/QB/java/java-logo.png" alt="Java 图标" class="bk-logo-img" width="26" height="26" />
           <h1 class="bk-title p-serif">Java 全量总题库</h1>
           <span class="bk-sub p-mono" id="bk-header-stat">正在加载 735 题...</span>
         </div>
@@ -708,9 +710,20 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
   }
   .bk-title-box {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    align-items: center;
+    gap: 9px;
     flex-wrap: wrap;
+  }
+  .bk-logo-img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 5px;
+  }
+  :root[data-qb-theme='dark'] .bk-logo-img {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 2px;
   }
   .bk-title {
     margin: 0;
