@@ -2,8 +2,8 @@
 import PaperLayout from '../../../layouts/PaperLayout.astro';
 ---
 <PaperLayout
-  title="Java 全量总题库（735 题）· 清雅考卷"
-  description="《面向对象程序设计（JAVA）》全量 735 题复习母库：单选 415、多选 84、填空 38、判断 95、编程 89、简答与实践 14，支持搜索、即时判分、错题本与背题模式。"
+  title="Java 全量总题库（614 题）· 清雅考卷"
+  description="《面向对象程序设计（JAVA）》精简 614 题复习母库（已按考试大纲去重去超纲）：单选 347、多选 79、填空 34、判断 84、编程 59、简答与实践 11，支持搜索、即时判分、错题本与背题模式。"
   favicon="/QB/java/java-favicon.png"
 >
   <div class="bk-wrap">
@@ -14,7 +14,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
         <div class="bk-title-box">
           <img src="/QB/java/java-logo.png" alt="Java 图标" class="bk-logo-img" width="26" height="26" />
           <h1 class="bk-title p-serif">Java 全量总题库</h1>
-          <span class="bk-sub p-mono" id="bk-header-stat">正在加载 735 题...</span>
+          <span class="bk-sub p-mono" id="bk-header-stat">正在加载 614 题...</span>
         </div>
       </div>
       <div class="bk-top-actions">
@@ -48,13 +48,13 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
 
       <!-- 6 大题型分类条 -->
       <div class="bk-type-row" id="bk-type-tabs" role="tablist" aria-label="按题型筛选">
-        <button type="button" class="bk-chip active" data-type="all">全部 <span class="p-mono" data-cnt="all">735</span></button>
-        <button type="button" class="bk-chip" data-type="single">单选题 <span class="p-mono" data-cnt="single">415</span></button>
-        <button type="button" class="bk-chip" data-type="multiple">多选题 <span class="p-mono" data-cnt="multiple">84</span></button>
-        <button type="button" class="bk-chip" data-type="fill">填空题 <span class="p-mono" data-cnt="fill">38</span></button>
-        <button type="button" class="bk-chip" data-type="judge">判断题 <span class="p-mono" data-cnt="judge">95</span></button>
-        <button type="button" class="bk-chip" data-type="programming">编程与程序题 <span class="p-mono" data-cnt="programming">89</span></button>
-        <button type="button" class="bk-chip" data-type="short">简答与实践 <span class="p-mono" data-cnt="short">14</span></button>
+        <button type="button" class="bk-chip active" data-type="all">全部 <span class="p-mono" data-cnt="all">614</span></button>
+        <button type="button" class="bk-chip" data-type="single">单选题 <span class="p-mono" data-cnt="single">347</span></button>
+        <button type="button" class="bk-chip" data-type="multiple">多选题 <span class="p-mono" data-cnt="multiple">79</span></button>
+        <button type="button" class="bk-chip" data-type="fill">填空题 <span class="p-mono" data-cnt="fill">34</span></button>
+        <button type="button" class="bk-chip" data-type="judge">判断题 <span class="p-mono" data-cnt="judge">84</span></button>
+        <button type="button" class="bk-chip" data-type="programming">编程与程序题 <span class="p-mono" data-cnt="programming">59</span></button>
+        <button type="button" class="bk-chip" data-type="short">简答与实践 <span class="p-mono" data-cnt="short">11</span></button>
       </div>
 
       <!-- 匹配结果与分页大小 -->
@@ -79,7 +79,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
 
     <!-- 题目列表 -->
     <main id="bk-list" class="bk-list">
-      <div class="bk-loading p-serif">正在加载 735 道 Java 题库，请稍候...</div>
+      <div class="bk-loading p-serif">正在加载 614 道精简 Java 题库，请稍候...</div>
     </main>
 
     <!-- 底部分页 -->
@@ -654,7 +654,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
   bindPager(pagerTopEl);
   bindPager(pagerBottomEl);
 
-  // Fetch full 735-question bank JSON
+  // Fetch pruned 614-question bank JSON
   fetch('/QB/java/bank.json')
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -662,6 +662,22 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
     })
     .then((data) => {
       allItems = Array.isArray(data.items) ? data.items : [];
+      // 过滤已从精简题库中移除的历史本地记录，避免旧缓存导致统计虚高
+      const validUids = new Set(allItems.map((it) => it.uid));
+      const cleanDone: Record<string, boolean> = {};
+      Object.entries(progress.done).forEach(([uid, ok]) => {
+        if (validUids.has(uid)) cleanDone[uid] = Boolean(ok);
+      });
+      const cleanWrongs = progress.wrongs.filter((uid) => validUids.has(uid));
+      const cleanFavs = progress.favs.filter((uid) => validUids.has(uid));
+      if (
+        Object.keys(cleanDone).length !== Object.keys(progress.done).length ||
+        cleanWrongs.length !== progress.wrongs.length ||
+        cleanFavs.length !== progress.favs.length
+      ) {
+        progress = { done: cleanDone, wrongs: cleanWrongs, favs: cleanFavs };
+        saveProgress();
+      }
       const counts = data.counts ?? {};
       const setCnt = (key: string, val: number) => {
         const el = document.querySelector(`[data-cnt="${key}"]`);

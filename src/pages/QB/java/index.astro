@@ -4,7 +4,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
 ---
 <PaperLayout
   title="Java 期末模拟卷与总题库 · 清雅考卷"
-  description="《面向对象程序设计（JAVA）》期末全真沉浸式模拟卷 A / B 与 735 题全量复习总题库。"
+  description="《面向对象程序设计（JAVA）》期末全真沉浸式模拟卷 A / B 与 614 题精简复习总题库（已按考试大纲去重去超纲）。"
   favicon="/QB/java/java-favicon.png"
 >
   <div class="cv-wrap">
@@ -34,12 +34,12 @@ import { SECTION_META } from '../../../data/qb/java-papers';
           面向对象程序设计<br />期末模拟卷与全量题库
         </h1>
         <p class="cv-lead">
-          严格参照期末机考题型与分值分布编排，两套 72 题全真模拟卷互不重复，提供独立全宽沉浸考场；另收录完整 735 题复习母库，支持关键词检索、自动错题本与背题速览。
+          严格参照期末机考题型与分值分布编排，两套 72 题全真模拟卷互不重复，提供独立全宽沉浸考场；另收录已按考试大纲去重去超纲的 614 题精简复习母库，支持关键词检索、自动错题本与背题速览。
         </p>
         <div class="cv-cta-row">
           <a href="/QB/java/paper-a/" class="cv-btn cv-btn-primary">开始模拟卷 A</a>
           <a href="/QB/java/paper-b/" class="cv-btn cv-btn-secondary">开始模拟卷 B</a>
-          <a href="/QB/java/bank/" class="cv-btn cv-btn-outline">查阅 735 题总库</a>
+          <a href="/QB/java/bank/" class="cv-btn cv-btn-outline">查阅 614 题总库</a>
         </div>
       </div>
 
@@ -116,11 +116,11 @@ import { SECTION_META } from '../../../data/qb/java-papers';
         <div>
           <div class="cv-card-top">
             <span class="cv-card-code p-mono">FULL BANK</span>
-            <span class="cv-card-sub">6 大题型 · 全量 735 题</span>
+            <span class="cv-card-sub">已按大纲精简 · 共 614 题</span>
           </div>
-          <h2 class="cv-card-title p-serif">Java 全量总题库</h2>
+          <h2 class="cv-card-title p-serif">Java 精简总题库</h2>
           <p class="cv-card-desc">
-            完整收录原复习题库全部题目：单选 415 · 多选 84 · 填空 38 · 判断 95 · 编程 89 · 简答与综合实践 14，支持实时关键词搜索、错题本、收藏夹与背题模式。
+            已按考试大纲去重去超纲并清理无效占位题：单选 347 · 多选 79 · 填空 34 · 判断 84 · 编程 59 · 简答与实践 11，支持实时关键词搜索、错题本、收藏夹与背题模式。
           </p>
           <div class="cv-tags">
             <span>全文搜索</span>
@@ -129,7 +129,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
           </div>
         </div>
         <div class="cv-card-foot">
-          <span class="cv-stat p-mono" id="stat-bank">共 735 题 · 已刷 0 题</span>
+          <span class="cv-stat p-mono" id="stat-bank">共 614 题 · 已刷 0 题</span>
           <span class="cv-enter">打开题库 →</span>
         </div>
       </a>
@@ -183,7 +183,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
         const done = Object.keys(b.done ?? {}).length;
         const wrong = Array.isArray(b.wrongs) ? b.wrongs.length : 0;
         const fav = Array.isArray(b.favs) ? b.favs.length : 0;
-        statBank.textContent = `已刷 ${done} / 735 · 错题 ${wrong} · 收藏 ${fav}`;
+        statBank.textContent = `已刷 ${done} / 614 · 错题 ${wrong} · 收藏 ${fav}`;
       }
     } catch {
       /* ignore */

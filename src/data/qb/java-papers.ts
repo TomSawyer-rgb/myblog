@@ -2198,29 +2198,29 @@ export const JAVA_PAPERS: ExamPaper[] = [
       },
       {
         "no": 20,
-        "origId": 414,
-        "tag": "数组与算法",
-        "stem": "【动态规划】关于下列程序，哪一项叙述是正确的？（ ）",
+        "origId": 95,
+        "tag": "流程控制",
+        "stem": "现有如下一段 Java 代码，该代码的运行结果是（ ）",
         "options": [
           {
             "key": "A",
-            "text": "print方法是静态方法，方法体内不能用new int[n]动态创建数组"
+            "text": "146"
           },
           {
             "key": "B",
-            "text": "因为形参n的值不确定，所以int ah[ ] = new int[n];语句有编译错误"
+            "text": "有编译错误"
           },
           {
             "key": "C",
-            "text": "程序无编译错误，功能是输出n行的杨辉三角形"
+            "text": "246"
           },
           {
             "key": "D",
-            "text": "程序无编译错误，功能是输出n行的下三角矩阵，每行从第一个数是1，第二个数开始每个数是前两个数之和"
+            "text": "123"
           }
         ],
-        "answer": "C",
-        "code": "static void print(int n) {\n    int[] ah = new int[n];\n    ah[0] = 1;\n    System.out.println(ah[0]);\n    for (int i = 2; i <= n; i++) {\n        ah[i - 1] = 1;\n        for (int j = i - 2; j > 0; j--)\n            ah[j] = ah[j] + ah[j - 1];\n        for (int j = 0; j < i; j++)\n            System.out.print(ah[j] + \" \");\n        System.out.println();\n    }\n}"
+        "answer": "A",
+        "code": "public static void main(String[] args) {\n    for (int i = 1; i <= 3; i++) {\n        switch (i) {\n            case 1:\n                System.out.print(i);\n                break;\n            default:\n                System.out.print(i * 2);\n                break;\n        }\n    }\n}"
       }
     ],
     "multiples": [
