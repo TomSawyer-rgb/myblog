@@ -40,6 +40,21 @@ import PaperLayout from '../../layouts/PaperLayout.astro';
           <span class="hub-go">进入复习 →</span>
         </div>
       </a>
+
+      <a href="/QB/prob/" class="hub-card hub-card-prob">
+        <div class="hub-card-top">
+          <span class="hub-code p-mono">PROB · STATS</span>
+          <span class="hub-meta">2 套模拟卷 · 7 章 444 题</span>
+        </div>
+        <h2 class="hub-card-title p-serif">《概率论与数理统计》</h2>
+        <p class="hub-card-desc">
+          内置 KaTeX 数学公式排版，精选 2 套零重复期末模拟卷 A / B（各 33 题 / 100 分），总题库去重精编并按 7 大章节划分，含等价数值判分与分步解答。
+        </p>
+        <div class="hub-card-foot">
+          <span class="p-mono">/QB/prob</span>
+          <span class="hub-go">进入复习 →</span>
+        </div>
+      </a>
     </section>
   </div>
 </PaperLayout>
@@ -140,6 +155,16 @@ import PaperLayout from '../../layouts/PaperLayout.astro';
   .hub-card:hover {
     transform: translateY(-2px);
     border-color: var(--p-accent);
+  }
+  .hub-card-prob {
+    border-top-color: var(--p-ok);
+  }
+  .hub-card-prob .hub-code,
+  .hub-card-prob .hub-go {
+    color: var(--p-ok);
+  }
+  .hub-card-prob:hover {
+    border-color: var(--p-ok);
   }
   .hub-card-top {
     display: flex;

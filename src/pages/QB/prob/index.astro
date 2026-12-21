@@ -1,0 +1,665 @@
+---
+import PaperLayout from '../../../layouts/PaperLayout.astro';
+import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
+---
+<PaperLayout
+  title="概率论与数理统计期末模拟卷与分章节题库 · 清雅考卷"
+  description="《概率论与数理统计》期末沉浸式模拟卷 A / B 与去重精编分章节总题库。"
+  favicon="/QB/prob/prob-favicon.svg"
+>
+  <div class="cv-wrap">
+    <!-- 顶部学术报头 -->
+    <header class="cv-header">
+      <div class="cv-brand">
+        <a href="/QB/" class="cv-logo p-serif">
+          <img src="/QB/prob/prob-favicon.svg" alt="概率论图标" class="cv-logo-img" width="28" height="28" />
+          <span>QB · 复习题库</span>
+        </a>
+        <span class="cv-edition">概率论与数理统计 · 期末专版</span>
+      </div>
+      <nav class="cv-nav" aria-label="快捷导航">
+        <a href="/QB/prob/paper-a/" class="cv-nav-link">模拟卷 A</a>
+        <a href="/QB/prob/paper-b/" class="cv-nav-link">模拟卷 B</a>
+        <a href="/QB/prob/bank/" class="cv-nav-link">分章节题库</a>
+        <a href="/" class="cv-nav-link cv-nav-dim">返回博客</a>
+        <button type="button" class="cv-theme-btn" data-qb-theme-toggle>深夜墨卷</button>
+      </nav>
+    </header>
+
+    <!-- 双栏学术封面 Hero -->
+    <section class="cv-hero">
+      <div class="cv-hero-left">
+        <div class="cv-kicker">Probability Theory &amp; Mathematical Statistics</div>
+        <h1 class="cv-title p-serif">
+          概率论与数理统计<br />期末模拟卷与分章节题库
+        </h1>
+        <p class="cv-lead">
+          汇集 8 份 PDF 习题册与小题汇总并完成严格去重与 LaTeX 公式精排。两套 33 题经典模拟卷零重复覆盖全书高频考点，总题库按 7 大章节划分，支持逐章刷题、即时判分、错题本与分步解答背题。
+        </p>
+        <div class="cv-cta-row">
+          <a href="/QB/prob/paper-a/" class="cv-btn cv-btn-primary">开始模拟卷 A</a>
+          <a href="/QB/prob/paper-b/" class="cv-btn cv-btn-secondary">开始模拟卷 B</a>
+          <a href="/QB/prob/bank/" class="cv-btn cv-btn-outline" id="cta-bank-btn">进入分章节题库</a>
+        </div>
+      </div>
+
+      <!-- 右侧：考纲分值明细 -->
+      <aside class="cv-spec-card" aria-label="模拟试卷结构明细">
+        <div class="cv-spec-head">
+          <span class="cv-spec-title p-serif">模拟试卷结构明细</span>
+          <span class="cv-spec-total p-mono">满分 100 分</span>
+        </div>
+        <ul class="cv-spec-list">
+          {PROB_SECTION_META.map((sec) => (
+            <li>
+              <span class="cv-spec-name">{sec.label}</span>
+              <span class="cv-spec-val p-mono">
+                {sec.count} 题 × {sec.perScore} 分 = {sec.total} 分
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div class="cv-spec-foot">
+          <span>单卷题量：33 题</span>
+          <span>推荐时长：120 分钟</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 三大入口卷册卡片 -->
+    <section class="cv-cards" aria-label="考试与题库入口">
+      <a href="/QB/prob/paper-a/" class="cv-card cv-card-a">
+        <div>
+          <div class="cv-card-top">
+            <span class="cv-card-code p-mono">PAPER A</span>
+            <span class="cv-card-sub">33 题 · 120 分钟 · 独立考场</span>
+          </div>
+          <h2 class="cv-card-title p-serif">期末模拟卷 A</h2>
+          <p class="cv-card-desc">
+            基础通法与高频核心：重点覆盖古典概型、全概率与贝叶斯、一维分布与正态标准化、二维联合/边缘与独立性、期望方差、中心极限定理与参数估计基础。
+          </p>
+          <div class="cv-tags">
+            <span>KaTeX 公式排版</span>
+            <span>单题 / 整卷双模式</span>
+            <span>自动阅卷</span>
+          </div>
+        </div>
+        <div class="cv-card-foot">
+          <span class="cv-stat p-mono" id="stat-prob-a">进度：未开始</span>
+          <span class="cv-enter">进入考场 →</span>
+        </div>
+      </a>
+
+      <a href="/QB/prob/paper-b/" class="cv-card cv-card-b">
+        <div>
+          <div class="cv-card-top">
+            <span class="cv-card-code p-mono">PAPER B</span>
+            <span class="cv-card-sub">33 题 · 120 分钟 · 独立考场</span>
+          </div>
+          <h2 class="cv-card-title p-serif">期末模拟卷 B</h2>
+          <p class="cv-card-desc">
+            综合变式与易错辨析：与卷 A 66 题严格零重复，强化条件分布、相关系数与不相关性辨析、三大抽样分布、矩估计与最大似然估计、区间估计等重难点。
+          </p>
+          <div class="cv-tags">
+            <span>与卷 A 零重复</span>
+            <span>难题标记</span>
+            <span>分步解析</span>
+          </div>
+        </div>
+        <div class="cv-card-foot">
+          <span class="cv-stat p-mono" id="stat-prob-b">进度：未开始</span>
+          <span class="cv-enter">进入考场 →</span>
+        </div>
+      </a>
+
+      <a href="/QB/prob/bank/" class="cv-card cv-card-bank">
+        <div>
+          <div class="cv-card-top">
+            <span class="cv-card-code p-mono">CHAPTER BANK</span>
+            <span class="cv-card-sub" id="bank-card-sub">7 大章节 · 已去重精编</span>
+          </div>
+          <h2 class="cv-card-title p-serif">分章节总题库</h2>
+          <p class="cv-card-desc">
+            剔除高度重复题与无效抄写题，按 7 个章节模块归档选择、填空、判断与计算/证明题，全部附标准答案、等价数值判分与简洁解析。
+          </p>
+          <div class="cv-tags">
+            <span>按章刷题</span>
+            <span>全文搜索</span>
+            <span>自动错题本</span>
+          </div>
+        </div>
+        <div class="cv-card-foot">
+          <span class="cv-stat p-mono" id="stat-prob-bank">加载统计中...</span>
+          <span class="cv-enter">打开题库 →</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- 分章节练习直达网格 -->
+    <section class="cv-ch-section" aria-label="分章节练习">
+      <div class="cv-ch-head">
+        <h2 class="cv-ch-title p-serif">分章节练习直达</h2>
+        <span class="cv-ch-sub">点击任意章节即可进入对应章节的刷题与背题界面</span>
+      </div>
+      <div class="cv-ch-grid" id="cv-ch-grid">
+        <div class="cv-ch-loading">正在读取章节题量统计...</div>
+      </div>
+    </section>
+
+    <footer class="cv-footer">
+      <span>所有作答记录、错题本、收藏与自评分数均保存在当前浏览器本地，与 Java 题库互不干扰。</span>
+    </footer>
+  </div>
+</PaperLayout>
+
+<script>
+  function countPaperProgress(key: string): string {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return '进度：未开始';
+      const st = JSON.parse(raw);
+      const s = Object.keys(st.single ?? {}).length;
+      const f = Object.values(st.fill ?? {}).filter((v: any) => Array.isArray(v) && v.some((x) => x && x.trim())).length;
+      const j = Object.keys(st.judge ?? {}).length;
+      const cSet = new Set([
+        ...Object.entries(st.calcDraft ?? {})
+          .filter(([, v]) => typeof v === 'string' && v.trim().length > 0)
+          .map(([k]) => k),
+        ...Object.keys(st.calcScore ?? {}),
+      ]);
+      const answered = s + f + j + cSet.size;
+      if (st.submitted) return `已交卷 · 作答 ${answered} / 33`;
+      if (answered === 0) return '进度：未开始';
+      return `进行中：已答 ${answered} / 33`;
+    } catch {
+      return '进度：未开始';
+    }
+  }
+
+  const statA = document.getElementById('stat-prob-a');
+  const statB = document.getElementById('stat-prob-b');
+  if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:prob:v1:paper-a');
+  if (statB) statB.textContent = countPaperProgress('tomsawyer:qb:prob:v1:paper-b');
+
+  let doneMap: Record<string, boolean> = {};
+  let wrongsLen = 0;
+  let favsLen = 0;
+  try {
+    const raw = localStorage.getItem('tomsawyer:qb:prob:bank:v1');
+    if (raw) {
+      const b = JSON.parse(raw);
+      doneMap = b.done ?? {};
+      wrongsLen = Array.isArray(b.wrongs) ? b.wrongs.length : 0;
+      favsLen = Array.isArray(b.favs) ? b.favs.length : 0;
+    }
+  } catch {
+    /* ignore */
+  }
+
+  fetch('/QB/prob/bank.json')
+    .then((r) => r.json())
+    .then((data) => {
+      const items: Array<{ uid: string; chapter: number; type: string }> = Array.isArray(data.items) ? data.items : [];
+      const chapters: Array<{ id: number; name: string; short: string; count: number }> = Array.isArray(data.chapters)
+        ? data.chapters
+        : [];
+      const total = items.length;
+      const doneTotal = Object.keys(doneMap).length;
+
+      const ctaBtn = document.getElementById('cta-bank-btn');
+      if (ctaBtn) ctaBtn.textContent = `查阅 ${total} 题分章节总库`;
+
+      const bankSub = document.getElementById('bank-card-sub');
+      if (bankSub) bankSub.textContent = `${chapters.length} 大章节 · 共 ${total} 题`;
+
+      const statBank = document.getElementById('stat-prob-bank');
+      if (statBank) statBank.textContent = `已刷 ${doneTotal} / ${total} · 错题 ${wrongsLen} · 收藏 ${favsLen}`;
+
+      const grid = document.getElementById('cv-ch-grid');
+      if (grid) {
+        grid.innerHTML = chapters
+          .map((ch) => {
+            const chItems = items.filter((it) => it.chapter === ch.id);
+            const chDone = chItems.filter((it) => it.uid in doneMap).length;
+            const sCnt = chItems.filter((it) => it.type === 'single').length;
+            const fCnt = chItems.filter((it) => it.type === 'fill').length;
+            const jCnt = chItems.filter((it) => it.type === 'judge').length;
+            const cCnt = chItems.filter((it) => it.type === 'calc').length;
+            const pct = ch.count > 0 ? Math.round((chDone / ch.count) * 100) : 0;
+            const parts: string[] = [];
+            if (sCnt) parts.push(`单选 ${sCnt}`);
+            if (fCnt) parts.push(`填空 ${fCnt}`);
+            if (jCnt) parts.push(`判断 ${jCnt}`);
+            if (cCnt) parts.push(`计算 ${cCnt}`);
+            return `
+              <a href="/QB/prob/bank/?ch=${ch.id}" class="cv-ch-card">
+                <div class="cv-ch-card-top">
+                  <span class="cv-ch-idx p-mono">CH ${String(ch.id).padStart(2, '0')}</span>
+                  <span class="cv-ch-cnt p-mono">${ch.count} 题</span>
+                </div>
+                <h3 class="cv-ch-name p-serif">${ch.name}</h3>
+                <div class="cv-ch-types">${parts.join(' · ')}</div>
+                <div class="cv-ch-bar-wrap">
+                  <div class="cv-ch-bar"><i style="width:${pct}%"></i></div>
+                  <span class="p-mono">${chDone}/${ch.count}</span>
+                </div>
+              </a>
+            `;
+          })
+          .join('');
+      }
+    })
+    .catch(() => {
+      const statBank = document.getElementById('stat-prob-bank');
+      if (statBank) statBank.textContent = '统计读取失败';
+    });
+</script>
+
+<style>
+  .cv-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+  }
+  .cv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--p-ink);
+  }
+  .cv-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .cv-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .cv-logo-img {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .cv-edition {
+    font-size: 12px;
+    padding: 2px 9px;
+    border: 1px solid var(--p-border-strong);
+    color: var(--p-muted);
+  }
+  .cv-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .cv-nav-link {
+    color: var(--p-text);
+  }
+  .cv-nav-link:hover {
+    color: var(--p-accent);
+  }
+  .cv-nav-dim {
+    color: var(--p-muted);
+  }
+  .cv-theme-btn {
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: 5px;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-surface);
+    color: var(--p-ink);
+    cursor: pointer;
+  }
+  .cv-theme-btn:hover {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+
+  .cv-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 36px;
+    align-items: center;
+    padding: 44px 0 40px;
+    border-bottom: 1px solid var(--p-border);
+  }
+  .cv-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .cv-title {
+    margin: 12px 0 16px;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.28;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  .cv-lead {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--p-muted);
+    max-width: 560px;
+  }
+  .cv-cta-row {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+  }
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .cv-btn-primary {
+    background: var(--p-accent);
+    color: var(--p-accent-text);
+    border: 1px solid var(--p-accent);
+  }
+  .cv-btn-primary:hover {
+    background: var(--p-accent-hover);
+  }
+  .cv-btn-secondary {
+    background: var(--p-ok);
+    color: #fff;
+    border: 1px solid var(--p-ok);
+  }
+  .cv-btn-outline {
+    background: var(--p-surface);
+    color: var(--p-ink);
+    border: 1px solid var(--p-border-strong);
+  }
+  .cv-btn-outline:hover {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+  }
+
+  .cv-spec-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    box-shadow: var(--p-shadow);
+  }
+  .cv-spec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--p-border-strong);
+  }
+  .cv-spec-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  .cv-spec-total {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 5px;
+    background: var(--p-accent-soft);
+    color: var(--p-accent);
+  }
+  .cv-spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cv-spec-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .cv-spec-name {
+    color: var(--p-ink);
+  }
+  .cv-spec-val {
+    color: var(--p-muted);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .cv-spec-foot {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--p-border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--p-muted);
+  }
+
+  .cv-cards {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .cv-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    border-radius: 10px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    box-shadow: var(--p-shadow);
+    transition: transform 0.18s ease;
+  }
+  .cv-card:hover {
+    transform: translateY(-3px);
+  }
+  .cv-card-a {
+    border-top: 3.5px solid var(--p-accent);
+  }
+  .cv-card-a .cv-card-code,
+  .cv-card-a .cv-enter {
+    color: var(--p-accent);
+  }
+  .cv-card-b {
+    border-top: 3.5px solid var(--p-ok);
+  }
+  .cv-card-b .cv-card-code,
+  .cv-card-b .cv-enter {
+    color: var(--p-ok);
+  }
+  .cv-card-bank {
+    background: var(--p-surface-warm);
+    border-top: 3.5px solid var(--p-flag);
+  }
+  .cv-card-bank .cv-card-code,
+  .cv-card-bank .cv-enter {
+    color: var(--p-flag);
+  }
+  .cv-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    margin-bottom: 10px;
+  }
+  .cv-card-code {
+    font-weight: 700;
+  }
+  .cv-card-sub {
+    color: var(--p-muted);
+  }
+  .cv-card-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  .cv-card-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--p-muted);
+  }
+  .cv-tags {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cv-tags span {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
+  }
+  .cv-card-foot {
+    margin-top: 22px;
+    padding-top: 13px;
+    border-top: 1px solid var(--p-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .cv-stat {
+    color: var(--p-muted);
+  }
+  .cv-enter {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* 分章节练习直达网格 */
+  .cv-ch-section {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--p-border);
+  }
+  .cv-ch-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .cv-ch-title {
+    margin: 0;
+    font-size: 20px;
+    color: var(--p-ink);
+  }
+  .cv-ch-sub {
+    font-size: 12.5px;
+    color: var(--p-muted);
+  }
+  .cv-ch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+    gap: 14px;
+  }
+  .cv-ch-loading {
+    font-size: 13px;
+    color: var(--p-muted);
+  }
+  :global(.cv-ch-card) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-radius: 9px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    box-shadow: var(--p-shadow);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  :global(.cv-ch-card:hover) {
+    transform: translateY(-2px);
+    border-color: var(--p-accent);
+  }
+  :global(.cv-ch-card-top) {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    margin-bottom: 6px;
+  }
+  :global(.cv-ch-idx) {
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  :global(.cv-ch-cnt) {
+    color: var(--p-muted);
+  }
+  :global(.cv-ch-name) {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  :global(.cv-ch-types) {
+    font-size: 11.5px;
+    color: var(--p-muted);
+    margin-bottom: 12px;
+  }
+  :global(.cv-ch-bar-wrap) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--p-faint);
+  }
+  :global(.cv-ch-bar) {
+    flex: 1;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--p-surface-alt);
+    overflow: hidden;
+  }
+  :global(.cv-ch-bar i) {
+    display: block;
+    height: 100%;
+    background: var(--p-ok);
+    border-radius: 99px;
+  }
+
+  .cv-footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--p-border);
+    font-size: 12.5px;
+    color: var(--p-faint);
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .cv-hero {
+      grid-template-columns: 1fr;
+      padding: 32px 0;
+    }
+    .cv-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

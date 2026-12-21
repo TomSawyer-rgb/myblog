@@ -1,0 +1,7 @@
+---
+import ProbExam from '../../../components/qb/ProbExam.astro';
+import { PROB_PAPERS } from '../../../data/qb/prob-papers';
+
+const paperA = PROB_PAPERS.find((p) => p.id === 'paper-a')!;
+---
+<ProbExam paper={paperA} otherPaperHref="/QB/prob/paper-b/" otherPaperLabel="切换模拟卷 B" />

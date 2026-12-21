@@ -4,6 +4,7 @@ interface Props {
   description?: string;
   immersive?: boolean;
   favicon?: string;
+  enableMath?: boolean;
 }
 
 const {
@@ -11,6 +12,7 @@ const {
   description = '《面向对象程序设计（JAVA）》期末模拟考场与全量复习题库',
   immersive = false,
   favicon = '/favicon.svg',
+  enableMath = false,
 } = Astro.props;
 const faviconType = favicon.endsWith('.png') ? 'image/png' : 'image/svg+xml';
 ---
@@ -22,6 +24,12 @@ const faviconType = favicon.endsWith('.png') ? 'image/png' : 'image/svg+xml';
     <meta name="description" content={description} />
     <link rel="icon" type={faviconType} href={favicon} />
     <link rel="apple-touch-icon" href={favicon} />
+    {enableMath && (
+      <>
+        <link rel="stylesheet" href="/QB/vendor/katex/katex.min.css" />
+        <script defer src="/QB/vendor/katex/katex.min.js"></script>
+      </>
+    )}
     <!-- 防闪烁：默认清雅浅色纸面，仅在用户主动切换为深色时启用深夜墨卷 -->
     <script is:inline>
       (() => {
@@ -172,6 +180,28 @@ const faviconType = favicon.endsWith('.png') ? 'image/png' : 'image/svg+xml';
 
   [hidden] {
     display: none !important;
+  }
+
+  /* KaTeX 数学公式排版微调（适配暖宣纸与深夜墨卷） */
+  .katex {
+    font-size: 1.03em;
+    color: inherit;
+    text-rendering: auto;
+  }
+  .katex-display {
+    margin: 0.7em 0;
+    padding: 0.25em 0.15em;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .katex-display > .katex {
+    white-space: nowrap;
+  }
+  .katex-error {
+    color: var(--p-err);
+    font-family: var(--p-mono);
+    font-size: 0.9em;
   }
 
   @media print {
