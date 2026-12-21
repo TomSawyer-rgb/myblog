@@ -15,7 +15,7 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
           <img src="/QB/prob/prob-favicon.svg" alt="概率论图标" class="cv-logo-img" width="28" height="28" />
           <span>QB · 复习题库</span>
         </a>
-        <span class="cv-edition">概率论与数理统计 · 期末专版</span>
+        <span class="cv-edition">课程代码 27110250-4 · 期末专版</span>
       </div>
       <nav class="cv-nav" aria-label="快捷导航">
         <a href="/QB/prob/paper-a/" class="cv-nav-link">模拟卷 A</a>
@@ -34,7 +34,7 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
           概率论与数理统计<br />期末模拟卷与分章节题库
         </h1>
         <p class="cv-lead">
-          汇集 8 份 PDF 习题册与小题汇总并完成严格去重与 LaTeX 公式精排。两套 33 题经典模拟卷零重复覆盖全书高频考点，总题库按 7 大章节划分，支持逐章刷题、即时判分、错题本与分步解答背题。
+          严格依据《概率论与数理统计》期末考试大纲（27110250-4）精简去超纲、剔除高度重复题并补齐参数估计大题。两套 40 题模拟卷严格对标 5 大题结构且零重复，总题库按 7 大章节划分，支持逐章刷题与分步解答背题。
         </p>
         <div class="cv-cta-row">
           <a href="/QB/prob/paper-a/" class="cv-btn cv-btn-primary">开始模拟卷 A</a>
@@ -60,7 +60,7 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
           ))}
         </ul>
         <div class="cv-spec-foot">
-          <span>单卷题量：33 题</span>
+          <span>单卷题量：40 题</span>
           <span>推荐时长：120 分钟</span>
         </div>
       </aside>
@@ -72,11 +72,11 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
         <div>
           <div class="cv-card-top">
             <span class="cv-card-code p-mono">PAPER A</span>
-            <span class="cv-card-sub">33 题 · 120 分钟 · 独立考场</span>
+            <span class="cv-card-sub">40 题 · 120 分钟 · 独立考场</span>
           </div>
           <h2 class="cv-card-title p-serif">期末模拟卷 A</h2>
           <p class="cv-card-desc">
-            基础通法与高频核心：重点覆盖古典概型、全概率与贝叶斯、一维分布与正态标准化、二维联合/边缘与独立性、期望方差、中心极限定理与参数估计基础。
+            基础通法与高频核心：严格对标大纲 8 填空 + 12 单选 + 12 判断 + 4 计算 + 4 应用，覆盖古典概型、全概率与贝叶斯、六大分布、指数分布估计及均值置信区间。
           </p>
           <div class="cv-tags">
             <span>KaTeX 公式排版</span>
@@ -94,11 +94,11 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
         <div>
           <div class="cv-card-top">
             <span class="cv-card-code p-mono">PAPER B</span>
-            <span class="cv-card-sub">33 题 · 120 分钟 · 独立考场</span>
+            <span class="cv-card-sub">40 题 · 120 分钟 · 独立考场</span>
           </div>
           <h2 class="cv-card-title p-serif">期末模拟卷 B</h2>
           <p class="cv-card-desc">
-            综合变式与易错辨析：与卷 A 66 题严格零重复，强化条件分布、相关系数与不相关性辨析、三大抽样分布、矩估计与最大似然估计、区间估计等重难点。
+            综合变式与高频易错：与卷 A 80 题严格零重复、零超纲，强化函数分布、二维边缘与独立性、三大抽样分布、幂函数估计及正态总体均值与方差双置信区间。
           </p>
           <div class="cv-tags">
             <span>与卷 A 零重复</span>
@@ -120,7 +120,7 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
           </div>
           <h2 class="cv-card-title p-serif">分章节总题库</h2>
           <p class="cv-card-desc">
-            剔除高度重复题与无效抄写题，按 7 个章节模块归档选择、填空、判断与计算/证明题，全部附标准答案、等价数值判分与简洁解析。
+            按官方考试大纲剔除超纲考点（几何概型、条件分布、超几何/几何/瑞利分布、双总体区间等）与同质重复题，精简为 7 大章节高频母库并补齐参数估计大题。
           </p>
           <div class="cv-tags">
             <span>按章刷题</span>
@@ -166,11 +166,15 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
           .filter(([, v]) => typeof v === 'string' && v.trim().length > 0)
           .map(([k]) => k),
         ...Object.keys(st.calcScore ?? {}),
+        ...Object.entries(st.appDraft ?? {})
+          .filter(([, v]) => typeof v === 'string' && v.trim().length > 0)
+          .map(([k]) => k),
+        ...Object.keys(st.appScore ?? {}),
       ]);
       const answered = s + f + j + cSet.size;
-      if (st.submitted) return `已交卷 · 作答 ${answered} / 33`;
+      if (st.submitted) return `已交卷 · 作答 ${answered} / 40`;
       if (answered === 0) return '进度：未开始';
-      return `进行中：已答 ${answered} / 33`;
+      return `进行中：已答 ${answered} / 40`;
     } catch {
       return '进度：未开始';
     }
@@ -178,8 +182,8 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
 
   const statA = document.getElementById('stat-prob-a');
   const statB = document.getElementById('stat-prob-b');
-  if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:prob:v1:paper-a');
-  if (statB) statB.textContent = countPaperProgress('tomsawyer:qb:prob:v1:paper-b');
+  if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:prob:v2:paper-a');
+  if (statB) statB.textContent = countPaperProgress('tomsawyer:qb:prob:v2:paper-b');
 
   let doneMap: Record<string, boolean> = {};
   let wrongsLen = 0;
@@ -221,16 +225,18 @@ import { PROB_SECTION_META } from '../../../data/qb/prob-papers';
           .map((ch) => {
             const chItems = items.filter((it) => it.chapter === ch.id);
             const chDone = chItems.filter((it) => it.uid in doneMap).length;
-            const sCnt = chItems.filter((it) => it.type === 'single').length;
             const fCnt = chItems.filter((it) => it.type === 'fill').length;
+            const sCnt = chItems.filter((it) => it.type === 'single').length;
             const jCnt = chItems.filter((it) => it.type === 'judge').length;
             const cCnt = chItems.filter((it) => it.type === 'calc').length;
+            const aCnt = chItems.filter((it) => it.type === 'app').length;
             const pct = ch.count > 0 ? Math.round((chDone / ch.count) * 100) : 0;
             const parts: string[] = [];
-            if (sCnt) parts.push(`单选 ${sCnt}`);
             if (fCnt) parts.push(`填空 ${fCnt}`);
+            if (sCnt) parts.push(`单选 ${sCnt}`);
             if (jCnt) parts.push(`判断 ${jCnt}`);
             if (cCnt) parts.push(`计算 ${cCnt}`);
+            if (aCnt) parts.push(`应用 ${aCnt}`);
             return `
               <a href="/QB/prob/bank/?ch=${ch.id}" class="cv-ch-card">
                 <div class="cv-ch-card-top">

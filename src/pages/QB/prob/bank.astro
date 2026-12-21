@@ -55,15 +55,16 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
         </div>
       </div>
 
-      <!-- 4 大题型分类条（计数随当前章节实时联动） -->
+      <!-- 5 大题型分类条（计数随当前章节实时联动，严格对标考试大纲） -->
       <div class="bk-row-wrap">
         <span class="bk-row-lbl">题型筛选</span>
         <div class="bk-chip-row" id="bk-type-tabs" role="tablist" aria-label="按题型筛选">
           <button type="button" class="bk-chip active" data-type="all">全部 <span class="p-mono" data-cnt="all">0</span></button>
-          <button type="button" class="bk-chip" data-type="single">单选题 <span class="p-mono" data-cnt="single">0</span></button>
           <button type="button" class="bk-chip" data-type="fill">填空题 <span class="p-mono" data-cnt="fill">0</span></button>
+          <button type="button" class="bk-chip" data-type="single">单选题 <span class="p-mono" data-cnt="single">0</span></button>
           <button type="button" class="bk-chip" data-type="judge">判断题 <span class="p-mono" data-cnt="judge">0</span></button>
-          <button type="button" class="bk-chip" data-type="calc">计算与证明 <span class="p-mono" data-cnt="calc">0</span></button>
+          <button type="button" class="bk-chip" data-type="calc">计算题 <span class="p-mono" data-cnt="calc">0</span></button>
+          <button type="button" class="bk-chip" data-type="app">应用题 <span class="p-mono" data-cnt="app">0</span></button>
         </div>
       </div>
 
@@ -114,7 +115,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
 
   interface BankItem {
     uid: string;
-    type: 'single' | 'fill' | 'judge' | 'calc';
+    type: 'fill' | 'single' | 'judge' | 'calc' | 'app';
     chapter: number;
     chapterName: string;
     tag: string;
@@ -135,10 +136,11 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
 
   const STORAGE_KEY = 'tomsawyer:qb:prob:bank:v1';
   const TYPE_LABEL: Record<BankItem['type'], string> = {
-    single: '单选题',
     fill: '填空题',
+    single: '单选题',
     judge: '判断题',
-    calc: '计算/证明',
+    calc: '计算题',
+    app: '应用题',
   };
 
   let chapters: ChapterMeta[] = [];
@@ -263,7 +265,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
 
   function updateTypeCounts(): void {
     const chItems = getChapterItems();
-    const counts = { all: chItems.length, single: 0, fill: 0, judge: 0, calc: 0 };
+    const counts = { all: chItems.length, fill: 0, single: 0, judge: 0, calc: 0, app: 0 };
     for (const it of chItems) {
       counts[it.type] += 1;
     }

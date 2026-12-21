@@ -52,36 +52,38 @@ export function renderMathText(raw: string): string {
       if (part.startsWith('$$') && part.endsWith('$$') && part.length >= 4) {
         return renderTex(part.slice(2, -2), true);
       }
-      // 再拆分 $...$ 行内公式（排除跨段与 \$ 转义）
-      let out = '';
+      // 先将 $...$ 行内公式替换为占位符，再对纯文本统一做转义、**粗体**（允许内嵌公式）与换行处理
+      const mathSlots: string[] = [];
+      let textWithSlots = '';
       let i = 0;
       const n = part.length;
       while (i < n) {
         if (part[i] === '\\' && part[i + 1] === '$') {
-          out += '$';
+          textWithSlots += '$';
           i += 2;
           continue;
         }
         if (part[i] === '$') {
           const end = part.indexOf('$', i + 1);
           if (end !== -1 && end > i + 1) {
-            const inner = part.slice(i + 1, end);
-            out += renderTex(inner, false);
+            const idx = mathSlots.length;
+            mathSlots.push(renderTex(part.slice(i + 1, end), false));
+            textWithSlots += `\uE000${idx}\uE001`;
             i = end + 1;
             continue;
           }
         }
-        // 普通文本片段，收集到下一个 $ 或 \$
         let j = i;
         while (j < n && part[j] !== '$' && !(part[j] === '\\' && part[j + 1] === '$')) {
           j++;
         }
-        out += escapeHtml(part.slice(i, j))
-          .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
-          .replace(/\n/g, '<br />');
+        textWithSlots += part.slice(i, j);
         i = j;
       }
-      return out;
+      return escapeHtml(textWithSlots)
+        .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br />')
+        .replace(/\uE000(\d+)\uE001/g, (_, idx) => mathSlots[Number(idx)] ?? '');
     })
     .join('');
 }
