@@ -4,7 +4,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
 ---
 <PaperLayout
   title="Java 期末模拟卷与总题库 · 清雅考卷"
-  description="《面向对象程序设计（JAVA）》期末全真沉浸式模拟卷 A / B 与 614 题精简复习总题库（已按考试大纲去重去超纲）。"
+  description="《面向对象程序设计（JAVA）》期末全真模拟卷 A / B、无限随机模拟考场与 614 题精简复习总题库（全题附详细解析）。"
   favicon="/QB/java/java-favicon.png"
 >
   <div class="cv-wrap">
@@ -20,6 +20,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
       <nav class="cv-nav" aria-label="快捷导航">
         <a href="/QB/java/paper-a/" class="cv-nav-link">模拟卷 A</a>
         <a href="/QB/java/paper-b/" class="cv-nav-link">模拟卷 B</a>
+        <a href="/QB/java/mock/" class="cv-nav-link">随机考场</a>
         <a href="/QB/java/bank/" class="cv-nav-link">总题库</a>
         <a href="/" class="cv-nav-link cv-nav-dim">返回博客</a>
         <button type="button" class="cv-theme-btn" data-qb-theme-toggle>深夜墨卷</button>
@@ -34,11 +35,12 @@ import { SECTION_META } from '../../../data/qb/java-papers';
           面向对象程序设计<br />期末模拟卷与全量题库
         </h1>
         <p class="cv-lead">
-          严格参照期末机考题型与分值分布编排，两套 72 题全真模拟卷互不重复，提供独立全宽沉浸考场；另收录已按考试大纲去重去超纲的 614 题精简复习母库，支持关键词检索、自动错题本与背题速览。
+          严格参照期末机考题型与分值分布编排，两套 72 题固定模拟卷互不重复，并新增支持无限智能组卷的随机模拟考场（8 大章节分层抽样、错题强化、掌握度诊断）；另收录已按大纲精简的 614 题复习母库，全题附逐题详细解析。
         </p>
         <div class="cv-cta-row">
           <a href="/QB/java/paper-a/" class="cv-btn cv-btn-primary">开始模拟卷 A</a>
           <a href="/QB/java/paper-b/" class="cv-btn cv-btn-secondary">开始模拟卷 B</a>
+          <a href="/QB/java/mock/" class="cv-btn cv-btn-mock">无限随机考场</a>
           <a href="/QB/java/bank/" class="cv-btn cv-btn-outline">查阅 614 题总库</a>
         </div>
       </div>
@@ -112,6 +114,28 @@ import { SECTION_META } from '../../../data/qb/java-papers';
         </div>
       </a>
 
+      <a href="/QB/java/mock/" class="cv-card cv-card-mock">
+        <div>
+          <div class="cv-card-top">
+            <span class="cv-card-code p-mono">INFINITE MOCK</span>
+            <span class="cv-card-sub">全真 72 题 / 半卷 35 题</span>
+          </div>
+          <h2 class="cv-card-title p-serif">无限随机模拟考场</h2>
+          <p class="cv-card-desc">
+            基于 614 题母库智能分层抽样，支持全真均衡、错题强化、避开卷 A/B 三种策略与卷号复现；交卷自动生成 8 大章节掌握度诊断并可一键同步错题至总题库，全题配备详细解析。
+          </p>
+          <div class="cv-tags">
+            <span>分层均衡组卷</span>
+            <span>章节诊断</span>
+            <span>逐题详细解析</span>
+          </div>
+        </div>
+        <div class="cv-card-foot">
+          <span class="cv-stat p-mono" id="stat-mock">随时开考 · 无限新卷</span>
+          <span class="cv-enter">进入随机考场 →</span>
+        </div>
+      </a>
+
       <a href="/QB/java/bank/" class="cv-card cv-card-bank">
         <div>
           <div class="cv-card-top">
@@ -120,10 +144,10 @@ import { SECTION_META } from '../../../data/qb/java-papers';
           </div>
           <h2 class="cv-card-title p-serif">Java 精简总题库</h2>
           <p class="cv-card-desc">
-            已按考试大纲去重去超纲并清理无效占位题：单选 347 · 多选 79 · 填空 34 · 判断 84 · 编程 59 · 简答与实践 11，支持实时关键词搜索、错题本、收藏夹与背题模式。
+            已按考试大纲去重去超纲并全量补充详细解析：单选 347 · 多选 79 · 填空 34 · 判断 84 · 编程 59 · 简答与实践 11，支持关键词与解析检索、错题本、收藏夹与背题模式。
           </p>
           <div class="cv-tags">
-            <span>全文搜索</span>
+            <span>全文与解析搜索</span>
             <span>自动错题本</span>
             <span>背题速刷</span>
           </div>
@@ -170,10 +194,38 @@ import { SECTION_META } from '../../../data/qb/java-papers';
 
   const statA = document.getElementById('stat-paper-a');
   const statB = document.getElementById('stat-paper-b');
+  const statMock = document.getElementById('stat-mock');
   const statBank = document.getElementById('stat-bank');
 
   if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:java:v1:paper-a').label;
   if (statB) statB.textContent = countPaperProgress('tomsawyer:qb:java:v1:paper-b').label;
+
+  if (statMock) {
+    try {
+      const hRaw = localStorage.getItem('tomsawyer:qb:java:v1:mock-history');
+      const cRaw = localStorage.getItem('tomsawyer:qb:java:v1:mock-current');
+      const parts: string[] = [];
+      if (hRaw) {
+        const h = JSON.parse(hRaw);
+        const recs = Array.isArray(h.records) ? h.records : [];
+        if (recs.length > 0) {
+          const bestPct = Math.round(
+            Math.max(...recs.map((r: any) => (r.totalScore > 0 ? (r.score / r.totalScore) * 100 : 0))),
+          );
+          parts.push(`已考 ${recs.length} 套 · 最高 ${bestPct}%`);
+        }
+      }
+      if (cRaw) {
+        const cur = JSON.parse(cRaw);
+        if (cur && !cur.submitted && typeof cur.seed === 'string') {
+          parts.push(`进行中 ${cur.seed}`);
+        }
+      }
+      if (parts.length > 0) statMock.textContent = parts.join(' · ');
+    } catch {
+      /* ignore */
+    }
+  }
 
   if (statBank) {
     try {
@@ -336,6 +388,14 @@ import { SECTION_META } from '../../../data/qb/java-papers';
   .cv-btn-secondary:hover {
     filter: brightness(1.06);
   }
+  .cv-btn-mock {
+    background: var(--p-flag);
+    color: #ffffff;
+    border: 1px solid var(--p-flag);
+  }
+  .cv-btn-mock:hover {
+    filter: brightness(1.06);
+  }
   .cv-btn-outline {
     background: var(--p-surface);
     color: var(--p-ink);
@@ -408,11 +468,11 @@ import { SECTION_META } from '../../../data/qb/java-papers';
     color: var(--p-muted);
   }
 
-  /* 三大入口卡片 */
+  /* 四大入口卡片（2×2 均衡布局） */
   .cv-cards {
     margin-top: 34px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
   .cv-card {
@@ -443,13 +503,20 @@ import { SECTION_META } from '../../../data/qb/java-papers';
   .cv-card-b .cv-enter {
     color: var(--p-ok);
   }
-  .cv-card-bank {
+  .cv-card-mock {
     background: var(--p-surface-warm);
     border-top: 3.5px solid var(--p-flag);
   }
+  .cv-card-mock .cv-card-code,
+  .cv-card-mock .cv-enter {
+    color: var(--p-flag);
+  }
+  .cv-card-bank {
+    border-top: 3.5px solid var(--p-ink);
+  }
   .cv-card-bank .cv-card-code,
   .cv-card-bank .cv-enter {
-    color: var(--p-flag);
+    color: var(--p-ink);
   }
 
   .cv-card-top {

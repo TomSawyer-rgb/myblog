@@ -20,6 +20,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
       <div class="bk-top-actions">
         <a href="/QB/java/paper-a/" class="bk-link">模拟卷 A</a>
         <a href="/QB/java/paper-b/" class="bk-link">模拟卷 B</a>
+        <a href="/QB/java/mock/" class="bk-link">随机考场</a>
         <button type="button" class="bk-btn" id="bk-study-btn" aria-pressed="false">背题模式：关</button>
         <button type="button" class="bk-btn" data-qb-theme-toggle>深夜墨卷</button>
       </div>
@@ -101,6 +102,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
     options?: BankOption[];
     blanks?: string[][];
     answer: string | string[] | boolean;
+    explanation?: string;
     image?: string;
   }
 
@@ -211,6 +213,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
           return `<pre class="bk-code p-mono"><code>${escapeHtml(m[1].trim())}</code></pre>`;
         }
         return escapeHtml(part)
+          .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
           .replace(/`([^`\n]+)`/g, '<code class="bk-inline-code p-mono">$1</code>')
           .replace(/\n/g, '<br />');
       })
@@ -265,6 +268,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
           item.stem,
           ...(item.options?.map((o) => `${o.key} ${o.text}`) ?? []),
           typeof item.answer === 'string' ? item.answer : '',
+          item.explanation ?? '',
         ]
           .join(' ')
           .toLowerCase();
@@ -420,6 +424,16 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
       }
     }
 
+    const expHtml =
+      showAns && item.explanation && item.explanation.trim()
+        ? `
+          <div class="bk-exp-box">
+            <div class="bk-exp-head">详细解析</div>
+            <div class="bk-exp-body">${renderRichText(item.explanation.trim())}</div>
+          </div>
+        `
+        : '';
+
     return `
       <article class="bk-card" id="item-${item.uid}">
         <header class="bk-card-head">
@@ -438,6 +452,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
         ${formatStemHtml(item.stem)}
         ${bodyHtml}
         ${ansHtml}
+        ${expHtml}
       </article>
     `;
   }
@@ -1177,6 +1192,28 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
     background: var(--p-ok-bg);
     color: var(--p-ok);
     font-size: 13px;
+  }
+
+  .bk-exp-box {
+    margin-top: 10px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: var(--p-surface-warm);
+    border: 1px solid var(--p-border);
+    border-left: 3px solid var(--p-accent);
+  }
+  .bk-exp-head {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--p-accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .bk-exp-body {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--p-text);
+    word-break: break-word;
   }
 
   .bk-img-wrap {

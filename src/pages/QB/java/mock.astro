@@ -1,0 +1,1722 @@
+---
+import PaperLayout from '../../../layouts/PaperLayout.astro';
+import '../../../styles/qb-exam.css';
+---
+<PaperLayout
+  title="无限随机模拟考场 · Java 期末复习"
+  description="《面向对象程序设计（JAVA）》高质量无限随机模拟考场：8 大章节分层均衡抽样、编程题难度配对、逐题详细解析、跨卷避重、错题强化与章节掌握度诊断。"
+  immersive={true}
+  favicon="/QB/java/java-favicon.png"
+>
+  <div class="ex-shell">
+    <!-- 顶部沉浸考场条 -->
+    <header class="ex-topbar no-print">
+      <div class="ex-topbar-inner">
+        <div class="ex-top-left">
+          <a href="/QB/java/" class="ex-back-btn" title="返回 Java 题库总览">← 总览</a>
+          <div class="ex-title-group">
+            <img src="/QB/java/java-logo.png" alt="Java 图标" class="ex-logo-img" width="24" height="24" />
+            <h1 class="ex-title p-serif">无限随机模拟考场</h1>
+            <button type="button" class="mk-seed-pill p-mono" id="mk-seed-badge" title="点击复制当前卷号">加载中…</button>
+            <span class="ex-subtitle" id="ex-cur-indicator">正在初始化题库…</span>
+          </div>
+        </div>
+
+        <div class="ex-top-right">
+          <button type="button" class="ex-timer-pill p-mono" id="ex-timer-btn" title="点击暂停或继续计时">
+            <span class="ex-timer-dot" id="ex-timer-dot"></span>
+            <span id="ex-timer-text">02:00:00</span>
+          </button>
+
+          <div class="ex-seg" role="group" aria-label="视图模式">
+            <button type="button" class="ex-seg-btn active" id="ex-view-focus">单题聚焦</button>
+            <button type="button" class="ex-seg-btn" id="ex-view-all">整卷模式</button>
+          </div>
+
+          <button type="button" class="ex-btn ex-btn-ghost" id="ex-study-btn" aria-pressed="false">
+            背题：关
+          </button>
+
+          <button type="button" class="ex-btn ex-btn-ghost" id="mk-panel-toggle" aria-expanded="true">
+            组卷与战绩
+          </button>
+
+          <button type="button" class="ex-btn ex-btn-ghost ex-mobile-only" id="ex-drawer-btn">
+            答题卡
+          </button>
+
+          <button type="button" class="ex-btn ex-btn-ghost" data-qb-theme-toggle>深夜墨卷</button>
+
+          <button type="button" class="ex-btn ex-btn-primary" id="ex-submit-btn">交卷判分</button>
+        </div>
+      </div>
+
+      <div class="ex-progress-track" aria-hidden="true">
+        <div class="ex-progress-fill" id="ex-progress-fill" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- 可折叠组卷配置与历史战绩面板 -->
+    <section class="mk-panel-wrap no-print" id="mk-panel-wrap">
+      <div class="mk-panel">
+        <div class="mk-panel-grid">
+          <div class="mk-field">
+            <span class="mk-field-lbl">试卷规格</span>
+            <div class="mk-opt-row" id="mk-scale-group">
+              <button type="button" class="mk-choice active" data-scale="full">全真 72 题 · 100 分</button>
+              <button type="button" class="mk-choice" data-scale="half">半卷冲刺 35 题 · 50 分</button>
+            </div>
+          </div>
+
+          <div class="mk-field">
+            <span class="mk-field-lbl">组卷策略</span>
+            <div class="mk-opt-row" id="mk-mode-group">
+              <button type="button" class="mk-choice active" data-mode="balanced">全真均衡</button>
+              <button type="button" class="mk-choice" data-mode="weakness">错题强化</button>
+              <button type="button" class="mk-choice" data-mode="fresh">避开卷 A/B</button>
+            </div>
+          </div>
+
+          <div class="mk-field">
+            <label class="mk-field-lbl" for="mk-seed-input">按卷号复现（可选）</label>
+            <div class="mk-seed-row">
+              <input
+                type="text"
+                id="mk-seed-input"
+                class="mk-seed-input p-mono"
+                placeholder="如 JV-48291"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="button" class="ex-btn ex-btn-ghost" id="mk-load-seed-btn">复现</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mk-action-row">
+          <span class="mk-meta-hint" id="mk-meta-hint">
+            8 大章节分层均衡抽样 · 编程题难度梯度配对 · 自动降低近期已考题权重
+          </span>
+          <div class="mk-action-btns">
+            <button type="button" class="ex-btn ex-btn-primary" id="mk-new-paper-btn">随机再抽一套</button>
+          </div>
+        </div>
+
+        <!-- 历史战绩 -->
+        <div class="mk-hist-box">
+          <div class="mk-hist-head">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="mk-hist-title p-serif">历次模考战绩</span>
+              <span class="mk-hist-summary p-mono" id="mk-hist-summary">暂无记录</span>
+            </div>
+            <button type="button" class="ex-link-btn" id="mk-clear-hist-btn" hidden>清空历史战绩</button>
+          </div>
+          <div class="mk-hist-list" id="mk-hist-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 组卷提示条 -->
+    <div class="mk-notice-bar no-print" id="mk-notice-bar" hidden></div>
+
+    <!-- 交卷后成绩单与 8 大章节掌握度诊断 -->
+    <section class="ex-grade-wrap" id="ex-grade-banner" hidden aria-live="polite"></section>
+
+    <!-- 考场主画布 -->
+    <div class="ex-workspace">
+      <main class="ex-main" id="ex-main">
+        <div class="ex-all-toolbar no-print" id="ex-all-toolbar" hidden>
+          <div class="ex-filter-row" id="ex-sec-filters"></div>
+          <button type="button" class="ex-btn ex-btn-ghost" id="ex-print-btn">打印试卷</button>
+        </div>
+
+        <div id="ex-stage">
+          <div class="ex-empty p-serif">正在加载精简 614 题母库并智能组卷，请稍候…</div>
+        </div>
+      </main>
+
+      <!-- 右侧常驻实体涂卡答题卡 -->
+      <aside class="ex-sidebar no-print" id="ex-sidebar" aria-label="答题卡面板">
+        <div class="ex-side-card">
+          <div class="ex-side-head">
+            <div>
+              <h2 class="ex-side-title p-serif">答题卡</h2>
+              <div class="ex-side-stat p-mono" id="ex-side-stat">已答 0 / 72</div>
+            </div>
+            <button type="button" class="ex-close-drawer ex-mobile-only" id="ex-close-drawer">✕</button>
+          </div>
+
+          <div class="ex-side-controls">
+            <button type="button" class="ex-mini-pill" id="ex-wrong-only-btn" hidden>只看错题</button>
+            <button type="button" class="ex-mini-pill" id="ex-flag-only-btn">仅看标记 (0)</button>
+          </div>
+
+          <div class="ex-sheet-groups" id="ex-sheet-groups"></div>
+
+          <div class="ex-legend">
+            <span><i class="lg-dot lg-cur"></i>当前</span>
+            <span><i class="lg-dot lg-ans"></i>已答</span>
+            <span><i class="lg-dot lg-flag"></i>待查</span>
+            <span><i class="lg-dot lg-ok"></i>答对</span>
+            <span><i class="lg-dot lg-err"></i>答错</span>
+          </div>
+
+          <div class="ex-side-footer">
+            <button type="button" class="ex-link-btn" id="ex-reset-btn">重做本卷</button>
+            <a href="/QB/java/bank/" class="ex-link-btn">打开总题库 →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ex-backdrop no-print" id="ex-backdrop" hidden></div>
+  </div>
+</PaperLayout>
+
+<script>
+  import { FIXED_PAPER_UIDS } from '../../../data/qb/java-fixed-uids';
+  import {
+    CHAPTER_DEFS,
+    createRandomSeed,
+    generateMockPaper,
+    normalizeSeed,
+    type BankItemInput,
+    type ChapterId,
+    type MockExamPaper,
+    type MockFillQuestion,
+    type MockJudgeQuestion,
+    type MockMode,
+    type MockMultipleQuestion,
+    type MockProgrammingQuestion,
+    type MockScale,
+    type MockSingleQuestion,
+    type SectionKey,
+  } from '../../../lib/qb/java-mock-generator';
+
+  interface MockState {
+    seed: string;
+    scale: MockScale;
+    mode: MockMode;
+    single: Record<number, string>;
+    multiple: Record<number, string[]>;
+    fill: Record<number, string[]>;
+    judge: Record<number, boolean>;
+    progCode: Record<number, string>;
+    progScore: Record<number, number>;
+    flags: number[];
+    submitted: boolean;
+    elapsedSec: number;
+    currentNo: number;
+    historyId?: string;
+  }
+
+  interface HistoryRecord {
+    id: string;
+    seed: string;
+    scale: MockScale;
+    mode: MockMode;
+    date: string;
+    score: number;
+    totalScore: number;
+    objectiveScore: number;
+    progScore: number;
+    wrongCount: number;
+    elapsedSec: number;
+  }
+
+  interface HistoryStore {
+    records: HistoryRecord[];
+    recentUids: string[];
+    mockWrongUids: string[];
+  }
+
+  type UnifiedItem =
+    | { kind: 'single'; no: number; data: MockSingleQuestion }
+    | { kind: 'multiple'; no: number; data: MockMultipleQuestion }
+    | { kind: 'fill'; no: number; data: MockFillQuestion }
+    | { kind: 'judge'; no: number; data: MockJudgeQuestion }
+    | { kind: 'programming'; no: number; data: MockProgrammingQuestion };
+
+  const CURRENT_KEY = 'tomsawyer:qb:java:v1:mock-current';
+  const HISTORY_KEY = 'tomsawyer:qb:java:v1:mock-history';
+  const BANK_KEY = 'tomsawyer:qb:java:bank:v1';
+  const FIXED_SET = new Set(FIXED_PAPER_UIDS);
+
+  const MODE_LABEL: Record<MockMode, string> = {
+    balanced: '全真均衡',
+    weakness: '错题强化',
+    fresh: '避开卷 A/B',
+  };
+
+  let bankItems: BankItemInput[] = [];
+  let paper: MockExamPaper | null = null;
+  let allItems: UnifiedItem[] = [];
+  let state: MockState = emptyState('JV-00000', 'full', 'balanced');
+  let selectedScale: MockScale = 'full';
+  let selectedMode: MockMode = 'balanced';
+  let viewMode: 'focus' | 'all' = 'focus';
+  let activeSec: 'all' | SectionKey = 'all';
+  let studyMode = false;
+  let wrongOnly = false;
+  let flagOnly = false;
+  let timerPaused = false;
+  let panelOpen = true;
+  let lastSyncMsg = '';
+  const revealedNos = new Set<number>();
+
+  // DOM refs
+  const stageEl = document.getElementById('ex-stage') as HTMLElement;
+  const seedBadgeEl = document.getElementById('mk-seed-badge') as HTMLButtonElement;
+  const curIndicatorEl = document.getElementById('ex-cur-indicator') as HTMLElement;
+  const progressFillEl = document.getElementById('ex-progress-fill') as HTMLElement;
+  const sideStatEl = document.getElementById('ex-side-stat') as HTMLElement;
+  const sheetGroupsEl = document.getElementById('ex-sheet-groups') as HTMLElement;
+  const gradeBannerEl = document.getElementById('ex-grade-banner') as HTMLElement;
+  const allToolbarEl = document.getElementById('ex-all-toolbar') as HTMLElement;
+  const secFiltersEl = document.getElementById('ex-sec-filters') as HTMLElement;
+  const viewFocusBtn = document.getElementById('ex-view-focus') as HTMLButtonElement;
+  const viewAllBtn = document.getElementById('ex-view-all') as HTMLButtonElement;
+  const studyBtn = document.getElementById('ex-study-btn') as HTMLButtonElement;
+  const submitBtn = document.getElementById('ex-submit-btn') as HTMLButtonElement;
+  const wrongOnlyBtn = document.getElementById('ex-wrong-only-btn') as HTMLButtonElement;
+  const flagOnlyBtn = document.getElementById('ex-flag-only-btn') as HTMLButtonElement;
+  const resetBtn = document.getElementById('ex-reset-btn') as HTMLButtonElement;
+  const printBtn = document.getElementById('ex-print-btn') as HTMLButtonElement;
+  const timerBtn = document.getElementById('ex-timer-btn') as HTMLButtonElement;
+  const timerDotEl = document.getElementById('ex-timer-dot') as HTMLElement;
+  const timerTextEl = document.getElementById('ex-timer-text') as HTMLElement;
+  const sidebarEl = document.getElementById('ex-sidebar') as HTMLElement;
+  const drawerBtn = document.getElementById('ex-drawer-btn') as HTMLButtonElement;
+  const closeDrawerBtn = document.getElementById('ex-close-drawer') as HTMLButtonElement;
+  const backdropEl = document.getElementById('ex-backdrop') as HTMLElement;
+
+  const panelWrapEl = document.getElementById('mk-panel-wrap') as HTMLElement;
+  const panelToggleBtn = document.getElementById('mk-panel-toggle') as HTMLButtonElement;
+  const seedInputEl = document.getElementById('mk-seed-input') as HTMLInputElement;
+  const loadSeedBtn = document.getElementById('mk-load-seed-btn') as HTMLButtonElement;
+  const newPaperBtn = document.getElementById('mk-new-paper-btn') as HTMLButtonElement;
+  const noticeBarEl = document.getElementById('mk-notice-bar') as HTMLElement;
+  const histSummaryEl = document.getElementById('mk-hist-summary') as HTMLElement;
+  const histListEl = document.getElementById('mk-hist-list') as HTMLElement;
+  const clearHistBtn = document.getElementById('mk-clear-hist-btn') as HTMLButtonElement;
+  const metaHintEl = document.getElementById('mk-meta-hint') as HTMLElement;
+
+  function emptyState(seed: string, scale: MockScale, mode: MockMode): MockState {
+    return {
+      seed,
+      scale,
+      mode,
+      single: {},
+      multiple: {},
+      fill: {},
+      judge: {},
+      progCode: {},
+      progScore: {},
+      flags: [],
+      submitted: false,
+      elapsedSec: 0,
+      currentNo: 1,
+    };
+  }
+
+  function loadCurrentState(): MockState | null {
+    try {
+      const raw = localStorage.getItem(CURRENT_KEY);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      if (!p || typeof p.seed !== 'string' || !p.seed.trim()) return null;
+      const scale: MockScale = p.scale === 'half' ? 'half' : 'full';
+      const mode: MockMode =
+        p.mode === 'weakness' || p.mode === 'fresh' ? p.mode : 'balanced';
+      return {
+        seed: p.seed,
+        scale,
+        mode,
+        single: p.single ?? {},
+        multiple: p.multiple ?? {},
+        fill: p.fill ?? {},
+        judge: p.judge ?? {},
+        progCode: p.progCode ?? {},
+        progScore: p.progScore ?? {},
+        flags: Array.isArray(p.flags) ? p.flags : [],
+        submitted: Boolean(p.submitted),
+        elapsedSec: typeof p.elapsedSec === 'number' ? p.elapsedSec : 0,
+        currentNo: typeof p.currentNo === 'number' && p.currentNo >= 1 ? p.currentNo : 1,
+        historyId: typeof p.historyId === 'string' ? p.historyId : undefined,
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function saveCurrentState(): void {
+    try {
+      localStorage.setItem(CURRENT_KEY, JSON.stringify(state));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function loadHistory(): HistoryStore {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      if (!raw) return { records: [], recentUids: [], mockWrongUids: [] };
+      const p = JSON.parse(raw);
+      return {
+        records: Array.isArray(p.records) ? p.records : [],
+        recentUids: Array.isArray(p.recentUids) ? p.recentUids : [],
+        mockWrongUids: Array.isArray(p.mockWrongUids) ? p.mockWrongUids : [],
+      };
+    } catch {
+      return { records: [], recentUids: [], mockWrongUids: [] };
+    }
+  }
+
+  function saveHistory(h: HistoryStore): void {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function loadBankProgress(): { done: Record<string, boolean>; wrongs: string[]; favs: string[] } {
+    try {
+      const raw = localStorage.getItem(BANK_KEY);
+      if (!raw) return { done: {}, wrongs: [], favs: [] };
+      const p = JSON.parse(raw);
+      return {
+        done: p.done ?? {},
+        wrongs: Array.isArray(p.wrongs) ? p.wrongs : [],
+        favs: Array.isArray(p.favs) ? p.favs : [],
+      };
+    } catch {
+      return { done: {}, wrongs: [], favs: [] };
+    }
+  }
+
+  function getMergedPools() {
+    const bankProg = loadBankProgress();
+    const hist = loadHistory();
+    const wrongSet = new Set<string>([...bankProg.wrongs, ...hist.mockWrongUids]);
+    const doneSet = new Set<string>(Object.keys(bankProg.done));
+    return {
+      recentUids: hist.recentUids,
+      wrongUids: [...wrongSet],
+      doneUids: [...doneSet],
+    };
+  }
+
+  function escapeHtml(s: string): string {
+    return s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderCode(code: string): string {
+    return `<pre class="ex-code p-mono"><code>${escapeHtml(code)}</code></pre>`;
+  }
+
+  function renderExplanation(exp?: string): string {
+    if (!exp || !exp.trim()) return '';
+    const formatted = escapeHtml(exp.trim())
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`\n]+)`/g, '<code class="ex-inline-code p-mono">$1</code>')
+      .replace(/\n/g, '<br />');
+    return `
+      <div class="ex-exp-box">
+        <div class="ex-exp-head">详细解析</div>
+        <div class="ex-exp-body">${formatted}</div>
+      </div>
+    `;
+  }
+
+  function normFill(s: string): string {
+    return s
+      .trim()
+      .replace(/；/g, ';')
+      .replace(/（/g, '(')
+      .replace(/）/g, ')')
+      .replace(/\s+/g, ' ')
+      .replace(/\s*=\s*/g, '=')
+      .replace(/;$/, '')
+      .toLowerCase();
+  }
+
+  function gradeFill(q: MockFillQuestion, inputs: string[] | undefined) {
+    const arr = inputs ?? [];
+    const blankOk = q.blanks.map((acc, i) => {
+      const val = normFill(arr[i] ?? '');
+      return Boolean(val) && acc.some((a) => normFill(a) === val);
+    });
+    const okCount = blankOk.filter(Boolean).length;
+    const score = Number(((okCount / q.blanks.length) * 3).toFixed(1));
+    return { score, full: okCount === q.blanks.length, blankOk };
+  }
+
+  function computeGrades() {
+    let singleScore = 0;
+    let multiScore = 0;
+    let fillScore = 0;
+    let judgeScore = 0;
+    let progScore = 0;
+    let answered = 0;
+    let wrongCount = 0;
+    const wrongUids: string[] = [];
+
+    const statusMap: Record<number, 'empty' | 'answered' | 'correct' | 'wrong' | 'self'> = {};
+    const chapterStats: Record<ChapterId, { total: number; ok: number }> = {
+      basics: { total: 0, ok: 0 },
+      control_array: { total: 0, ok: 0 },
+      oop_class: { total: 0, ok: 0 },
+      oop_poly: { total: 0, ok: 0 },
+      exception_api: { total: 0, ok: 0 },
+      collection: { total: 0, ok: 0 },
+      io: { total: 0, ok: 0 },
+      thread_net: { total: 0, ok: 0 },
+    };
+
+    if (!paper) {
+      return {
+        answered: 0,
+        wrongCount: 0,
+        wrongUids,
+        singleScore: 0,
+        multiScore: 0,
+        fillScore: 0,
+        judgeScore: 0,
+        progScore: 0,
+        objectiveTotal: 0,
+        objectiveMax: 80,
+        progMax: 20,
+        total: 0,
+        statusMap,
+        chapterStats,
+      };
+    }
+
+    for (const q of paper.singles) {
+      const ans = state.single[q.no];
+      const has = Boolean(ans);
+      if (has) answered++;
+      chapterStats[q.chapter].total++;
+      if (state.submitted) {
+        if (ans === q.answer) {
+          singleScore += 1;
+          chapterStats[q.chapter].ok++;
+          statusMap[q.no] = 'correct';
+        } else {
+          wrongCount++;
+          wrongUids.push(q.uid);
+          statusMap[q.no] = 'wrong';
+        }
+      } else {
+        statusMap[q.no] = has ? 'answered' : 'empty';
+      }
+    }
+
+    for (const q of paper.multiples) {
+      const arr = state.multiple[q.no] ?? [];
+      const has = arr.length > 0;
+      if (has) answered++;
+      chapterStats[q.chapter].total++;
+      if (state.submitted) {
+        if ([...arr].sort().join('') === [...q.answer].sort().join('')) {
+          multiScore += 1;
+          chapterStats[q.chapter].ok++;
+          statusMap[q.no] = 'correct';
+        } else {
+          wrongCount++;
+          wrongUids.push(q.uid);
+          statusMap[q.no] = 'wrong';
+        }
+      } else {
+        statusMap[q.no] = has ? 'answered' : 'empty';
+      }
+    }
+
+    for (const q of paper.fills) {
+      const arr = state.fill[q.no] ?? [];
+      const has = arr.some((v) => v && v.trim().length > 0);
+      if (has) answered++;
+      chapterStats[q.chapter].total++;
+      if (state.submitted) {
+        const res = gradeFill(q, arr);
+        fillScore += res.score;
+        if (res.full) {
+          chapterStats[q.chapter].ok++;
+          statusMap[q.no] = 'correct';
+        } else {
+          wrongCount++;
+          wrongUids.push(q.uid);
+          statusMap[q.no] = 'wrong';
+        }
+      } else {
+        statusMap[q.no] = has ? 'answered' : 'empty';
+      }
+    }
+
+    for (const q of paper.judges) {
+      const has = typeof state.judge[q.no] === 'boolean';
+      if (has) answered++;
+      chapterStats[q.chapter].total++;
+      if (state.submitted) {
+        if (state.judge[q.no] === q.answer) {
+          judgeScore += 1;
+          chapterStats[q.chapter].ok++;
+          statusMap[q.no] = 'correct';
+        } else {
+          wrongCount++;
+          wrongUids.push(q.uid);
+          statusMap[q.no] = 'wrong';
+        }
+      } else {
+        statusMap[q.no] = has ? 'answered' : 'empty';
+      }
+    }
+
+    for (const q of paper.programmings) {
+      const hasCode = Boolean(state.progCode[q.no]?.trim());
+      const sc = state.progScore[q.no];
+      if (hasCode || typeof sc === 'number') answered++;
+      if (typeof sc === 'number') progScore += sc;
+      chapterStats[q.chapter].total++;
+      if (state.submitted) {
+        if (typeof sc === 'number') {
+          if (sc >= 6) {
+            chapterStats[q.chapter].ok++;
+            statusMap[q.no] = 'correct';
+          } else {
+            wrongUids.push(q.uid);
+            statusMap[q.no] = 'wrong';
+          }
+        } else {
+          statusMap[q.no] = 'self';
+        }
+      } else {
+        statusMap[q.no] = hasCode || typeof sc === 'number' ? 'answered' : 'empty';
+      }
+    }
+
+    const objectiveMax = paper.sections
+      .filter((s) => s.key !== 'programming')
+      .reduce((acc, s) => acc + s.total, 0);
+    const progMax = paper.sections
+      .filter((s) => s.key === 'programming')
+      .reduce((acc, s) => acc + s.total, 0);
+
+    const objectiveTotal = Number((singleScore + multiScore + fillScore + judgeScore).toFixed(1));
+    const total = Number((objectiveTotal + progScore).toFixed(1));
+
+    return {
+      answered,
+      wrongCount,
+      wrongUids,
+      singleScore,
+      multiScore,
+      fillScore: Number(fillScore.toFixed(1)),
+      judgeScore,
+      progScore,
+      objectiveTotal,
+      objectiveMax,
+      progMax,
+      total,
+      statusMap,
+      chapterStats,
+    };
+  }
+
+  function formatDuration(sec: number): string {
+    const s = Math.max(0, sec);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    return [h, m, r].map((n) => String(n).padStart(2, '0')).join(':');
+  }
+
+  function updateTimerDisplay(): void {
+    const limit = paper?.timeLimitSec ?? 120 * 60;
+    const remain = Math.max(0, limit - state.elapsedSec);
+    timerTextEl.textContent = state.submitted ? `用时 ${formatDuration(state.elapsedSec)}` : formatDuration(remain);
+    timerDotEl.classList.toggle('paused', timerPaused || state.submitted);
+    timerBtn.classList.toggle('is-urgent', !state.submitted && remain <= 10 * 60);
+  }
+
+  window.setInterval(() => {
+    if (!paper || timerPaused || state.submitted || document.hidden) return;
+    state.elapsedSec += 1;
+    if (state.elapsedSec % 5 === 0) saveCurrentState();
+    updateTimerDisplay();
+  }, 1000);
+
+  function rebuildPaperUI(newPaper: MockExamPaper): void {
+    paper = newPaper;
+    allItems = [
+      ...newPaper.singles.map((data) => ({ kind: 'single' as const, no: data.no, data })),
+      ...newPaper.multiples.map((data) => ({ kind: 'multiple' as const, no: data.no, data })),
+      ...newPaper.fills.map((data) => ({ kind: 'fill' as const, no: data.no, data })),
+      ...newPaper.judges.map((data) => ({ kind: 'judge' as const, no: data.no, data })),
+      ...newPaper.programmings.map((data) => ({ kind: 'programming' as const, no: data.no, data })),
+    ];
+
+    seedBadgeEl.textContent = `卷号 ${newPaper.seed}`;
+    seedInputEl.value = '';
+    if (state.currentNo < 1 || state.currentNo > newPaper.totalQuestions) {
+      state.currentNo = 1;
+    }
+
+    // 重建整卷模式大题筛选芯片
+    secFiltersEl.innerHTML = [
+      `<button type="button" class="ex-chip ${activeSec === 'all' ? 'active' : ''}" data-sec="all">全部 (${newPaper.totalQuestions})</button>`,
+      ...newPaper.sections.map(
+        (sec) =>
+          `<button type="button" class="ex-chip ${activeSec === sec.key ? 'active' : ''}" data-sec="${sec.key}">${sec.label} (${sec.count})</button>`,
+      ),
+    ].join('');
+
+    // 显示组卷提示条
+    if (newPaper.notices.length > 0) {
+      noticeBarEl.hidden = false;
+      noticeBarEl.innerHTML = `<div class="mk-notice">${newPaper.notices.map(escapeHtml).join('<br />')}</div>`;
+    } else {
+      noticeBarEl.hidden = true;
+      noticeBarEl.innerHTML = '';
+    }
+
+    // 同步配置按钮状态
+    selectedScale = newPaper.scale;
+    selectedMode = newPaper.mode;
+    syncConfigButtons();
+    renderHistory();
+    render();
+  }
+
+  function startNewMock(opts: { seed?: string; scale: MockScale; mode: MockMode; recordRecent?: boolean; collapsePanel?: boolean }): void {
+    if (bankItems.length === 0) return;
+    const pools = getMergedPools();
+    const generated = generateMockPaper(bankItems, {
+      seed: opts.seed,
+      scale: opts.scale,
+      mode: opts.mode,
+      recentUids: opts.recordRecent === false ? [] : pools.recentUids,
+      wrongUids: pools.wrongUids,
+      doneUids: pools.doneUids,
+      fixedPaperUids: FIXED_SET,
+    });
+
+    state = emptyState(generated.seed, generated.scale, generated.mode);
+    activeSec = 'all';
+    wrongOnly = false;
+    flagOnly = false;
+    timerPaused = false;
+    lastSyncMsg = '';
+    revealedNos.clear();
+    saveCurrentState();
+
+    // 主动抽新卷时，将本卷题号记入最近题池（保留最近 220 题 ≈ 3 套全真卷）
+    if (opts.recordRecent !== false) {
+      const hist = loadHistory();
+      const newUids = [
+        ...generated.singles.map((q) => q.uid),
+        ...generated.multiples.map((q) => q.uid),
+        ...generated.fills.map((q) => q.uid),
+        ...generated.judges.map((q) => q.uid),
+        ...generated.programmings.map((q) => q.uid),
+      ];
+      const merged = [...newUids, ...hist.recentUids.filter((u) => !newUids.includes(u))].slice(0, 220);
+      hist.recentUids = merged;
+      saveHistory(hist);
+    }
+
+    if (opts.collapsePanel) {
+      panelOpen = false;
+      syncPanelVisibility();
+    }
+
+    rebuildPaperUI(generated);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function syncConfigButtons(): void {
+    document.querySelectorAll<HTMLButtonElement>('#mk-scale-group .mk-choice').forEach((b) => {
+      b.classList.toggle('active', b.dataset.scale === selectedScale);
+    });
+    document.querySelectorAll<HTMLButtonElement>('#mk-mode-group .mk-choice').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mode === selectedMode);
+    });
+    const wrongCnt = getMergedPools().wrongUids.length;
+    metaHintEl.textContent =
+      selectedMode === 'weakness'
+        ? `错题强化模式：当前累计错题池 ${wrongCnt} 题，将优先抽取错题与未做题。`
+        : selectedMode === 'fresh'
+          ? `避开卷 A/B 模式：优先抽取未出现在固定模拟卷 A/B 的母库题（避开 ${FIXED_SET.size} 题）。`
+          : '全真均衡模式：8 大章节分层抽样 · 编程题难度配对 · 自动降低近期已考题权重。';
+  }
+
+  function syncPanelVisibility(): void {
+    panelWrapEl.hidden = !panelOpen;
+    panelToggleBtn.setAttribute('aria-expanded', panelOpen ? 'true' : 'false');
+    panelToggleBtn.classList.toggle('active', panelOpen);
+  }
+
+  function renderHistory(): void {
+    const hist = loadHistory();
+    const recs = hist.records;
+    if (recs.length === 0) {
+      histSummaryEl.textContent = '暂无已交卷记录，完成一套模拟卷后将自动记录在此';
+      histListEl.innerHTML = '';
+      clearHistBtn.hidden = true;
+      return;
+    }
+    const pcts = recs.map((r) => (r.totalScore > 0 ? (r.score / r.totalScore) * 100 : 0));
+    const bestPct = Math.round(Math.max(...pcts));
+    const avgPct = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length);
+    histSummaryEl.textContent = `已考 ${recs.length} 套 · 最高得分率 ${bestPct}% · 平均 ${avgPct}%`;
+    clearHistBtn.hidden = false;
+
+    histListEl.innerHTML = recs
+      .slice(0, 12)
+      .map((r) => {
+        const ratio = r.totalScore > 0 ? r.score / r.totalScore : 0;
+        const scCls = ratio >= 0.8 ? 'high' : ratio < 0.6 ? 'low' : '';
+        return `
+          <div class="mk-hist-item">
+            <div class="mk-hist-left">
+              <strong class="p-mono">${escapeHtml(r.seed)}</strong>
+              <span class="ex-pill">${r.scale === 'half' ? '半卷 35题' : '全真 72题'}</span>
+              <span class="ex-pill">${MODE_LABEL[r.mode]}</span>
+              <span class="mk-hist-score p-mono ${scCls}">${r.score} / ${r.totalScore} 分</span>
+              <span style="color:var(--p-faint)" class="p-mono">用时 ${formatDuration(r.elapsedSec)} · ${escapeHtml(r.date)}</span>
+            </div>
+            <button type="button" class="ex-link-btn" data-replay-seed="${escapeHtml(r.seed)}" data-replay-scale="${r.scale}" data-replay-mode="${r.mode}">
+              复现重考 →
+            </button>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function recordOrUpdateHistory(grades: ReturnType<typeof computeGrades>): void {
+    if (!paper) return;
+    const hist = loadHistory();
+    const now = new Date();
+    const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+    if (state.historyId) {
+      const existing = hist.records.find((r) => r.id === state.historyId);
+      if (existing) {
+        existing.score = grades.total;
+        existing.objectiveScore = grades.objectiveTotal;
+        existing.progScore = grades.progScore;
+        existing.wrongCount = grades.wrongCount;
+        saveHistory(hist);
+        renderHistory();
+        return;
+      }
+    }
+
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    state.historyId = id;
+    const rec: HistoryRecord = {
+      id,
+      seed: paper.seed,
+      scale: paper.scale,
+      mode: paper.mode,
+      date: dateStr,
+      score: grades.total,
+      totalScore: paper.totalScore,
+      objectiveScore: grades.objectiveTotal,
+      progScore: grades.progScore,
+      wrongCount: grades.wrongCount,
+      elapsedSec: state.elapsedSec,
+    };
+    hist.records = [rec, ...hist.records].slice(0, 30);
+
+    // 将错题写入模考错题池
+    const wrongSet = new Set(hist.mockWrongUids);
+    grades.wrongUids.forEach((u) => wrongSet.add(u));
+    hist.mockWrongUids = [...wrongSet];
+
+    saveHistory(hist);
+    saveCurrentState();
+    renderHistory();
+  }
+
+  function syncWrongsToBank(): void {
+    if (!paper || !state.submitted) return;
+    const grades = computeGrades();
+    const prog = loadBankProgress();
+    let added = 0;
+    const wrongSet = new Set(prog.wrongs);
+    for (const uid of grades.wrongUids) {
+      if (!wrongSet.has(uid)) {
+        wrongSet.add(uid);
+        added++;
+      }
+      prog.done[uid] = false;
+    }
+    prog.wrongs = [...wrongSet];
+    try {
+      localStorage.setItem(BANK_KEY, JSON.stringify(prog));
+    } catch {
+      /* ignore */
+    }
+    lastSyncMsg =
+      grades.wrongUids.length === 0
+        ? '本卷无错题，无需同步。'
+        : added > 0
+          ? `已同步 ${added} 道新错题至总题库错题本（当前共 ${prog.wrongs.length} 题）。`
+          : `本卷 ${grades.wrongUids.length} 道错题均已在总题库错题本中。`;
+    renderGradeBanner(grades);
+  }
+
+  function getFilteredItems(grades: ReturnType<typeof computeGrades>): UnifiedItem[] {
+    return allItems.filter((item) => {
+      if (viewMode === 'all' && activeSec !== 'all' && item.kind !== activeSec) return false;
+      if (wrongOnly && state.submitted && grades.statusMap[item.no] === 'correct') return false;
+      if (flagOnly && !state.flags.includes(item.no)) return false;
+      return true;
+    });
+  }
+
+  function isAnswerVisible(no: number): boolean {
+    return studyMode || state.submitted || revealedNos.has(no);
+  }
+
+  function sectionLabelOf(kind: SectionKey): string {
+    const found = paper?.sections.find((s) => s.key === kind);
+    return found ? found.label : '';
+  }
+
+  function renderQuestionCard(
+    item: UnifiedItem,
+    showNav: boolean,
+    navMeta?: { idx: number; total: number; prevNo?: number; nextNo?: number },
+  ): string {
+    const no = item.no;
+    const isFlagged = state.flags.includes(no);
+    const showAns = isAnswerVisible(no);
+    const flagBtn = `
+      <button type="button" class="ex-flag-btn ${isFlagged ? 'active' : ''}" data-act="flag" data-no="${no}">
+        ${isFlagged ? '★ 已标记待查' : '☆ 标记待查'}
+      </button>
+    `;
+    const revealBtn =
+      !state.submitted && !studyMode
+        ? `<button type="button" class="ex-mini-btn" data-act="reveal" data-no="${no}">${showAns ? '隐藏答案' : item.kind === 'programming' ? '参考代码' : '看答案'}</button>`
+        : item.kind === 'programming'
+          ? `<button type="button" class="ex-mini-btn" data-act="reveal" data-no="${no}">${showAns ? '收起代码' : '参考代码'}</button>`
+          : '';
+
+    let ptsLabel = '1 分';
+    let badgeHtml = '';
+    let bodyHtml = '';
+    let answerHtml = '';
+    let isWrongCard = false;
+
+    if (item.kind === 'single') {
+      const q = item.data;
+      const userAns = state.single[no] ?? '';
+      const ok = userAns === q.answer;
+      isWrongCard = state.submitted && !ok;
+      if (state.submitted) {
+        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +1 分' : '✕ 0 分'}</span>`;
+      }
+      bodyHtml = `
+        <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
+        ${q.code ? renderCode(q.code) : ''}
+        <div class="ex-opts">
+          ${q.options
+            .map((opt) => {
+              const sel = userAns === opt.key;
+              const cls = ['ex-opt'];
+              if (sel) cls.push('selected');
+              if (showAns && opt.key === q.answer) cls.push('is-right');
+              if (state.submitted && sel && opt.key !== q.answer) cls.push('is-wrong');
+              return `
+                <button type="button" class="${cls.join(' ')}" data-act="single" data-no="${no}" data-val="${opt.key}">
+                  <span class="ex-opt-key p-mono">${opt.key}</span>
+                  <span class="ex-opt-txt">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-ans-bar">
+            <span>标准答案：<strong class="p-mono">${q.answer}</strong></span>
+            ${state.submitted ? `<span class="ex-ans-mine p-mono">你的作答：${userAns || '未作答'}</span>` : ''}
+          </div>
+          ${renderExplanation(q.explanation)}
+        `;
+      }
+    } else if (item.kind === 'multiple') {
+      const q = item.data;
+      ptsLabel = '多选 · 1 分';
+      const userArr = state.multiple[no] ?? [];
+      const userStr = [...userArr].sort().join('');
+      const stdStr = [...q.answer].sort().join('');
+      const ok = userStr === stdStr;
+      isWrongCard = state.submitted && !ok;
+      if (state.submitted) {
+        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +1 分' : '✕ 0 分'}</span>`;
+      }
+      bodyHtml = `
+        <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
+        ${q.code ? renderCode(q.code) : ''}
+        <div class="ex-opts">
+          ${q.options
+            .map((opt) => {
+              const sel = userArr.includes(opt.key);
+              const inStd = q.answer.includes(opt.key);
+              const cls = ['ex-opt', 'ex-opt-multi'];
+              if (sel) cls.push('selected');
+              if (showAns && inStd) cls.push('is-right');
+              if (state.submitted && sel && !inStd) cls.push('is-wrong');
+              return `
+                <button type="button" class="${cls.join(' ')}" data-act="multiple" data-no="${no}" data-val="${opt.key}">
+                  <span class="ex-opt-key p-mono">${opt.key}</span>
+                  <span class="ex-opt-txt">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-ans-bar">
+            <span>标准答案：<strong class="p-mono">${stdStr}</strong></span>
+            ${state.submitted ? `<span class="ex-ans-mine p-mono">你的作答：${userStr || '未作答'}</span>` : ''}
+          </div>
+          ${renderExplanation(q.explanation)}
+        `;
+      }
+    } else if (item.kind === 'fill') {
+      const q = item.data;
+      ptsLabel = '填空 · 3 分';
+      const inputs = state.fill[no] ?? [];
+      const res = gradeFill(q, inputs);
+      isWrongCard = state.submitted && !res.full;
+      if (state.submitted) {
+        badgeHtml = `<span class="ex-badge ${res.full ? 'ok' : 'err'}">${res.full ? '✓ +3 分' : `+${res.score} 分`}</span>`;
+      }
+      bodyHtml = `
+        <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
+        ${q.code ? renderCode(q.code) : ''}
+        <div class="ex-fill-list">
+          ${q.blanks
+            .map((_, idx) => {
+              const cls = ['ex-fill-input', 'p-mono'];
+              if (state.submitted) cls.push(res.blankOk[idx] ? 'is-right' : 'is-wrong');
+              return `
+                <label class="ex-fill-row">
+                  <span class="ex-fill-idx p-mono">第 ${idx + 1} 空</span>
+                  <input
+                    type="text"
+                    class="${cls.join(' ')}"
+                    data-act="fill"
+                    data-no="${no}"
+                    data-idx="${idx}"
+                    value="${escapeHtml(inputs[idx] ?? '')}"
+                    placeholder="在此输入答案..."
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </label>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-ans-bar">
+            <span>参考答案：<strong class="p-mono">${escapeHtml(q.displayAnswer)}</strong></span>
+          </div>
+          ${renderExplanation(q.explanation)}
+        `;
+      }
+    } else if (item.kind === 'judge') {
+      const q = item.data;
+      ptsLabel = '判断 · 1 分';
+      const has = typeof state.judge[no] === 'boolean';
+      const val = state.judge[no];
+      const ok = has && val === q.answer;
+      isWrongCard = state.submitted && !ok;
+      if (state.submitted) {
+        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +1 分' : '✕ 0 分'}</span>`;
+      }
+      const choices = [
+        { v: true, label: '✓ 正确（对）' },
+        { v: false, label: '✕ 错误（错）' },
+      ];
+      bodyHtml = `
+        <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
+        <div class="ex-judge-grid">
+          ${choices
+            .map((c) => {
+              const sel = has && val === c.v;
+              const cls = ['ex-judge-btn'];
+              if (sel) cls.push('selected');
+              if (showAns && c.v === q.answer) cls.push('is-right');
+              if (state.submitted && sel && c.v !== q.answer) cls.push('is-wrong');
+              return `<button type="button" class="${cls.join(' ')}" data-act="judge" data-no="${no}" data-val="${c.v ? '1' : '0'}">${c.label}</button>`;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-ans-bar">
+            <span>标准答案：<strong>${q.answer ? '✓ 正确' : '✕ 错误'}</strong></span>
+          </div>
+          ${renderExplanation(q.explanation)}
+        `;
+      }
+    } else {
+      const q = item.data;
+      ptsLabel = '程序设计 · 10 分';
+      const draft = state.progCode[no] ?? '';
+      const selfScore = state.progScore[no];
+      if (typeof selfScore === 'number') {
+        badgeHtml = `<span class="ex-badge ${selfScore >= 6 ? 'ok' : 'err'}">自评 ${selfScore} / 10 分</span>`;
+      }
+      bodyHtml = `
+        <h3 class="ex-prog-title p-serif">${escapeHtml(q.title)}</h3>
+        <div class="ex-prog-desc">${escapeHtml(q.stem).replace(/\n/g, '<br />')}</div>
+        <div class="ex-editor-block no-print">
+          <div class="ex-editor-head">
+            <span>代码作答区（支持 Tab 缩进，自动保存草稿）</span>
+          </div>
+          <textarea
+            class="ex-textarea p-mono"
+            data-act="prog-code"
+            data-no="${no}"
+            rows="11"
+            spellcheck="false"
+            placeholder="// 在此编写你的 Java 程序..."
+          >${escapeHtml(draft)}</textarea>
+        </div>
+        <div class="ex-self-row no-print">
+          <span class="ex-self-lbl">对照参考代码自评打分（计入总分）：</span>
+          <div class="ex-self-chips">
+            ${[0, 2, 4, 6, 8, 10]
+              .map(
+                (sc) =>
+                  `<button type="button" class="ex-score-chip p-mono ${selfScore === sc ? 'active' : ''}" data-act="prog-score" data-no="${no}" data-val="${sc}">${sc}分</button>`,
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+      if (showAns) {
+        answerHtml = `
+          <div class="ex-prog-ref">
+            <div class="ex-prog-ref-head">
+              <span>参考实现（Java）</span>
+              <button type="button" class="ex-mini-btn no-print" data-act="copy-code" data-no="${no}">复制代码</button>
+            </div>
+            ${renderCode(q.answerCode)}
+          </div>
+          ${renderExplanation(q.explanation)}
+        `;
+      }
+    }
+
+    const focusNavHtml =
+      showNav && navMeta
+        ? `
+        <footer class="ex-card-nav no-print">
+          <button type="button" class="ex-btn ex-btn-ghost" data-act="goto" data-no="${navMeta.prevNo ?? ''}" ${navMeta.prevNo ? '' : 'disabled'}>
+            ← 上一题
+          </button>
+          <span class="ex-shortcut-hint p-mono">
+            ${navMeta.idx + 1} / ${navMeta.total} · 快捷键 ←/→ 切题${item.kind === 'single' || item.kind === 'multiple' ? ' · A-E 选答' : ''}
+          </span>
+          <button type="button" class="ex-btn ex-btn-primary" data-act="goto" data-no="${navMeta.nextNo ?? ''}" ${navMeta.nextNo ? '' : 'disabled'}>
+            下一题 →
+          </button>
+        </footer>
+      `
+        : '';
+
+    return `
+      <article class="ex-card ${isWrongCard ? 'card-wrong' : ''}" id="q-${no}">
+        <header class="ex-card-head">
+          <div class="ex-card-meta">
+            <span class="ex-qno p-mono">第 ${String(no).padStart(2, '0')} 题</span>
+            <span class="ex-pill">${ptsLabel}</span>
+            <span class="ex-tag">${escapeHtml(item.data.tag)}</span>
+            <span class="ex-uid-tag p-mono">${escapeHtml(item.data.uid)}</span>
+            ${badgeHtml}
+          </div>
+          <div class="ex-card-tools no-print">
+            ${revealBtn}
+            ${flagBtn}
+          </div>
+        </header>
+        ${bodyHtml}
+        ${answerHtml}
+        ${focusNavHtml}
+      </article>
+    `;
+  }
+
+  function renderGradeBanner(grades: ReturnType<typeof computeGrades>): void {
+    if (!paper || !state.submitted) {
+      gradeBannerEl.hidden = true;
+      gradeBannerEl.innerHTML = '';
+      return;
+    }
+    const secTotals = Object.fromEntries(paper.sections.map((s) => [s.key, s.total])) as Record<SectionKey, number>;
+
+    const diagCards = CHAPTER_DEFS.map((ch) => {
+      const st = grades.chapterStats[ch.id];
+      const pct = st.total > 0 ? Math.round((st.ok / st.total) * 100) : -1;
+      const cls = pct === -1 ? '' : pct < 60 ? 'is-weak' : pct < 80 ? 'is-mid' : '';
+      return `
+        <div class="mk-diag-cell ${cls}">
+          <div class="mk-diag-row">
+            <span class="mk-diag-name" title="${escapeHtml(ch.label)}">${escapeHtml(ch.shortLabel)}</span>
+            <span class="mk-diag-val p-mono">${st.total > 0 ? `${st.ok}/${st.total} (${pct}%)` : '未抽到'}</span>
+          </div>
+          <div class="mk-diag-bar">
+            <div class="mk-diag-fill" style="width:${st.total > 0 ? pct : 0}%"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    gradeBannerEl.hidden = false;
+    gradeBannerEl.innerHTML = `
+      <div class="ex-grade-card">
+        <div class="ex-grade-top">
+          <div class="ex-grade-left">
+            <div class="ex-grade-kicker">阅卷完成 · 卷号 ${escapeHtml(paper.seed)} · ${MODE_LABEL[paper.mode]} · 用时 ${formatDuration(state.elapsedSec)}</div>
+            <div class="ex-grade-score">
+              <span class="ex-grade-num p-mono">${grades.total}</span>
+              <span class="ex-grade-den">/ ${paper.totalScore} 分</span>
+            </div>
+            <div class="ex-grade-sub">
+              客观题 <strong>${grades.objectiveTotal} / ${grades.objectiveMax}</strong> 分 · 程序题自评 <strong>${grades.progScore} / ${grades.progMax}</strong> 分 · 错题/未满分 <strong>${grades.wrongCount}</strong> 题
+            </div>
+          </div>
+          <div class="ex-grade-grid">
+            <div class="ex-gd"><span>一、单选</span><strong class="p-mono">${grades.singleScore} / ${secTotals.single}</strong></div>
+            <div class="ex-gd"><span>二、多选</span><strong class="p-mono">${grades.multiScore} / ${secTotals.multiple}</strong></div>
+            <div class="ex-gd"><span>三、填空</span><strong class="p-mono">${grades.fillScore} / ${secTotals.fill}</strong></div>
+            <div class="ex-gd"><span>四、判断</span><strong class="p-mono">${grades.judgeScore} / ${secTotals.judge}</strong></div>
+            <div class="ex-gd"><span>五、程序</span><strong class="p-mono">${grades.progScore} / ${secTotals.programming}</strong></div>
+          </div>
+        </div>
+
+        <div class="mk-diag-wrap">
+          <div class="mk-diag-head">
+            <span class="mk-diag-title p-serif">8 大章节掌握度诊断（标红为薄弱模块 &lt; 60%）</span>
+            <div class="mk-grade-actions no-print">
+              <button type="button" class="ex-btn ex-btn-ok" id="mk-sync-wrongs-btn">将本卷错题同步至总题库错题本</button>
+              <button type="button" class="ex-btn ex-btn-primary" id="mk-banner-new-btn">再抽一套新卷</button>
+            </div>
+          </div>
+          ${lastSyncMsg ? `<div class="mk-sync-tip" style="margin-bottom:8px;">${escapeHtml(lastSyncMsg)}</div>` : ''}
+          <div class="mk-diag-grid">${diagCards}</div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('mk-sync-wrongs-btn')?.addEventListener('click', syncWrongsToBank);
+    document.getElementById('mk-banner-new-btn')?.addEventListener('click', () => {
+      startNewMock({ scale: selectedScale, mode: selectedMode, collapsePanel: true });
+    });
+  }
+
+  function renderSidebar(grades: ReturnType<typeof computeGrades>): void {
+    const totalQ = paper?.totalQuestions ?? 0;
+    sideStatEl.textContent = state.submitted
+      ? `得分 ${grades.total} / ${paper?.totalScore ?? 100}`
+      : `已答 ${grades.answered} / ${totalQ}`;
+
+    progressFillEl.style.width = totalQ > 0 ? `${Math.round((grades.answered / totalQ) * 100)}%` : '0%';
+
+    wrongOnlyBtn.hidden = !state.submitted;
+    wrongOnlyBtn.textContent = wrongOnly ? '显示全部' : `只看错题 (${grades.wrongCount})`;
+    wrongOnlyBtn.classList.toggle('active', wrongOnly);
+
+    flagOnlyBtn.textContent = flagOnly ? '显示全部' : `仅看标记 (${state.flags.length})`;
+    flagOnlyBtn.classList.toggle('active', flagOnly);
+
+    if (!paper) {
+      sheetGroupsEl.innerHTML = '';
+      return;
+    }
+
+    const groups = [
+      { label: `一、单选题（${paper.singles.length}）`, nos: paper.singles.map((q) => q.no) },
+      { label: `二、多选题（${paper.multiples.length}）`, nos: paper.multiples.map((q) => q.no) },
+      { label: `三、填空题（${paper.fills.length}）`, nos: paper.fills.map((q) => q.no) },
+      { label: `四、判断题（${paper.judges.length}）`, nos: paper.judges.map((q) => q.no) },
+      { label: `五、程序题（${paper.programmings.length}）`, nos: paper.programmings.map((q) => q.no) },
+    ];
+
+    sheetGroupsEl.innerHTML = groups
+      .map(
+        (g) => `
+        <div class="ex-sg">
+          <div class="ex-sg-title">${g.label}</div>
+          <div class="ex-sg-grid">
+            ${g.nos
+              .map((no) => {
+                const st = grades.statusMap[no];
+                const isCur = viewMode === 'focus' && state.currentNo === no;
+                const isFlag = state.flags.includes(no);
+                const cls = ['ex-cell', 'p-mono', `st-${st}`];
+                if (isCur) cls.push('is-cur');
+                if (isFlag) cls.push('is-flag');
+                return `<button type="button" class="${cls.join(' ')}" data-jump="${no}">${no}</button>`;
+              })
+              .join('')}
+          </div>
+        </div>
+      `,
+      )
+      .join('');
+  }
+
+  function render(): void {
+    if (!paper) return;
+    const grades = computeGrades();
+    const filtered = getFilteredItems(grades);
+
+    viewFocusBtn.classList.toggle('active', viewMode === 'focus');
+    viewAllBtn.classList.toggle('active', viewMode === 'all');
+    allToolbarEl.hidden = viewMode !== 'all';
+    studyBtn.textContent = studyMode ? '背题：开' : '背题：关';
+    studyBtn.classList.toggle('active', studyMode);
+    studyBtn.setAttribute('aria-pressed', studyMode ? 'true' : 'false');
+    submitBtn.textContent = state.submitted ? '查看成绩' : '交卷判分';
+
+    secFiltersEl.querySelectorAll<HTMLButtonElement>('.ex-chip').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.sec === activeSec);
+    });
+
+    renderGradeBanner(grades);
+    renderSidebar(grades);
+    updateTimerDisplay();
+
+    if (filtered.length === 0) {
+      curIndicatorEl.textContent = '当前筛选条件下暂无题目';
+      stageEl.innerHTML = `
+        <div class="ex-empty">
+          <p class="p-serif">当前筛选下没有符合条件的题目</p>
+          <button type="button" class="ex-btn ex-btn-primary" data-act="clear-filters">恢复显示全部题目</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (viewMode === 'focus') {
+      let curIdx = filtered.findIndex((i) => i.no === state.currentNo);
+      if (curIdx === -1) {
+        curIdx = 0;
+        state.currentNo = filtered[0].no;
+      }
+      const item = filtered[curIdx];
+      curIndicatorEl.textContent = `${sectionLabelOf(item.kind)} · 第 ${item.no} / ${paper.totalQuestions} 题`;
+      stageEl.innerHTML = renderQuestionCard(item, true, {
+        idx: curIdx,
+        total: filtered.length,
+        prevNo: curIdx > 0 ? filtered[curIdx - 1].no : undefined,
+        nextNo: curIdx < filtered.length - 1 ? filtered[curIdx + 1].no : undefined,
+      });
+    } else {
+      curIndicatorEl.textContent = `整卷浏览 · 共显示 ${filtered.length} 题`;
+      let lastKind = '';
+      const htmlParts: string[] = [];
+      for (const item of filtered) {
+        if (item.kind !== lastKind) {
+          lastKind = item.kind;
+          const sec = paper.sections.find((s) => s.key === item.kind);
+          if (sec) {
+            htmlParts.push(`
+              <div class="ex-sec-divider">
+                <h2 class="p-serif">${sec.label}</h2>
+                <span class="p-mono">第 ${sec.range} 题 · 共 ${sec.count} 题 · 每题 ${sec.perScore} 分 · 小计 ${sec.total} 分</span>
+              </div>
+            `);
+          }
+        }
+        htmlParts.push(renderQuestionCard(item, false));
+      }
+      stageEl.innerHTML = htmlParts.join('');
+    }
+  }
+
+  function closeDrawer(): void {
+    sidebarEl.classList.remove('open');
+    backdropEl.hidden = true;
+  }
+
+  function jumpToQuestion(no: number): void {
+    state.currentNo = no;
+    saveCurrentState();
+    closeDrawer();
+    if (viewMode === 'focus') {
+      if (flagOnly && !state.flags.includes(no)) flagOnly = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      if (activeSec !== 'all') {
+        activeSec = 'all';
+        render();
+      }
+      document.getElementById(`q-${no}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  // Stage click delegation
+  stageEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
+    if (!btn || !paper) return;
+    const act = btn.dataset.act;
+    const no = Number(btn.dataset.no);
+    const val = btn.dataset.val ?? '';
+
+    if (act === 'single') {
+      if (state.submitted) return;
+      state.single[no] = val;
+      saveCurrentState();
+      render();
+    } else if (act === 'multiple') {
+      if (state.submitted) return;
+      const cur = new Set(state.multiple[no] ?? []);
+      if (cur.has(val)) cur.delete(val);
+      else cur.add(val);
+      state.multiple[no] = [...cur].sort();
+      saveCurrentState();
+      render();
+    } else if (act === 'judge') {
+      if (state.submitted) return;
+      state.judge[no] = val === '1';
+      saveCurrentState();
+      render();
+    } else if (act === 'flag') {
+      if (state.flags.includes(no)) state.flags = state.flags.filter((x) => x !== no);
+      else state.flags = [...state.flags, no];
+      saveCurrentState();
+      render();
+    } else if (act === 'reveal') {
+      if (revealedNos.has(no)) revealedNos.delete(no);
+      else revealedNos.add(no);
+      render();
+    } else if (act === 'prog-score') {
+      state.progScore[no] = Number(val);
+      saveCurrentState();
+      if (state.submitted) {
+        recordOrUpdateHistory(computeGrades());
+      }
+      render();
+    } else if (act === 'copy-code') {
+      const pq = paper.programmings.find((p) => p.no === no);
+      if (pq && navigator.clipboard) {
+        navigator.clipboard.writeText(pq.answerCode).then(() => {
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => {
+            btn.textContent = '复制代码';
+          }, 1500);
+        });
+      }
+    } else if (act === 'goto') {
+      if (no >= 1 && no <= paper.totalQuestions) {
+        state.currentNo = no;
+        saveCurrentState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } else if (act === 'clear-filters') {
+      wrongOnly = false;
+      flagOnly = false;
+      activeSec = 'all';
+      render();
+    }
+  });
+
+  // Live text persistence
+  stageEl.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement | HTMLTextAreaElement;
+    const act = el.dataset.act;
+    if (!act) return;
+    const no = Number(el.dataset.no);
+    if (act === 'fill') {
+      const idx = Number(el.dataset.idx);
+      const arr = state.fill[no] ? [...state.fill[no]] : [];
+      arr[idx] = el.value;
+      state.fill[no] = arr;
+      saveCurrentState();
+      renderSidebar(computeGrades());
+    } else if (act === 'prog-code') {
+      state.progCode[no] = el.value;
+      saveCurrentState();
+      renderSidebar(computeGrades());
+    }
+  });
+
+  // Tab indentation in textarea
+  stageEl.addEventListener('keydown', (e) => {
+    const el = e.target as HTMLTextAreaElement;
+    if (el.dataset.act === 'prog-code' && e.key === 'Tab') {
+      e.preventDefault();
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = el.value.slice(0, start) + '    ' + el.value.slice(end);
+      el.selectionStart = el.selectionEnd = start + 4;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (!paper || viewMode !== 'focus') return;
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const grades = computeGrades();
+    const filtered = getFilteredItems(grades);
+    const curIdx = filtered.findIndex((i) => i.no === state.currentNo);
+    if (curIdx === -1) return;
+    const item = filtered[curIdx];
+
+    if (e.key === 'ArrowLeft' && curIdx > 0) {
+      e.preventDefault();
+      jumpToQuestion(filtered[curIdx - 1].no);
+    } else if (e.key === 'ArrowRight' && curIdx < filtered.length - 1) {
+      e.preventDefault();
+      jumpToQuestion(filtered[curIdx + 1].no);
+    } else if (!state.submitted && (item.kind === 'single' || item.kind === 'multiple')) {
+      const upper = e.key.toUpperCase();
+      const matched = item.data.options.find((o) => o.key === upper);
+      if (matched) {
+        e.preventDefault();
+        if (item.kind === 'single') {
+          state.single[item.no] = upper;
+        } else {
+          const cur = new Set(state.multiple[item.no] ?? []);
+          if (cur.has(upper)) cur.delete(upper);
+          else cur.add(upper);
+          state.multiple[item.no] = [...cur].sort();
+        }
+        saveCurrentState();
+        render();
+      }
+    }
+  });
+
+  // Sheet click & filters
+  sheetGroupsEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-jump]');
+    if (!btn) return;
+    jumpToQuestion(Number(btn.dataset.jump));
+  });
+
+  secFiltersEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-sec]');
+    if (!btn) return;
+    activeSec = (btn.dataset.sec as typeof activeSec) ?? 'all';
+    render();
+  });
+
+  // Config & History controls
+  document.querySelectorAll<HTMLButtonElement>('#mk-scale-group .mk-choice').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedScale = btn.dataset.scale === 'half' ? 'half' : 'full';
+      syncConfigButtons();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('#mk-mode-group .mk-choice').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.mode;
+      selectedMode = m === 'weakness' || m === 'fresh' ? m : 'balanced';
+      syncConfigButtons();
+    });
+  });
+
+  newPaperBtn.addEventListener('click', () => {
+    if (paper && !state.submitted) {
+      const answered = computeGrades().answered;
+      if (answered > 0 && !window.confirm(`当前卷号 ${paper.seed} 已答 ${answered} 题，确定直接放弃并抽一套新卷吗？`)) {
+        return;
+      }
+    }
+    startNewMock({ scale: selectedScale, mode: selectedMode, collapsePanel: true });
+  });
+
+  loadSeedBtn.addEventListener('click', () => {
+    const raw = seedInputEl.value.trim();
+    if (!raw) {
+      seedInputEl.focus();
+      return;
+    }
+    const seed = normalizeSeed(raw, selectedScale);
+    const scaleFromSeed: MockScale = seed.startsWith('JVH-') ? 'half' : selectedScale;
+    startNewMock({ seed, scale: scaleFromSeed, mode: selectedMode, recordRecent: false, collapsePanel: true });
+  });
+
+  seedInputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') loadSeedBtn.click();
+  });
+
+  seedBadgeEl.addEventListener('click', () => {
+    if (!paper) return;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(paper.seed).then(() => {
+        const old = `卷号 ${paper.seed}`;
+        seedBadgeEl.textContent = '已复制卷号 ✓';
+        setTimeout(() => {
+          seedBadgeEl.textContent = old;
+        }, 1200);
+      });
+    }
+  });
+
+  panelToggleBtn.addEventListener('click', () => {
+    panelOpen = !panelOpen;
+    syncPanelVisibility();
+  });
+
+  histListEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-replay-seed]');
+    if (!btn) return;
+    const s = btn.dataset.replaySeed ?? '';
+    const sc: MockScale = btn.dataset.replayScale === 'half' ? 'half' : 'full';
+    const md: MockMode =
+      btn.dataset.replayMode === 'weakness' || btn.dataset.replayMode === 'fresh'
+        ? btn.dataset.replayMode
+        : 'balanced';
+    startNewMock({ seed: s, scale: sc, mode: md, recordRecent: false, collapsePanel: true });
+  });
+
+  clearHistBtn.addEventListener('click', () => {
+    if (!window.confirm('确定清空全部随机模考历史战绩与避重记录吗？（不影响固定卷 A/B 与总题库）')) return;
+    saveHistory({ records: [], recentUids: [], mockWrongUids: [] });
+    renderHistory();
+    syncConfigButtons();
+  });
+
+  // Top bar actions
+  viewFocusBtn.addEventListener('click', () => {
+    viewMode = 'focus';
+    render();
+  });
+  viewAllBtn.addEventListener('click', () => {
+    viewMode = 'all';
+    render();
+  });
+  studyBtn.addEventListener('click', () => {
+    studyMode = !studyMode;
+    render();
+  });
+  timerBtn.addEventListener('click', () => {
+    if (state.submitted) return;
+    timerPaused = !timerPaused;
+    updateTimerDisplay();
+  });
+
+  wrongOnlyBtn.addEventListener('click', () => {
+    wrongOnly = !wrongOnly;
+    if (wrongOnly) flagOnly = false;
+    render();
+  });
+  flagOnlyBtn.addEventListener('click', () => {
+    flagOnly = !flagOnly;
+    if (flagOnly) wrongOnly = false;
+    render();
+  });
+
+  submitBtn.addEventListener('click', () => {
+    if (!paper) return;
+    if (state.submitted) {
+      gradeBannerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const grades = computeGrades();
+    if (grades.answered < paper.totalQuestions) {
+      const ok = window.confirm(`当前已作答 ${grades.answered} / ${paper.totalQuestions} 题，确定现在交卷判分吗？`);
+      if (!ok) return;
+    }
+    state.submitted = true;
+    saveCurrentState();
+    const finalGrades = computeGrades();
+    recordOrUpdateHistory(finalGrades);
+    panelOpen = false;
+    syncPanelVisibility();
+    render();
+    gradeBannerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    if (!paper) return;
+    if (!window.confirm(`确定清空当前卷号「${paper.seed}」的作答记录、标记与计时并重新作答吗？`)) return;
+    state = emptyState(paper.seed, paper.scale, paper.mode);
+    wrongOnly = false;
+    flagOnly = false;
+    timerPaused = false;
+    lastSyncMsg = '';
+    revealedNos.clear();
+    saveCurrentState();
+    render();
+  });
+
+  printBtn.addEventListener('click', () => window.print());
+
+  drawerBtn.addEventListener('click', () => {
+    sidebarEl.classList.add('open');
+    backdropEl.hidden = false;
+  });
+  closeDrawerBtn.addEventListener('click', closeDrawer);
+  backdropEl.addEventListener('click', closeDrawer);
+
+  // 初始化：加载 bank.json 并恢复未交卷草稿或自动抽新卷
+  syncPanelVisibility();
+  renderHistory();
+
+  fetch('/QB/java/bank.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((data) => {
+      bankItems = Array.isArray(data.items) ? data.items : [];
+      const saved = loadCurrentState();
+      if (saved && !saved.submitted) {
+        // 恢复未交卷草稿（用保存的 seed/scale/mode 确定性重建试卷）
+        state = saved;
+        const restored = generateMockPaper(bankItems, {
+          seed: saved.seed,
+          scale: saved.scale,
+          mode: saved.mode,
+          recentUids: [],
+          wrongUids: [],
+          doneUids: [],
+          fixedPaperUids: FIXED_SET,
+        });
+        // 若是首次恢复，折叠控制台以便直接继续做题
+        panelOpen = true;
+        syncPanelVisibility();
+        rebuildPaperUI(restored);
+      } else {
+        // 自动抽一套默认全真均衡试卷
+        const seed = createRandomSeed('full');
+        state = emptyState(seed, 'full', 'balanced');
+        startNewMock({ seed, scale: 'full', mode: 'balanced', recordRecent: true, collapsePanel: false });
+      }
+    })
+    .catch((err) => {
+      stageEl.innerHTML = `<div class="ex-empty">题库加载失败（${escapeHtml(String(err))}），请刷新页面重试。</div>`;
+    });
+</script>
