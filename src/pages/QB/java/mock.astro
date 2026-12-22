@@ -63,8 +63,8 @@ import '../../../styles/qb-exam.css';
           <div class="mk-field">
             <span class="mk-field-lbl">试卷规格</span>
             <div class="mk-opt-row" id="mk-scale-group">
-              <button type="button" class="mk-choice active" data-scale="full">全真 72 题 · 100 分</button>
-              <button type="button" class="mk-choice" data-scale="half">半卷冲刺 35 题 · 50 分</button>
+              <button type="button" class="mk-choice active" data-scale="full">全真 57 题 · 100 分</button>
+              <button type="button" class="mk-choice" data-scale="half">半卷冲刺 28 题 · 50 分</button>
             </div>
           </div>
 
@@ -141,7 +141,7 @@ import '../../../styles/qb-exam.css';
           <div class="ex-side-head">
             <div>
               <h2 class="ex-side-title p-serif">答题卡</h2>
-              <div class="ex-side-stat p-mono" id="ex-side-stat">已答 0 / 72</div>
+              <div class="ex-side-stat p-mono" id="ex-side-stat">已答 0 / 57</div>
             </div>
             <button type="button" class="ex-close-drawer ex-mobile-only" id="ex-close-drawer">✕</button>
           </div>
@@ -237,7 +237,7 @@ import '../../../styles/qb-exam.css';
     | { kind: 'judge'; no: number; data: MockJudgeQuestion }
     | { kind: 'programming'; no: number; data: MockProgrammingQuestion };
 
-  const CURRENT_KEY = 'tomsawyer:qb:java:v1:mock-current';
+  const CURRENT_KEY = 'tomsawyer:qb:java:v2:mock-current';
   const HISTORY_KEY = 'tomsawyer:qb:java:v1:mock-history';
   const BANK_KEY = 'tomsawyer:qb:java:bank:v1';
   const FIXED_SET = new Set(FIXED_PAPER_UIDS);
@@ -524,7 +524,7 @@ import '../../../styles/qb-exam.css';
       chapterStats[q.chapter].total++;
       if (state.submitted) {
         if ([...arr].sort().join('') === [...q.answer].sort().join('')) {
-          multiScore += 1;
+          multiScore += 2;
           chapterStats[q.chapter].ok++;
           statusMap[q.no] = 'correct';
         } else {
@@ -785,7 +785,7 @@ import '../../../styles/qb-exam.css';
           <div class="mk-hist-item">
             <div class="mk-hist-left">
               <strong class="p-mono">${escapeHtml(r.seed)}</strong>
-              <span class="ex-pill">${r.scale === 'half' ? '半卷 35题' : '全真 72题'}</span>
+              <span class="ex-pill">${r.scale === 'half' ? '半卷 28题' : '全真 57题'}</span>
               <span class="ex-pill">${MODE_LABEL[r.mode]}</span>
               <span class="mk-hist-score p-mono ${scCls}">${r.score} / ${r.totalScore} 分</span>
               <span style="color:var(--p-faint)" class="p-mono">用时 ${formatDuration(r.elapsedSec)} · ${escapeHtml(r.date)}</span>
@@ -957,14 +957,14 @@ import '../../../styles/qb-exam.css';
       }
     } else if (item.kind === 'multiple') {
       const q = item.data;
-      ptsLabel = '多选 · 1 分';
+      ptsLabel = '多选 · 2 分';
       const userArr = state.multiple[no] ?? [];
       const userStr = [...userArr].sort().join('');
       const stdStr = [...q.answer].sort().join('');
       const ok = userStr === stdStr;
       isWrongCard = state.submitted && !ok;
       if (state.submitted) {
-        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +1 分' : '✕ 0 分'}</span>`;
+        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +2 分' : '✕ 0 分'}</span>`;
       }
       bodyHtml = `
         <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>

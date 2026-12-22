@@ -35,7 +35,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
           面向对象程序设计<br />期末模拟卷与全量题库
         </h1>
         <p class="cv-lead">
-          严格参照期末机考题型与分值分布编排，两套 72 题固定模拟卷互不重复，并新增支持无限智能组卷的随机模拟考场（8 大章节分层抽样、错题强化、掌握度诊断）；另收录已按大纲精简的 614 题复习母库，全题附逐题详细解析。
+          严格参照期末考试大纲题型与分值分布编排，两套 57 题固定模拟卷互不重复，并新增支持无限智能组卷的随机模拟考场（8 大章节分层抽样、错题强化、掌握度诊断）；另收录已按大纲精简的 614 题复习母库，全题附逐题详细解析。
         </p>
         <div class="cv-cta-row">
           <a href="/QB/java/paper-a/" class="cv-btn cv-btn-primary">开始模拟卷 A</a>
@@ -62,7 +62,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
           ))}
         </ul>
         <div class="cv-spec-foot">
-          <span>单卷题量：72 题</span>
+          <span>单卷题量：57 题</span>
           <span>推荐时长：120 分钟</span>
         </div>
       </aside>
@@ -74,7 +74,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
         <div>
           <div class="cv-card-top">
             <span class="cv-card-code p-mono">PAPER A</span>
-            <span class="cv-card-sub">72 题 · 120 分钟 · 独立考场</span>
+            <span class="cv-card-sub">57 题 · 120 分钟 · 独立考场</span>
           </div>
           <h2 class="cv-card-title p-serif">期末模拟卷 A</h2>
           <p class="cv-card-desc">
@@ -96,11 +96,11 @@ import { SECTION_META } from '../../../data/qb/java-papers';
         <div>
           <div class="cv-card-top">
             <span class="cv-card-code p-mono">PAPER B</span>
-            <span class="cv-card-sub">72 题 · 120 分钟 · 独立考场</span>
+            <span class="cv-card-sub">57 题 · 120 分钟 · 独立考场</span>
           </div>
           <h2 class="cv-card-title p-serif">期末模拟卷 B</h2>
           <p class="cv-card-desc">
-            进阶提分与易错辨析：与卷 A 144 题完全零重复，强化类型溢出、switch 穿透、finally 执行序、序列化、死锁与 TCP，含图书汇总与 Calculator 接口编程题。
+            进阶提分与易错辨析：与卷 A 114 题完全零重复，强化类型溢出、switch 穿透、finally 执行序、序列化、死锁与 TCP，含图书汇总与 Calculator 接口编程题。
           </p>
           <div class="cv-tags">
             <span>与卷 A 零重复</span>
@@ -118,7 +118,7 @@ import { SECTION_META } from '../../../data/qb/java-papers';
         <div>
           <div class="cv-card-top">
             <span class="cv-card-code p-mono">INFINITE MOCK</span>
-            <span class="cv-card-sub">全真 72 题 / 半卷 35 题</span>
+            <span class="cv-card-sub">全真 57 题 / 半卷 28 题</span>
           </div>
           <h2 class="cv-card-title p-serif">无限随机模拟考场</h2>
           <p class="cv-card-desc">
@@ -183,10 +183,10 @@ import { SECTION_META } from '../../../data/qb/java-papers';
       ]);
       const answered = s + m + f + j + pSet.size;
       if (st.submitted) {
-        return { answered, submitted: true, label: `已交卷 · 作答 ${answered} / 72` };
+        return { answered, submitted: true, label: `已交卷 · 作答 ${answered} / 57` };
       }
       if (answered === 0) return { answered: 0, submitted: false, label: '进度：未开始' };
-      return { answered, submitted: false, label: `进行中：已答 ${answered} / 72` };
+      return { answered, submitted: false, label: `进行中：已答 ${answered} / 57` };
     } catch {
       return { answered: 0, submitted: false, label: '进度：未开始' };
     }
@@ -197,13 +197,13 @@ import { SECTION_META } from '../../../data/qb/java-papers';
   const statMock = document.getElementById('stat-mock');
   const statBank = document.getElementById('stat-bank');
 
-  if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:java:v1:paper-a').label;
-  if (statB) statB.textContent = countPaperProgress('tomsawyer:qb:java:v1:paper-b').label;
+  if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:java:v2:paper-a').label;
+  if (statB) statB.textContent = countPaperProgress('tomsawyer:qb:java:v2:paper-b').label;
 
   if (statMock) {
     try {
       const hRaw = localStorage.getItem('tomsawyer:qb:java:v1:mock-history');
-      const cRaw = localStorage.getItem('tomsawyer:qb:java:v1:mock-current');
+      const cRaw = localStorage.getItem('tomsawyer:qb:java:v2:mock-current');
       const parts: string[] = [];
       if (hRaw) {
         const h = JSON.parse(hRaw);

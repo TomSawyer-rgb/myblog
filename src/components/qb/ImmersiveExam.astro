@@ -16,7 +16,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
 ---
 <PaperLayout
   title={`${paper.title} · 沉浸式模拟考场 · Java 期末复习`}
-  description={`${paper.title}（${paper.subtitle}），72 题 100 分全真沉浸式模拟考试。`}
+  description={`${paper.title}（${paper.subtitle}），57 题 100 分全真沉浸式模拟考试。`}
   immersive={true}
   favicon="/QB/java/java-favicon.png"
 >
@@ -29,7 +29,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
           <div class="ex-title-group">
             <img src="/QB/java/java-logo.png" alt="Java 图标" class="ex-logo-img" width="24" height="24" />
             <h1 class="ex-title p-serif">{paper.title}</h1>
-            <span class="ex-subtitle" id="ex-cur-indicator">准备作答 · 共 72 题</span>
+            <span class="ex-subtitle" id="ex-cur-indicator">准备作答 · 共 57 题</span>
           </div>
         </div>
 
@@ -73,7 +73,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
         <!-- 整卷模式大题筛选条 -->
         <div class="ex-all-toolbar no-print" id="ex-all-toolbar" hidden>
           <div class="ex-filter-row" id="ex-sec-filters">
-            <button type="button" class="ex-chip active" data-sec="all">全部 (72)</button>
+            <button type="button" class="ex-chip active" data-sec="all">全部 (57)</button>
             {SECTION_META.map((sec) => (
               <button type="button" class="ex-chip" data-sec={sec.key}>
                 {sec.label} ({sec.count})
@@ -93,7 +93,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
           <div class="ex-side-head">
             <div>
               <h2 class="ex-side-title p-serif">答题卡</h2>
-              <div class="ex-side-stat p-mono" id="ex-side-stat">已答 0 / 72</div>
+              <div class="ex-side-stat p-mono" id="ex-side-stat">已答 0 / 57</div>
             </div>
             <button type="button" class="ex-close-drawer ex-mobile-only" id="ex-close-drawer">✕</button>
           </div>
@@ -172,7 +172,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
   const sectionsEl = document.getElementById('ex-sections-data');
   const PAPER: ExamPaper = JSON.parse(paperEl?.textContent || '{}');
   const SECTIONS: SectionMeta[] = JSON.parse(sectionsEl?.textContent || '[]');
-  const STORAGE_KEY = `tomsawyer:qb:java:v1:${PAPER.id}`;
+  const STORAGE_KEY = `tomsawyer:qb:java:v2:${PAPER.id}`;
   const EXAM_LIMIT_SEC = 120 * 60; // 120 分钟标准期末考试时长
 
   const ALL_ITEMS: UnifiedItem[] = [
@@ -213,7 +213,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
         flags: Array.isArray(p.flags) ? p.flags : [],
         submitted: Boolean(p.submitted),
         elapsedSec: typeof p.elapsedSec === 'number' ? p.elapsedSec : 0,
-        currentNo: typeof p.currentNo === 'number' && p.currentNo >= 1 && p.currentNo <= 72 ? p.currentNo : 1,
+        currentNo: typeof p.currentNo === 'number' && p.currentNo >= 1 && p.currentNo <= PAPER.totalQuestions ? p.currentNo : 1,
       };
     } catch {
       return emptyState();
@@ -326,7 +326,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
       if (has) answered++;
       if (state.submitted) {
         if ([...arr].sort().join('') === [...q.answer].sort().join('')) {
-          multiScore += 1;
+          multiScore += 2;
           statusMap[q.no] = 'correct';
         } else {
           wrongCount++;
@@ -518,14 +518,14 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
       }
     } else if (item.kind === 'multiple') {
       const q = item.data;
-      ptsLabel = '多选 · 1 分';
+      ptsLabel = '多选 · 2 分';
       const userArr = state.multiple[no] ?? [];
       const userStr = [...userArr].sort().join('');
       const stdStr = [...q.answer].sort().join('');
       const ok = userStr === stdStr;
       isWrongCard = state.submitted && !ok;
       if (state.submitted) {
-        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +1 分' : '✕ 0 分'}</span>`;
+        badgeHtml = `<span class="ex-badge ${ok ? 'ok' : 'err'}">${ok ? '✓ +2 分' : '✕ 0 分'}</span>`;
       }
       bodyHtml = `
         <div class="ex-stem p-serif">${escapeHtml(q.stem)}</div>
@@ -776,11 +776,11 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
     flagOnlyBtn.classList.toggle('active', flagOnly);
 
     const groups = [
-      { label: '一、单选题（20）', nos: PAPER.singles.map((q) => q.no) },
-      { label: '二、多选题（30）', nos: PAPER.multiples.map((q) => q.no) },
-      { label: '三、填空题（5）', nos: PAPER.fills.map((q) => q.no) },
-      { label: '四、判断题（15）', nos: PAPER.judges.map((q) => q.no) },
-      { label: '五、程序题（2）', nos: PAPER.programmings.map((q) => q.no) },
+      { label: `一、单选题（${PAPER.singles.length}）`, nos: PAPER.singles.map((q) => q.no) },
+      { label: `二、多选题（${PAPER.multiples.length}）`, nos: PAPER.multiples.map((q) => q.no) },
+      { label: `三、填空题（${PAPER.fills.length}）`, nos: PAPER.fills.map((q) => q.no) },
+      { label: `四、判断题（${PAPER.judges.length}）`, nos: PAPER.judges.map((q) => q.no) },
+      { label: `五、程序题（${PAPER.programmings.length}）`, nos: PAPER.programmings.map((q) => q.no) },
     ];
 
     sheetGroupsEl.innerHTML = groups
@@ -846,7 +846,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
         state.currentNo = filtered[0].no;
       }
       const item = filtered[curIdx];
-      curIndicatorEl.textContent = `${sectionLabelOf(item.kind)} · 第 ${item.no} / 72 题`;
+      curIndicatorEl.textContent = `${sectionLabelOf(item.kind)} · 第 ${item.no} / ${PAPER.totalQuestions} 题`;
       stageEl.innerHTML = renderQuestionCard(item, true, {
         idx: curIdx,
         total: filtered.length,
@@ -949,7 +949,7 @@ const safeSectionsJson = JSON.stringify(SECTION_META).replace(/</g, '\\u003c');
         });
       }
     } else if (act === 'goto') {
-      if (no >= 1 && no <= 72) {
+      if (no >= 1 && no <= PAPER.totalQuestions) {
         state.currentNo = no;
         saveState();
         render();
