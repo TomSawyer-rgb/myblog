@@ -1,0 +1,3378 @@
+{
+  "title": "线性代数题库分类专项训练",
+  "total": 180,
+  "chapters": [
+    {
+      "id": 1,
+      "name": "一、行列式",
+      "short": "专项一 · 行列式",
+      "desc": "定义、逆序数、性质、代数余子式与高阶行列式计算",
+      "count": 15
+    },
+    {
+      "id": 2,
+      "name": "二、矩阵基本运算",
+      "short": "专项二 · 矩阵运算",
+      "desc": "矩阵加法、数乘、乘法、转置、伴随/逆表达与对角矩阵",
+      "count": 15
+    },
+    {
+      "id": 3,
+      "name": "三、逆矩阵与伴随矩阵",
+      "short": "专项三 · 逆与伴随",
+      "desc": "二阶/三阶方阵的逆矩阵、伴随矩阵、可逆性判断及求逆计算",
+      "count": 15
+    },
+    {
+      "id": 4,
+      "name": "四、矩阵的秩与初等变换",
+      "short": "专项四 · 秩与变换",
+      "desc": "行最简形化简与矩阵的秩计算及性质判断",
+      "count": 15
+    },
+    {
+      "id": 5,
+      "name": "五、线性方程组",
+      "short": "专项五 · 方程组",
+      "desc": "齐次与非齐次线性方程组解的判定、解向量结构与求解",
+      "count": 15
+    },
+    {
+      "id": 6,
+      "name": "六、向量组线性表示与线性相关性",
+      "short": "专项六 · 线性相关",
+      "desc": "线性组合、线性表示与线性相关/无关判定",
+      "count": 15
+    },
+    {
+      "id": 7,
+      "name": "七、向量组的秩与向量空间",
+      "short": "专项七 · 秩与空间",
+      "desc": "极大线性无关组、向量组的秩及向量空间基础概念",
+      "count": 15
+    },
+    {
+      "id": 8,
+      "name": "八、内积、正交性与正交矩阵",
+      "short": "专项八 · 内积正交",
+      "desc": "向量内积、长度、正交判断与正交矩阵性质",
+      "count": 15
+    },
+    {
+      "id": 9,
+      "name": "九、特征值、特征向量与相似矩阵",
+      "short": "专项九 · 特征值",
+      "desc": "特征值与特征向量的计算与性质、相似矩阵与对角化",
+      "count": 15
+    },
+    {
+      "id": 10,
+      "name": "十、二次型及其矩阵",
+      "short": "专项十 · 二次型",
+      "desc": "给定二次型写出其对应的对称矩阵",
+      "count": 15
+    },
+    {
+      "id": 11,
+      "name": "十一、证明题专项",
+      "short": "专项十一 · 证明题",
+      "desc": "证明向量组线性相关或线性无关",
+      "count": 15
+    },
+    {
+      "id": 12,
+      "name": "十二、综合应用题专项",
+      "short": "专项十二 · 应用题",
+      "desc": "求解线性方程组或线性表示的综合应用",
+      "count": 15
+    }
+  ],
+  "counts": {
+    "single": 43,
+    "fill": 48,
+    "judge": 34,
+    "calc": 25,
+    "proof": 15,
+    "app": 15
+  },
+  "items": [
+    {
+      "uid": "S01-01",
+      "type": "single",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "行列式定义与逆序数",
+      "source": "专项一 · 单选原题1",
+      "stem": "四阶行列式中含有因子 $a_{11}a_{23}a_{34}$ 的项是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a_{11}a_{23}a_{34}a_{41}$"
+        },
+        {
+          "key": "B",
+          "text": "$-a_{11}a_{23}a_{34}a_{42}$"
+        },
+        {
+          "key": "C",
+          "text": "$a_{11}a_{23}a_{34}a_{42}$"
+        },
+        {
+          "key": "D",
+          "text": "$-a_{11}a_{23}a_{34}a_{43}$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "1. **补齐因子**：四阶行列式的每一项须恰好取自不同行、不同列的 4 个元素。已知 $a_{11}a_{23}a_{34}$ 的行标为 $1,2,3$，列标为 $1,3,4$，故第 4 个因子必为 $a_{42}$，排除 A、D。\n2. **确定符号**：按行标自然顺序 $(1,2,3,4)$ 排列后，列标排列为 $(1,3,4,2)$。统计逆序对：$(3,2)$ 与 $(4,2)$，共 $\\tau(1342) = 2$。\n3. **结论**：符号为 $(-1)^{\\tau(1342)} = (-1)^2 = +1$，故该项为 $a_{11}a_{23}a_{34}a_{42}$，选 **C**。"
+    },
+    {
+      "uid": "S01-02",
+      "type": "single",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "行列式定义与逆序数",
+      "source": "专项一 · 单选原题2",
+      "stem": "四阶行列式中含有因子 $a_{11}a_{23}a_{44}$ 的项是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a_{11}a_{23}a_{34}a_{44}$"
+        },
+        {
+          "key": "B",
+          "text": "$-a_{11}a_{23}a_{32}a_{44}$"
+        },
+        {
+          "key": "C",
+          "text": "$a_{11}a_{23}a_{32}a_{44}$"
+        },
+        {
+          "key": "D",
+          "text": "$a_{11}a_{23}a_{44}a_{32}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "1. **补齐因子**：已知行标为 $1,2,4$、列标为 $1,3,4$，缺少行标 $3$ 与列标 $2$，故第 4 个因子必为 $a_{32}$，排除 A。\n2. **确定符号**：按行标升序写为 $a_{11}a_{23}a_{32}a_{44}$，列标排列为 $(1,3,2,4)$，逆序对只有 $(3,2)$，故 $\\tau(1324) = 1$。\n3. **结论**：符号为 $(-1)^1 = -1$，故该项为 $-a_{11}a_{23}a_{32}a_{44}$，选 **B**。\n**易错点**：D 项虽然因子正确，但若不按行标升序排直接看列标，容易错判符号；按通用公式 $(-1)^{\\tau(\\text{行})+\\tau(\\text{列})} = (-1)^{1+2} = -1$，同样为负号。"
+    },
+    {
+      "uid": "S01-03",
+      "type": "single",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "行列式定义与主对角线项",
+      "source": "专项一 · 单选原题3",
+      "stem": "四阶行列式中含有因子 $a_{11}a_{22}a_{33}$ 的项是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$a_{11}a_{22}a_{33}a_{44}$"
+        },
+        {
+          "key": "B",
+          "text": "$-a_{11}a_{22}a_{33}a_{44}$"
+        },
+        {
+          "key": "C",
+          "text": "$a_{11}a_{23}a_{33}a_{22}$"
+        },
+        {
+          "key": "D",
+          "text": "$-a_{11}a_{23}a_{34}a_{43}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "1. **补齐因子**：行标与列标都只缺 $4$，故唯一缺失因子为 $a_{44}$，得到主对角线项 $a_{11}a_{22}a_{33}a_{44}$。\n2. **确定符号**：列标为自然排列 $(1,2,3,4)$，逆序数 $\\tau(1234) = 0$，符号为 $(-1)^0 = +1$。\n3. **结论**：选 **A**（C 项重复了第 2、3 行与第 3 列，D 项不含因子 $a_{22}a_{33}$）。"
+    },
+    {
+      "uid": "S01-04",
+      "type": "single",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "余子式",
+      "source": "专项一 · 余子式原题1",
+      "stem": "行列式 $\\begin{vmatrix} 3 & 2 & 1 \\\\ -6 & 3 & 2 \\\\ 7 & 0 & 2 \\end{vmatrix}$ 中元素 $-6$ 的余子式为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$24$"
+        },
+        {
+          "key": "B",
+          "text": "$-24$"
+        },
+        {
+          "key": "C",
+          "text": "$4$"
+        },
+        {
+          "key": "D",
+          "text": "$1$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "元素 $-6$ 位于第 $2$ 行第 $1$ 列，其**余子式** $M_{21}$ 是划去第 $2$ 行与第 $1$ 列后剩下的二阶行列式：\n$$M_{21} = \\begin{vmatrix} 2 & 1 \\\\ 0 & 2 \\end{vmatrix} = 2\\times 2 - 1\\times 0 = 4$$\n**易错点**：余子式 $M_{ij}$ **不带**符号因子 $(-1)^{i+j}$；代数余子式 $A_{ij} = (-1)^{i+j}M_{ij}$ 才带符号（本题中 $A_{21} = -4$）。选 **C**。"
+    },
+    {
+      "uid": "S01-05",
+      "type": "single",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "余子式",
+      "source": "专项一 · 余子式原题2",
+      "stem": "行列式 $\\begin{vmatrix} 3 & -2 & 1 \\\\ 5 & 2 & 3 \\\\ -3 & 5 & 4 \\end{vmatrix}$ 中元素 $-2$ 的余子式为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-58$"
+        },
+        {
+          "key": "B",
+          "text": "$-7$"
+        },
+        {
+          "key": "C",
+          "text": "$7$"
+        },
+        {
+          "key": "D",
+          "text": "$29$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "元素 $-2$ 位于第 $1$ 行第 $2$ 列，划去第 $1$ 行与第 $2$ 列得：\n$$M_{12} = \\begin{vmatrix} 5 & 3 \\\\ -3 & 4 \\end{vmatrix} = 5\\times 4 - 3\\times(-3) = 20 + 9 = 29$$\n注意题目问的是**余子式** $M_{12}$，无需乘 $(-1)^{1+2} = -1$，故答案选 **D**。"
+    },
+    {
+      "uid": "S01-06",
+      "type": "single",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "行列式性质（两行相同）",
+      "source": "专项一 · 计算选择原题1",
+      "stem": "计算行列式 $\\begin{vmatrix} 1 & 2 & 2 & 3 \\\\ 1 & 2 & 2 & 3 \\\\ 1 & 2 & 3 & 3 \\\\ 1 & 3 & 3 & 3 \\end{vmatrix} = $（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$"
+        },
+        {
+          "key": "B",
+          "text": "$36$"
+        },
+        {
+          "key": "C",
+          "text": "$-36$"
+        },
+        {
+          "key": "D",
+          "text": "$11$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "观察该四阶行列式，第 $1$ 行 $(1,2,2,3)$ 与第 $2$ 行 $(1,2,2,3)$ **完全相同**。\n由行列式性质：若行列式有两行（或两列）完全相同，则该行列式的值必为 $0$（等价地，做行变换 $r_2 - r_1$ 后第 2 行全为 0）。选 **A**。"
+    },
+    {
+      "uid": "S01-07",
+      "type": "single",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "行列式性质（两行成比例）",
+      "source": "专项一 · 计算选择原题2",
+      "stem": "计算行列式 $\\begin{vmatrix} 1 & 3 & 4 & 5 \\\\ 5 & 5 & 5 & 5 \\\\ 1 & 4 & 6 & 7 \\\\ 6 & 6 & 6 & 6 \\end{vmatrix} = $（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$"
+        },
+        {
+          "key": "B",
+          "text": "$36$"
+        },
+        {
+          "key": "C",
+          "text": "$-36$"
+        },
+        {
+          "key": "D",
+          "text": "$11$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "观察第 $2$ 行 $(5,5,5,5)$ 与第 $4$ 行 $(6,6,6,6)$，两行对应元素**成比例**（第 4 行等于第 2 行的 $\\frac{6}{5}$ 倍）。\n分别提取公因子 $5$ 与 $6$ 后得：\n$$5\\times 6 \\begin{vmatrix} 1 & 3 & 4 & 5 \\\\ 1 & 1 & 1 & 1 \\\\ 1 & 4 & 6 & 7 \\\\ 1 & 1 & 1 & 1 \\end{vmatrix} = 0$$\n故行列式值为 $0$，选 **A**。"
+    },
+    {
+      "uid": "S01-08",
+      "type": "fill",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "排列逆序数",
+      "source": "专项一 · 填空原题1",
+      "stem": "排列 $256134$ 的逆序数是 ______。",
+      "blanks": [
+        [
+          "7"
+        ]
+      ],
+      "answer": "$7$",
+      "explanation": "逐位统计前面比当前数字大的数的个数：\n- $2$ 前面：无，$0$ 个；\n- $5$ 前面：无，$0$ 个；\n- $6$ 前面：无，$0$ 个；\n- $1$ 前面：$\\{2,5,6\\}$，$3$ 个；\n- $3$ 前面：$\\{5,6\\}$，$2$ 个；\n- $4$ 前面：$\\{5,6\\}$，$2$ 个。\n相加得 $\\tau(256134) = 0 + 0 + 0 + 3 + 2 + 2 = 7$（奇排列）。"
+    },
+    {
+      "uid": "S01-09",
+      "type": "fill",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "范德蒙德行列式",
+      "source": "专项一 · 三阶计算填空原题1",
+      "stem": "行列式 $\\begin{vmatrix} 1 & 1 & 1 \\\\ 2 & 3 & 4 \\\\ 4 & 9 & 16 \\end{vmatrix} = $ ______。",
+      "blanks": [
+        [
+          "2"
+        ]
+      ],
+      "answer": "$2$",
+      "explanation": "这是典型的三阶**范德蒙德（Vandermonde）行列式**，参数为 $x_1=2,\\ x_2=3,\\ x_3=4$：\n$$D = \\prod_{1\\le i < j \\le 3}(x_j - x_i) = (3-2)(4-2)(4-3) = 1\\times 2\\times 1 = 2$$\n也可用初等列变换验算：$c_2 - c_1,\\ c_3 - c_1$ 得 $\\begin{vmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 2 \\\\ 4 & 5 & 12 \\end{vmatrix} = 1\\times 12 - 2\\times 5 = 2$。"
+    },
+    {
+      "uid": "S01-10",
+      "type": "fill",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "代数余子式",
+      "source": "专项一 · 代数余子式原题1",
+      "stem": "行列式 $\\begin{vmatrix} 1 & 2 & 1 \\\\ 2 & 3 & -1 \\\\ 1 & 0 & 2 \\end{vmatrix}$ 中元素 $-1$ 的代数余子式为 ______。",
+      "blanks": [
+        [
+          "2"
+        ]
+      ],
+      "answer": "$2$",
+      "explanation": "元素 $-1$ 位于第 $2$ 行第 $3$ 列（$i=2,\\ j=3$），先求余子式 $M_{23}$，再乘符号 $(-1)^{2+3} = -1$：\n$$A_{23} = (-1)^{2+3}\\begin{vmatrix} 1 & 2 \\\\ 1 & 0 \\end{vmatrix} = -(1\\times 0 - 2\\times 1) = -(-2) = 2$$"
+    },
+    {
+      "uid": "S01-11",
+      "type": "fill",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "代数余子式",
+      "source": "专项一 · 代数余子式原题2",
+      "stem": "行列式 $\\begin{vmatrix} 1 & 2 & 1 \\\\ 2 & 3 & -1 \\\\ 1 & 0 & 2 \\end{vmatrix}$ 中元素 $0$ 的代数余子式为 ______。",
+      "blanks": [
+        [
+          "3"
+        ]
+      ],
+      "answer": "$3$",
+      "explanation": "元素 $0$ 位于第 $3$ 行第 $2$ 列（$i=3,\\ j=2$），代数余子式为：\n$$A_{32} = (-1)^{3+2}\\begin{vmatrix} 1 & 1 \\\\ 2 & -1 \\end{vmatrix} = -\\big(1\\times(-1) - 1\\times 2\\big) = -(-3) = 3$$\n**提示**：元素本身是 $0$，但它的代数余子式由划去所在行列后的二阶行列式决定，**不一定为 $0$**。"
+    },
+    {
+      "uid": "S01-12",
+      "type": "judge",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "行列式性质（互换行）",
+      "source": "专项一 · 判断原题1",
+      "stem": "互换行列式的两行，行列式不变号。",
+      "answer": false,
+      "explanation": "**错误**。行列式的基本性质规定：互换行列式的任意两行（或两列），行列式的值**变号**（乘以 $-1$）。\n例如 $\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix} = -2$，互换两行后 $\\begin{vmatrix} 3 & 4 \\\\ 1 & 2 \\end{vmatrix} = 2$。"
+    },
+    {
+      "uid": "S01-13",
+      "type": "judge",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "行列式性质（互换列）",
+      "source": "专项一 · 判断原题2",
+      "stem": "互换行列式的两列，行列式变号。",
+      "answer": true,
+      "explanation": "**正确**。因为行列式与它的转置相等（$D^T = D$），行与列具有完全对称的性质，因此互换两列同样使行列式变号。"
+    },
+    {
+      "uid": "S01-14",
+      "type": "calc",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "循环四阶行列式计算",
+      "source": "专项一 · 计算原题1",
+      "stem": "计算行列式 $D = \\begin{vmatrix} 1 & 2 & 3 & 4 \\\\ 2 & 3 & 4 & 1 \\\\ 3 & 4 & 1 & 2 \\\\ 4 & 1 & 2 & 3 \\end{vmatrix}$。",
+      "answer": "**解：**\n各列元素之和均为 $1+2+3+4 = 10$，先将第 $2、3、4$ 列全部加到第 $1$ 列（$c_1 + c_2 + c_3 + c_4$）：\n$$D = \\begin{vmatrix} 10 & 2 & 3 & 4 \\\\ 10 & 3 & 4 & 1 \\\\ 10 & 4 & 1 & 2 \\\\ 10 & 1 & 2 & 3 \\end{vmatrix} = 10\\begin{vmatrix} 1 & 2 & 3 & 4 \\\\ 1 & 3 & 4 & 1 \\\\ 1 & 4 & 1 & 2 \\\\ 1 & 1 & 2 & 3 \\end{vmatrix}$$\n再依次做行变换 $r_2 - r_1,\\ r_3 - r_1,\\ r_4 - r_1$，将第 $1$ 列化为 $(1,0,0,0)^T$：\n$$D = 10\\begin{vmatrix} 1 & 2 & 3 & 4 \\\\ 0 & 1 & 1 & -3 \\\\ 0 & 2 & -2 & -2 \\\\ 0 & -1 & -1 & -1 \\end{vmatrix}$$\n按第 $1$ 列展开得三阶行列式：\n$$D = 10\\begin{vmatrix} 1 & 1 & -3 \\\\ 2 & -2 & -2 \\\\ -1 & -1 & -1 \\end{vmatrix}$$\n继续做行变换 $r_3 + r_1$ 及 $r_2 - 2r_1$：\n$$D = 10\\begin{vmatrix} 1 & 1 & -3 \\\\ 0 & -4 & 4 \\\\ 0 & 0 & -4 \\end{vmatrix} = 10 \\times 1 \\times (-4) \\times (-4) = 160$$",
+      "explanation": "**考点**：行和（或列和）相等的特殊四阶行列式求值。\n**通法**：遇到各行（列）之和为同一常数 $S$ 的行列式，第一步把其余各列（行）全加到第一列（行）并提出公因子 $S$，再做减法消元按第一列（行）降阶。\n**验算提示**：最后上三角对角线乘积 $1\\times(-4)\\times(-4)=16$，乘外提系数 $10$ 得 $160$，符号切勿遗漏。"
+    },
+    {
+      "uid": "S01-15",
+      "type": "calc",
+      "chapter": 1,
+      "chapterName": "一、行列式",
+      "tag": "按行展开计算四阶行列式",
+      "source": "专项一 · 计算原题2",
+      "stem": "计算行列式 $\\begin{vmatrix} 1 & 2 & 2 & 1 \\\\ 1 & 2 & 2 & 2 \\\\ 0 & 0 & 2 & 0 \\\\ 2 & 2 & 3 & 5 \\end{vmatrix}$。",
+      "answer": "**解：**\n观察第 $3$ 行只有 $(3,3)$ 位置元素为 $2$，其余全为 $0$，直接按第 $3$ 行展开（符号 $(-1)^{3+3} = +1$）：\n$$D = 2\\cdot(-1)^{3+3}\\begin{vmatrix} 1 & 2 & 1 \\\\ 1 & 2 & 2 \\\\ 2 & 2 & 5 \\end{vmatrix} = 2\\begin{vmatrix} 1 & 2 & 1 \\\\ 1 & 2 & 2 \\\\ 2 & 2 & 5 \\end{vmatrix}$$\n做行变换 $r_2 - r_1,\\ r_3 - 2r_1$：\n$$D = 2\\begin{vmatrix} 1 & 2 & 1 \\\\ 0 & 0 & 1 \\\\ 0 & -2 & 3 \\end{vmatrix}$$\n互换第 $2$、$3$ 行（行列式变号）：\n$$D = -2\\begin{vmatrix} 1 & 2 & 1 \\\\ 0 & -2 & 3 \\\\ 0 & 0 & 1 \\end{vmatrix} = -2 \\times 1 \\times (-2) \\times 1 = 4$$",
+      "explanation": "**考点**：按零元素最多的行（或列）展开降阶。\n**易错点**：交换第 $2$、$3$ 行化上三角时不要忘记乘 $-1$，或者直接对 $2\\begin{vmatrix} 1 & 2 & 1 \\\\ 0 & 0 & 1 \\\\ 0 & -2 & 3 \\end{vmatrix}$ 按第 $2$ 行展开：$2\\cdot(-1)^{2+3}\\cdot 1\\cdot\\begin{vmatrix}1&2\\\\0&-2\\end{vmatrix} = -2\\times(-2) = 4$。"
+    },
+    {
+      "uid": "S02-01",
+      "type": "single",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "矩阵乘法维数匹配",
+      "source": "专项二 · 单选原题1",
+      "stem": "设有矩阵 $A_{1\\times 2},\\ B_{4\\times 2},\\ C_{2\\times 4}$，则下列运算可行的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$ABC$"
+        },
+        {
+          "key": "B",
+          "text": "$ACB$"
+        },
+        {
+          "key": "C",
+          "text": "$BCA$"
+        },
+        {
+          "key": "D",
+          "text": "$CBA$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "矩阵乘积 $XY$ 有意义的充要条件是**左矩阵列数 = 右矩阵行数**：\n- A. $A_{1\\times 2}B_{4\\times 2}$：$2 \\ne 4$，不可行；\n- B. $A_{1\\times 2}C_{2\\times 4}B_{4\\times 2}$：先得 $(AC)_{1\\times 4}$，再乘 $B_{4\\times 2}$ 得 $(ACB)_{1\\times 2}$，**可行**；\n- C. $(BC)_{4\\times 4}A_{1\\times 2}$：$4 \\ne 1$，不可行；\n- D. $(CB)_{2\\times 2}A_{1\\times 2}$：$2 \\ne 1$，不可行。\n故选 **B**。"
+    },
+    {
+      "uid": "S02-02",
+      "type": "single",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "逆矩阵与伴随矩阵关系",
+      "source": "专项二 · 单选原题2",
+      "stem": "若 $A$ 为 $n$ 阶可逆方阵，则 $A^{-1} = $（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\dfrac{1}{|A|} A^*$"
+        },
+        {
+          "key": "B",
+          "text": "$\\dfrac{1}{|A|} A$"
+        },
+        {
+          "key": "C",
+          "text": "$|A^{-1}| A^{-1}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\dfrac{1}{|A^*|} A$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由伴随矩阵基本恒等式 $AA^* = A^*A = |A|E$，当 $A$ 可逆（即 $|A|\\ne 0$）时，两边同时除以 $|A|$ 并左乘 $A^{-1}$ 得：\n$$A^{-1} = \\frac{1}{|A|} A^*$$\n故选 **A**。"
+    },
+    {
+      "uid": "S02-03",
+      "type": "single",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "伴随矩阵表达",
+      "source": "专项二 · 单选原题3",
+      "stem": "若 $A$ 为 $n$ 阶可逆方阵，则 $A^* = $（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\dfrac{1}{|A|} A^*$"
+        },
+        {
+          "key": "B",
+          "text": "$\\dfrac{1}{|A|} A$"
+        },
+        {
+          "key": "C",
+          "text": "$|A| A^{-1}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\dfrac{1}{|A^*|} A$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "由 $AA^* = |A|E$ 且 $A$ 可逆，两边左乘 $A^{-1}$ 立即得到：\n$$A^* = |A| A^{-1}$$\n这是考研和期末计算伴随矩阵及其行列式 $|A^*| = |A|^{n-1}$ 的核心公式，选 **C**。"
+    },
+    {
+      "uid": "S02-04",
+      "type": "single",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "伴随矩阵的逆",
+      "source": "专项二 · 单选原题4",
+      "stem": "若 $A$ 为 $n$ 阶可逆方阵，则 $(A^*)^{-1} = $（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\dfrac{1}{|A|} A^*$"
+        },
+        {
+          "key": "B",
+          "text": "$\\dfrac{1}{|A|} A$"
+        },
+        {
+          "key": "C",
+          "text": "$|A^{-1}| A^{-1}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\dfrac{1}{|A^*|} A$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "因为 $A$ 可逆，所以 $|A|\\ne 0$ 且 $A^* = |A|A^{-1}$ 也可逆。两边取逆得：\n$$(A^*)^{-1} = \\big(|A|A^{-1}\\big)^{-1} = \\frac{1}{|A|}(A^{-1})^{-1} = \\frac{1}{|A|} A$$\n也可直接由 $A^*\\cdot\\left(\\frac{1}{|A|}A\\right) = \\frac{1}{|A|}(|A|E) = E$ 验证，选 **B**。"
+    },
+    {
+      "uid": "S02-05",
+      "type": "single",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "数乘方阵的逆",
+      "source": "专项二 · 单选原题5",
+      "stem": "若 $A$ 为 $n$ 阶可逆方阵，则 $(2A)^{-1} = $（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\dfrac{1}{2|A|} A^*$"
+        },
+        {
+          "key": "B",
+          "text": "$\\dfrac{1}{|A|} A$"
+        },
+        {
+          "key": "C",
+          "text": "$|A^{-1}| A^{-1}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\dfrac{1}{|A^*|} A$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由数乘可逆矩阵公式 $(kA)^{-1} = \\dfrac{1}{k}A^{-1}\\ (k\\ne 0)$，结合 $A^{-1} = \\dfrac{1}{|A|}A^*$ 得：\n$$(2A)^{-1} = \\frac{1}{2}A^{-1} = \\frac{1}{2|A|} A^*$$\n**易错点**：切勿与行列式数乘 $|2A| = 2^n|A|$ 混淆；$(2A)^{-1}$ 提出来的是 $\\frac{1}{2}$ 而非 $\\frac{1}{2^n}$。选 **A**。"
+    },
+    {
+      "uid": "S02-06",
+      "type": "judge",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "矩阵加法条件",
+      "source": "专项二 · 判断原题1",
+      "stem": "同型矩阵才能相加。",
+      "answer": true,
+      "explanation": "**正确**。两个矩阵 $A$ 和 $B$ 的加法定义为对应位置元素相加，因此必须具有相同的行数与相同的列数（即同型矩阵）才能相加。"
+    },
+    {
+      "uid": "S02-07",
+      "type": "judge",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "矩阵加法条件",
+      "source": "专项二 · 判断原题2",
+      "stem": "任意两个矩阵均可相加。",
+      "answer": false,
+      "explanation": "**错误**。只有行数和列数都相同的**同型矩阵**才能相加。例如 $1\\times 2$ 矩阵与 $2\\times 1$ 矩阵无法相加。"
+    },
+    {
+      "uid": "S02-08",
+      "type": "judge",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "矩阵乘法不可交换性",
+      "source": "专项二 · 判断原题3",
+      "stem": "若矩阵 $A = (1, 2, 3),\\ B = \\begin{pmatrix} 3 \\\\ 2 \\\\ 1 \\end{pmatrix}$，那么 $AB = BA$。",
+      "answer": false,
+      "explanation": "**错误**。$A$ 是 $1\\times 3$ 矩阵，$B$ 是 $3\\times 1$ 矩阵：\n- $AB$ 是 $1\\times 1$ 矩阵：$(1\\times 3 + 2\\times 2 + 3\\times 1) = (10)$；\n- $BA$ 是 $3\\times 3$ 矩阵：$\\begin{pmatrix} 3 & 6 & 9 \\\\ 2 & 4 & 6 \\\\ 1 & 2 & 3 \\end{pmatrix}$。\n两者甚至不是同型矩阵，显然 $AB \\ne BA$。"
+    },
+    {
+      "uid": "S02-09",
+      "type": "judge",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "矩阵转置性质",
+      "source": "专项二 · 转置判断原题1",
+      "stem": "行列式的转置等于它本身，所以矩阵的转置也等于它本身。",
+      "answer": false,
+      "explanation": "**错误**。行列式是一个数，转置后值不变（$|A^T| = |A|$）；而矩阵是数表，转置会将行与列互换。只有**对称矩阵**才满足 $A^T = A$。\n反例：$A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$，其转置 $A^T = \\begin{pmatrix} 1 & 3 \\\\ 2 & 4 \\end{pmatrix} \\ne A$。"
+    },
+    {
+      "uid": "S02-10",
+      "type": "judge",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "矩阵转置维数",
+      "source": "专项二 · 转置判断原题2",
+      "stem": "矩阵的转置后可能与原矩阵同型。",
+      "answer": true,
+      "explanation": "**正确**。$m\\times n$ 矩阵转置后为 $n\\times m$ 矩阵。当 $m = n$（即原矩阵为**方阵**）时，$A^T$ 与 $A$ 同型（均为 $n\\times n$）。"
+    },
+    {
+      "uid": "S02-11",
+      "type": "judge",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "对角矩阵的幂",
+      "source": "专项二 · 对角矩阵判断原题1",
+      "stem": "设矩阵 $A = \\operatorname{diag}(2, 3, 5)$，则 $A^2 = \\operatorname{diag}(4, 9, 25)$。",
+      "answer": true,
+      "explanation": "**正确**。对角矩阵的幂只需把主对角线上各元素分别取对应次幂：$\\operatorname{diag}(d_1,d_2,d_3)^k = \\operatorname{diag}(d_1^k,d_2^k,d_3^k)$。\n故 $A^2 = \\operatorname{diag}(2^2, 3^2, 5^2) = \\operatorname{diag}(4, 9, 25)$。"
+    },
+    {
+      "uid": "S02-12",
+      "type": "judge",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "对角矩阵的幂",
+      "source": "专项二 · 对角矩阵判断原题2",
+      "stem": "设矩阵 $A = \\operatorname{diag}(2, 4, 5)$，则 $A^2 = \\operatorname{diag}(4, 9, 25)$。",
+      "answer": false,
+      "explanation": "**错误**。因为 $4^2 = 16 \\ne 9$，所以正确结果应为 $A^2 = \\operatorname{diag}(4, 16, 25)$。"
+    },
+    {
+      "uid": "S02-13",
+      "type": "calc",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "矩阵乘法与加法综合",
+      "source": "专项二 · 计算原题1",
+      "stem": "计算矩阵 $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} + \\begin{pmatrix} 3 & 4 \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$。",
+      "answer": "**解：**\n先利用结合律计算后面两个全 $1$ 矩阵的乘积：\n$$\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 2 \\\\ 2 & 2 \\end{pmatrix}$$\n再左乘 $\\begin{pmatrix} 3 & 4 \\\\ 1 & 2 \\end{pmatrix}$：\n$$\\begin{pmatrix} 3 & 4 \\\\ 1 & 2 \\end{pmatrix}\\begin{pmatrix} 2 & 2 \\\\ 2 & 2 \\end{pmatrix} = \\begin{pmatrix} 3\\times 2 + 4\\times 2 & 3\\times 2 + 4\\times 2 \\\\ 1\\times 2 + 2\\times 2 & 1\\times 2 + 2\\times 2 \\end{pmatrix} = \\begin{pmatrix} 14 & 14 \\\\ 6 & 6 \\end{pmatrix}$$\n最后与第一项相加：\n$$A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} + \\begin{pmatrix} 14 & 14 \\\\ 6 & 6 \\end{pmatrix} = \\begin{pmatrix} 15 & 16 \\\\ 9 & 10 \\end{pmatrix}$$",
+      "explanation": "**技巧**：先算右端两个相同矩阵的平方，得到 $2\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$，能显著减少乘法计算量，且避免顺序搞反（矩阵乘法满足结合律，不满足交换律）。"
+    },
+    {
+      "uid": "S02-14",
+      "type": "calc",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "列向量乘行向量与矩阵平方",
+      "source": "专项二 · 计算原题2",
+      "stem": "计算矩阵 $A = \\begin{pmatrix} 1 & 2 \\end{pmatrix}^T \\begin{pmatrix} 1 & 2 \\end{pmatrix} + \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}^2$。",
+      "answer": "**解：**\n第一步，计算列向量乘行向量（$2\\times 1$ 乘 $1\\times 2$ 得 $2\\times 2$ 矩阵）：\n$$\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}$$\n第二步，计算二阶方阵的平方：\n$$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}^2 = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} = \\begin{pmatrix} 1+6 & 2+8 \\\\ 3+12 & 6+16 \\end{pmatrix} = \\begin{pmatrix} 7 & 10 \\\\ 15 & 22 \\end{pmatrix}$$\n第三步，两矩阵相加：\n$$A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix} + \\begin{pmatrix} 7 & 10 \\\\ 15 & 22 \\end{pmatrix} = \\begin{pmatrix} 8 & 12 \\\\ 17 & 26 \\end{pmatrix}$$",
+      "explanation": "**易错点**：矩阵的平方 $M^2 = MM$，**不是**把每个元素各自平方（即不是 $\\begin{pmatrix}1&4\\\\9&16\\end{pmatrix}$）。"
+    },
+    {
+      "uid": "S02-15",
+      "type": "calc",
+      "chapter": 2,
+      "chapterName": "二、矩阵基本运算",
+      "tag": "向量外积与矩阵加法",
+      "source": "专项二 · 计算原题3",
+      "stem": "计算矩阵 $A = \\begin{pmatrix} 1 & 2 & 3 \\end{pmatrix}^T \\begin{pmatrix} 1 & 2 \\end{pmatrix} + \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\\\ 5 & 6 \\end{pmatrix}$。",
+      "answer": "**解：**\n先算 $3\\times 1$ 列向量与 $1\\times 2$ 行向量的乘积（得 $3\\times 2$ 矩阵）：\n$$\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\end{pmatrix} = \\begin{pmatrix} 1\\times 1 & 1\\times 2 \\\\ 2\\times 1 & 2\\times 2 \\\\ 3\\times 1 & 3\\times 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\\\ 3 & 6 \\end{pmatrix}$$\n再与同型的 $3\\times 2$ 矩阵对应相加：\n$$A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\\\ 3 & 6 \\end{pmatrix} + \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\\\ 5 & 6 \\end{pmatrix} = \\begin{pmatrix} 2 & 4 \\\\ 5 & 8 \\\\ 8 & 12 \\end{pmatrix}$$",
+      "explanation": "**考点**：转置、非方阵乘法与同型相加。$\\alpha^T \\beta$ 的第 $(i,j)$ 个元素就是 $\\alpha_i \\beta_j$，结果尺寸为 $3\\times 2$，正好与右侧矩阵同型。"
+    },
+    {
+      "uid": "S03-01",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "方阵可逆的充要条件",
+      "source": "专项三 · 填空原题1",
+      "stem": "方阵 $A$ 存在逆矩阵的充分必要条件是它的行列式 ______。",
+      "blanks": [
+        [
+          "\\neq 0",
+          "!=0",
+          "不为0",
+          "不等于0",
+          "|A|\\neq 0",
+          "\\det(A)\\neq 0"
+        ]
+      ],
+      "answer": "$\\neq 0$（即 $|A|\\neq 0$ / 不为零）",
+      "explanation": "对任意 $n$ 阶方阵 $A$，以下条件等价：$A$ 可逆 $\\iff |A| \\ne 0$（即 $A$ 为非奇异矩阵 / 满秩矩阵 $r(A) = n$）。"
+    },
+    {
+      "uid": "S03-02",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "乘积的逆矩阵",
+      "source": "专项三 · 填空原题2",
+      "stem": "若 $A$ 和 $B$ 都是 $n\\times n$ 可逆矩阵，则 $(AB)^{-1} = $ ______。",
+      "blanks": [
+        [
+          "B^{-1}A^{-1}",
+          "B^-1A^-1"
+        ]
+      ],
+      "answer": "$B^{-1}A^{-1}$",
+      "explanation": "验证：$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AEA^{-1} = AA^{-1} = E$。\n**口诀**：“穿脱原则”——乘积求逆要**反序**取逆，切忌写成 $A^{-1}B^{-1}$。"
+    },
+    {
+      "uid": "S03-03",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "二阶伴随矩阵公式",
+      "source": "专项三 · 填空原题3",
+      "stem": "若 $A$ 是一个 $2\\times 2$ 矩阵，且 $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$，则 $(ad - bc)A^{-1} = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}",
+          "d -b; -c a"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$（即 $A^*$）",
+      "explanation": "二阶方阵的行列式为 $|A| = ad - bc$，故当 $ad - bc \\ne 0$ 时，$|A|A^{-1} = A^*$。\n**二阶伴随矩阵口诀**：“**主对角线互换，副对角线变号**”，即：\n$$A^* = \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$\n验证：$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} = \\begin{pmatrix} ad-bc & 0 \\\\ 0 & ad-bc \\end{pmatrix} = (ad-bc)E$。"
+    },
+    {
+      "uid": "S03-04",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "奇异矩阵判定",
+      "source": "专项三 · 填空原题4",
+      "stem": "若矩阵 $A$ 的行列式 $\\det(A) = 0$，则 $A$ ______。",
+      "blanks": [
+        [
+          "不可逆",
+          "奇异",
+          "没有逆矩阵",
+          "不存在逆矩阵",
+          "降秩"
+        ]
+      ],
+      "answer": "不可逆（或为奇异矩阵）",
+      "explanation": "因为方阵可逆的充要条件是 $\\det(A) \\ne 0$，故 $\\det(A) = 0$ 时 $A$ **不可逆**（也称奇异矩阵、降秩矩阵）。"
+    },
+    {
+      "uid": "S03-05",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "二阶逆矩阵计算",
+      "source": "专项三 · 填空原题5",
+      "stem": "矩阵 $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$ 的逆矩阵 $A^{-1} = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} -2 & 1 \\\\ \\frac{3}{2} & -\\frac{1}{2} \\end{pmatrix}",
+          "-2 1; 3/2 -1/2",
+          "-2 1; 1.5 -0.5"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} -2 & 1 \\\\ \\frac{3}{2} & -\\frac{1}{2} \\end{pmatrix}$",
+      "explanation": "先算行列式：$|A| = 1\\times 4 - 2\\times 3 = -2 \\ne 0$，故 $A$ 可逆。\n套用二阶逆矩阵公式（主换、副变号、除行列式）：\n$$A^{-1} = \\frac{1}{-2}\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix} = \\begin{pmatrix} -2 & 1 \\\\ \\frac{3}{2} & -\\frac{1}{2} \\end{pmatrix}$$\n验算：$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}\\begin{pmatrix} -2 & 1 \\\\ 3/2 & -1/2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$。"
+    },
+    {
+      "uid": "S03-06",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "由二阶伴随矩阵反求原矩阵",
+      "source": "专项三 · 伴随填空原题1",
+      "stem": "已知二阶矩阵 $M$ 的伴随矩阵 $M^* = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}$，则 $M = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 4 & -2 \\\\ -2 & 1 \\end{pmatrix}",
+          "4 -2; -2 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 4 & -2 \\\\ -2 & 1 \\end{pmatrix}$",
+      "explanation": "设二阶矩阵 $M = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$，由二阶伴随矩阵定义有：\n$$M^* = \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}$$\n逐元比较得 $d = 1,\\ -b = 2 \\Rightarrow b = -2,\\ -c = 2 \\Rightarrow c = -2,\\ a = 4$，故：\n$$M = \\begin{pmatrix} 4 & -2 \\\\ -2 & 1 \\end{pmatrix}$$\n**易错点**：注意本题 $|M^*| = 1\\times 4 - 2\\times 2 = 0$，因此 $M$ 不可逆，**不能**套用 $M = |M|^{-1}(M^*)^*$ 公式，但对二阶矩阵 $(M^*)^* = M$ 恒成立！"
+    },
+    {
+      "uid": "S03-07",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "二阶伴随矩阵计算",
+      "source": "专项三 · 伴随填空原题2",
+      "stem": "设矩阵 $A = \\begin{pmatrix} 1 & 3 \\\\ 6 & 7 \\end{pmatrix}$，则矩阵 $A$ 的伴随矩阵 $A^* = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 7 & -3 \\\\ -6 & 1 \\end{pmatrix}",
+          "7 -3; -6 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 7 & -3 \\\\ -6 & 1 \\end{pmatrix}$",
+      "explanation": "按二阶伴随矩阵口诀“主对角线互换，副对角线变号”：\n$$A^* = \\begin{pmatrix} A_{11} & A_{21} \\\\ A_{12} & A_{22} \\end{pmatrix} = \\begin{pmatrix} 7 & -3 \\\\ -6 & 1 \\end{pmatrix}$$\n（逐个核对：$A_{11}=7,\\ A_{12}=-6,\\ A_{21}=-3,\\ A_{22}=1$，注意伴随矩阵是代数余子式矩阵的**转置**。）"
+    },
+    {
+      "uid": "S03-08",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "三阶伴随矩阵计算",
+      "source": "专项三 · 伴随填空原题3",
+      "stem": "设矩阵 $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 2 & 1 \\\\ 3 & 4 & 3 \\end{pmatrix}$，则矩阵 $A$ 的伴随矩阵 $A^* = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 2 & 6 & -4 \\\\ -3 & -6 & 5 \\\\ 2 & 2 & -2 \\end{pmatrix}",
+          "2 6 -4; -3 -6 5; 2 2 -2"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 2 & 6 & -4 \\\\ -3 & -6 & 5 \\\\ 2 & 2 & -2 \\end{pmatrix}$",
+      "explanation": "先逐一计算 9 个代数余子式 $A_{ij} = (-1)^{i+j}M_{ij}$：\n- 第一行：$A_{11} = +\\begin{vmatrix}2&1\\\\4&3\\end{vmatrix} = 2$，$A_{12} = -\\begin{vmatrix}2&1\\\\3&3\\end{vmatrix} = -3$，$A_{13} = +\\begin{vmatrix}2&2\\\\3&4\\end{vmatrix} = 2$；\n- 第二行：$A_{21} = -\\begin{vmatrix}2&3\\\\4&3\\end{vmatrix} = 6$，$A_{22} = +\\begin{vmatrix}1&3\\\\3&3\\end{vmatrix} = -6$，$A_{23} = -\\begin{vmatrix}1&2\\\\3&4\\end{vmatrix} = 2$；\n- 第三行：$A_{31} = +\\begin{vmatrix}2&3\\\\2&1\\end{vmatrix} = -4$，$A_{32} = -\\begin{vmatrix}1&3\\\\2&1\\end{vmatrix} = 5$，$A_{33} = +\\begin{vmatrix}1&2\\\\2&2\\end{vmatrix} = -2$。\n再**转置**排成伴随矩阵 $A^* = (A_{ji})$：\n$$A^* = \\begin{pmatrix} A_{11} & A_{21} & A_{31} \\\\ A_{12} & A_{22} & A_{32} \\\\ A_{13} & A_{23} & A_{33} \\end{pmatrix} = \\begin{pmatrix} 2 & 6 & -4 \\\\ -3 & -6 & 5 \\\\ 2 & 2 & -2 \\end{pmatrix}$$\n**验算**：$|A| = 1(2)+2(-3)+3(2) = 2$，且 $AA^* = 2E$。"
+    },
+    {
+      "uid": "S03-09",
+      "type": "fill",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "二阶伴随矩阵计算",
+      "source": "专项三 · 伴随填空原题4",
+      "stem": "设矩阵 $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$，则矩阵 $A$ 的伴随矩阵 $A^* = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix}",
+          "4 -2; -3 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix}$",
+      "explanation": "套用“主对角线互换，副对角线变号”：\n$$A^* = \\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix}$$\n验证：$AA^* = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix} = \\begin{pmatrix} -2 & 0 \\\\ 0 & -2 \\end{pmatrix} = |A|E$。"
+    },
+    {
+      "uid": "S03-10",
+      "type": "judge",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "子式与矩阵的秩",
+      "source": "专项三 · 判断原题1",
+      "stem": "若矩阵 $A$ 是一个 $3\\times 4$ 的矩阵，且它的所有三阶子式都为零，则 $r(A) = 2$。",
+      "answer": false,
+      "explanation": "**错误**。所有三阶子式都为零，只能推出 $r(A) < 3$，即 $r(A) \\le 2$（可能为 $0,\\ 1$ 或 $2$），不能断言一定等于 $2$。\n反例：$3\\times 4$ 零矩阵的所有三阶子式均为 $0$，但其秩为 $0 \\ne 2$。"
+    },
+    {
+      "uid": "S03-11",
+      "type": "judge",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "子式与矩阵的秩",
+      "source": "专项三 · 判断原题2",
+      "stem": "若矩阵 $A$ 是一个 $3\\times 3$ 的矩阵，且它的所有三阶子式都为零，则 $r(A) = 2$。",
+      "answer": false,
+      "explanation": "**错误**。同理，三阶方阵的行列式为零（唯一的三阶子式为零）只能得出 $r(A) \\le 2$，而无法排除 $r(A) = 1$ 或 $r(A) = 0$ 的可能。"
+    },
+    {
+      "uid": "S03-12",
+      "type": "judge",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "子式与矩阵的秩",
+      "source": "专项三 · 判断原题3",
+      "stem": "若矩阵 $A$ 是一个 $3\\times 4$ 的矩阵，且它有一个二阶子式不为零，则 $r(A) = 2$。",
+      "answer": false,
+      "explanation": "**错误**。存在一个非零的二阶子式，只能推出 $r(A) \\ge 2$，由于 $A$ 是 $3\\times 4$ 矩阵，其秩仍可能是 $3$（满行秩）。\n只有同时满足“存在非零二阶子式”且“所有三阶子式均为零”，才能断定 $r(A) = 2$。"
+    },
+    {
+      "uid": "S03-13",
+      "type": "calc",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "三阶方阵求逆（初等行变换/伴随法）",
+      "source": "专项三 · 计算原题1",
+      "stem": "求方阵 $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 2 & 1 \\\\ 3 & 4 & 3 \\end{pmatrix}$ 的逆矩阵。",
+      "answer": "**解：**\n构造增广矩阵 $(A \\mid E)$ 并施以初等行变换化左半部分为单位矩阵 $E$：\n$$\\left(\\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\\\ 2 & 2 & 1 & 0 & 1 & 0 \\\\ 3 & 4 & 3 & 0 & 0 & 1 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 2r_1 \\\\ r_3 - 3r_1}} \\left(\\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\\\ 0 & -2 & -5 & -2 & 1 & 0 \\\\ 0 & -2 & -6 & -3 & 0 & 1 \\end{array}\\right)$$\n$$\\xrightarrow{r_3 - r_2} \\left(\\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\\\ 0 & -2 & -5 & -2 & 1 & 0 \\\\ 0 & 0 & -1 & -1 & -1 & 1 \\end{array}\\right) \\xrightarrow{-r_3} \\left(\\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\\\ 0 & -2 & -5 & -2 & 1 & 0 \\\\ 0 & 0 & 1 & 1 & 1 & -1 \\end{array}\\right)$$\n$$\\xrightarrow{\\substack{r_1 - 3r_3 \\\\ r_2 + 5r_3}} \\left(\\begin{array}{ccc|ccc} 1 & 2 & 0 & -2 & -3 & 3 \\\\ 0 & -2 & 0 & 3 & 6 & -5 \\\\ 0 & 0 & 1 & 1 & 1 & -1 \\end{array}\\right) \\xrightarrow{\\substack{r_1 + r_2 \\\\ -\\frac{1}{2}r_2}} \\left(\\begin{array}{ccc|ccc} 1 & 0 & 0 & 1 & 3 & -2 \\\\ 0 & 1 & 0 & -\\frac{3}{2} & -3 & \\frac{5}{2} \\\\ 0 & 0 & 1 & 1 & 1 & -1 \\end{array}\\right)$$\n故 $A$ 的逆矩阵为：\n$$A^{-1} = \\begin{pmatrix} 1 & 3 & -2 \\\\ -\\frac{3}{2} & -3 & \\frac{5}{2} \\\\ 1 & 1 & -1 \\end{pmatrix}$$",
+      "explanation": "**另一种快速核对（伴随矩阵法）**：利用第 8 题已求出的 $|A| = 2$ 和 $A^* = \\begin{pmatrix} 2 & 6 & -4 \\\\ -3 & -6 & 5 \\\\ 2 & 2 & -2 \\end{pmatrix}$，直接得 $A^{-1} = \\frac{1}{2}A^* = \\begin{pmatrix} 1 & 3 & -2 \\\\ -\\frac{3}{2} & -3 & \\frac{5}{2} \\\\ 1 & 1 & -1 \\end{pmatrix}$。\n建议考场算完后用 $A A^{-1} = E$ 做快速点乘验算。"
+    },
+    {
+      "uid": "S03-14",
+      "type": "calc",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "求解矩阵方程 AXB=C",
+      "source": "专项三 · 计算原题2",
+      "stem": "设 $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 2 & 1 \\\\ 3 & 4 & 3 \\end{pmatrix},\\ B = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix},\\ C = \\begin{pmatrix} 1 & 3 \\\\ 2 & 0 \\\\ 3 & 1 \\end{pmatrix}$，求矩阵 $X$ 使其满足 $AXB = C$。",
+      "answer": "**解：**\n因为 $|A| = 2 \\ne 0$，$|B| = 2\\times 3 - 1\\times 5 = 1 \\ne 0$，故 $A,\\ B$ 均可逆。方程两边左乘 $A^{-1}$、右乘 $B^{-1}$ 得：\n$$X = A^{-1} C B^{-1}$$\n1. 由上题知：\n$$A^{-1} = \\begin{pmatrix} 1 & 3 & -2 \\\\ -\\frac{3}{2} & -3 & \\frac{5}{2} \\\\ 1 & 1 & -1 \\end{pmatrix}$$\n2. 求 $B^{-1}$：\n$$B^{-1} = \\frac{1}{1}\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$$\n3. 先算 $A^{-1}C$：\n$$A^{-1}C = \\begin{pmatrix} 1 & 3 & -2 \\\\ -\\frac{3}{2} & -3 & \\frac{5}{2} \\\\ 1 & 1 & -1 \\end{pmatrix}\\begin{pmatrix} 1 & 3 \\\\ 2 & 0 \\\\ 3 & 1 \\end{pmatrix} = \\begin{pmatrix} 1+6-6 & 3+0-2 \\\\ -\\frac{3}{2}-6+\\frac{15}{2} & -\\frac{9}{2}+0+\\frac{5}{2} \\\\ 1+2-3 & 3+0-1 \\end{pmatrix} = \\begin{pmatrix} 1 & 1 \\\\ 0 & -2 \\\\ 0 & 2 \\end{pmatrix}$$\n4. 再算 $(A^{-1}C)B^{-1}$：\n$$X = \\begin{pmatrix} 1 & 1 \\\\ 0 & -2 \\\\ 0 & 2 \\end{pmatrix}\\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix} = \\begin{pmatrix} 3-5 & -1+2 \\\\ 10 & -4 \\\\ -10 & 4 \\end{pmatrix} = \\begin{pmatrix} -2 & 1 \\\\ 10 & -4 \\\\ -10 & 4 \\end{pmatrix}$$",
+      "explanation": "**易错点**：矩阵乘法不满足交换律，解 $AXB = C$ 时必须**左乘 $A^{-1}$、右乘 $B^{-1}$**，顺序不能颠倒！同时注意先检查 $X$ 的尺寸：$A^{-1}(3\\times 3)C(3\\times 2)B^{-1}(2\\times 2) \\to X(3\\times 2)$。"
+    },
+    {
+      "uid": "S03-15",
+      "type": "calc",
+      "chapter": 3,
+      "chapterName": "三、逆矩阵与伴随矩阵",
+      "tag": "分块对角矩阵可逆判断与求逆",
+      "source": "专项三 · 计算原题3",
+      "stem": "判断方阵 $A = \\begin{pmatrix} 5 & 0 & 0 \\\\ 0 & 3 & 1 \\\\ 0 & 2 & 1 \\end{pmatrix}$ 是否可逆并求其逆矩阵。",
+      "answer": "**解：**\n1. **判定可逆性**：$A$ 为分块对角矩阵 $A = \\operatorname{diag}(5,\\ B)$，其中 $B = \\begin{pmatrix} 3 & 1 \\\\ 2 & 1 \\end{pmatrix}$。\n$$|A| = 5 \\times |B| = 5 \\times (3\\times 1 - 1\\times 2) = 5 \\times 1 = 5 \\ne 0$$\n因此方阵 $A$ **可逆**。\n2. **求逆矩阵**：由分块对角矩阵求逆公式 $\\operatorname{diag}(A_1, A_2)^{-1} = \\operatorname{diag}(A_1^{-1}, A_2^{-1})$：\n$$5^{-1} = \\frac{1}{5}, \\qquad B^{-1} = \\frac{1}{1}\\begin{pmatrix} 1 & -1 \\\\ -2 & 3 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 \\\\ -2 & 3 \\end{pmatrix}$$\n故：\n$$A^{-1} = \\begin{pmatrix} \\frac{1}{5} & 0 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & -2 & 3 \\end{pmatrix}$$",
+      "explanation": "**技巧**：识别分块对角矩阵能大幅简化求行列式与求逆，避免繁琐的三阶增广矩阵行变换。验算：$AA^{-1} = \\operatorname{diag}(5\\cdot\\frac{1}{5},\\ BB^{-1}) = E$。"
+    },
+    {
+      "uid": "S04-01",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "行最简形矩阵定义",
+      "source": "专项四 · 定义填空原题1",
+      "stem": "一个行最简形矩阵的每一行的第一个非零元必须为 ______。",
+      "blanks": [
+        [
+          "1"
+        ]
+      ],
+      "answer": "$1$",
+      "explanation": "行最简形矩阵（RREF）必须满足：① 零行全在底部；② 各非零行的**第一个非零元（主元）均为 $1$**；③ 每个主元所在列的其余元素全为 $0$；④ 下方主元位于上方主元之右侧。"
+    },
+    {
+      "uid": "S04-02",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "行最简形矩阵定义",
+      "source": "专项四 · 定义填空原题2",
+      "stem": "在行最简形矩阵中，非零行的第一个非零元所在列的其他元素都为 ______。",
+      "blanks": [
+        [
+          "0",
+          "零"
+        ]
+      ],
+      "answer": "$0$",
+      "explanation": "这是“行最简形”区别于普通“行阶梯形”的关键特征：主元（首个非零元 $1$）不仅下方元素为 $0$，其**上方元素也必须全为 $0$**。"
+    },
+    {
+      "uid": "S04-03",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "化为行最简形矩阵",
+      "source": "专项四 · 行最简形原题3",
+      "stem": "对于矩阵 $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 3 & 6 & 9 \\end{pmatrix}$，它的行最简形矩阵是 ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}",
+          "1 2 3; 0 0 0; 0 0 0"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$",
+      "explanation": "第 2、3 行分别是第 1 行的 $2$ 倍和 $3$ 倍，做初等行变换 $r_2 - 2r_1,\\ r_3 - 3r_1$ 即得：\n$$A \\xrightarrow{\\substack{r_2 - 2r_1 \\\\ r_3 - 3r_1}} \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n唯一非零行的主元为 $a_{11} = 1$，该列其余元素全为 $0$，已是行最简形矩阵（$r(A) = 1$）。"
+    },
+    {
+      "uid": "S04-04",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "化为行最简形矩阵",
+      "source": "专项四 · 行最简形原题4",
+      "stem": "对于矩阵 $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 1 & 3 & 5 \\end{pmatrix}$，它的行最简形矩阵是 ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}",
+          "1 0 -1; 0 1 2; 0 0 0"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$",
+      "explanation": "逐步施以初等行变换：\n$$A \\xrightarrow{\\substack{r_2 - 2r_1 \\\\ r_3 - r_1}} \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 0 & 0 \\\\ 0 & 1 & 2 \\end{pmatrix} \\xrightarrow{r_2 \\leftrightarrow r_3} \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix} \\xrightarrow{r_1 - 2r_2} \\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n两个主元所在列均已化为单位向量，零行置于末行，即得唯一行最简形。"
+    },
+    {
+      "uid": "S04-05",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "化为行最简形矩阵",
+      "source": "专项四 · 行最简形原题5",
+      "stem": "对于矩阵 $A = \\begin{pmatrix} 2 & 1 & 3 \\\\ 4 & 2 & 6 \\\\ 1 & 1 & 2 \\end{pmatrix}$，它的行最简形矩阵是 ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}",
+          "1 0 1; 0 1 1; 0 0 0"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$",
+      "explanation": "先互换第 $1$、$3$ 行避开分数，再逐次消元：\n$$A \\xrightarrow{r_1 \\leftrightarrow r_3} \\begin{pmatrix} 1 & 1 & 2 \\\\ 4 & 2 & 6 \\\\ 2 & 1 & 3 \\end{pmatrix} \\xrightarrow{\\substack{r_2 - 4r_1 \\\\ r_3 - 2r_1}} \\begin{pmatrix} 1 & 1 & 2 \\\\ 0 & -2 & -2 \\\\ 0 & -1 & -1 \\end{pmatrix}$$\n$$\\xrightarrow{\\substack{r_3 - \\frac{1}{2}r_2 \\\\ -\\frac{1}{2}r_2}} \\begin{pmatrix} 1 & 1 & 2 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix} \\xrightarrow{r_1 - r_2} \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$$"
+    },
+    {
+      "uid": "S04-06",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "二阶矩阵的秩",
+      "source": "专项四 · 求秩原题1",
+      "stem": "矩阵 $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$ 的秩为 ______。",
+      "blanks": [
+        [
+          "2"
+        ]
+      ],
+      "answer": "$2$",
+      "explanation": "计算其二阶行列式：$|A| = 1\\times 4 - 2\\times 3 = -2 \\ne 0$，即存在非零的 $2$ 阶子式，因此 $r(A) = 2$（满秩）。"
+    },
+    {
+      "uid": "S04-07",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "长方矩阵的秩",
+      "source": "专项四 · 求秩原题2",
+      "stem": "矩阵 $B = \\begin{pmatrix} 1 & 3 & 3 \\\\ 1 & 1 & 0 \\end{pmatrix}$ 的秩为 ______。",
+      "blanks": [
+        [
+          "2"
+        ]
+      ],
+      "answer": "$2$",
+      "explanation": "$B$ 为 $2\\times 3$ 矩阵，故 $r(B) \\le 2$。取前两列构成的二阶子式 $\\begin{vmatrix} 1 & 3 \\\\ 1 & 1 \\end{vmatrix} = 1 - 3 = -2 \\ne 0$，故 $r(B) = 2$。"
+    },
+    {
+      "uid": "S04-08",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "二阶矩阵的秩",
+      "source": "专项四 · 求秩原题3",
+      "stem": "矩阵 $C = \\begin{pmatrix} 2 & -4 \\\\ -1 & 2 \\end{pmatrix}$ 的秩为 ______。",
+      "blanks": [
+        [
+          "1"
+        ]
+      ],
+      "answer": "$1$",
+      "explanation": "因为第 $1$ 行 $= -2 \\times$ 第 $2$ 行，故 $|C| = 2\\times 2 - (-4)\\times(-1) = 0$，即 $r(C) < 2$；又 $C$ 为非零矩阵，所以 $r(C) = 1$。"
+    },
+    {
+      "uid": "S04-09",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "三阶矩阵的秩",
+      "source": "专项四 · 求秩原题4",
+      "stem": "矩阵 $D = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{pmatrix}$ 的秩为 ______。",
+      "blanks": [
+        [
+          "2"
+        ]
+      ],
+      "answer": "$2$",
+      "explanation": "做初等行变换化行阶梯形：\n$$D \\xrightarrow{\\substack{r_2 - 4r_1 \\\\ r_3 - 7r_1}} \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & -3 & -6 \\\\ 0 & -6 & -12 \\end{pmatrix} \\xrightarrow{r_3 - 2r_2} \\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & -3 & -6 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n阶梯形共有 $2$ 个非零行，故 $r(D) = 2$（也可直接看出第 1 行 + 第 3 行 = $2\\times$ 第 2 行，且左上二阶子式 $-3\\ne 0$）。"
+    },
+    {
+      "uid": "S04-10",
+      "type": "fill",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "初等矩阵的秩",
+      "source": "专项四 · 求秩原题5",
+      "stem": "矩阵 $P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 1 & 0 \\end{pmatrix}$ 的秩为 ______。",
+      "blanks": [
+        [
+          "3"
+        ]
+      ],
+      "answer": "$3$",
+      "explanation": "$P$ 是由单位矩阵 $E_3$ 互换第 $2$、$3$ 行得到的**初等矩阵**，故 $|P| = -1 \\ne 0$（所有初等矩阵均可逆满秩），因此 $r(P) = 3$。"
+    },
+    {
+      "uid": "S04-11",
+      "type": "judge",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "子式与秩的关系",
+      "source": "专项四 · 判断原题4",
+      "stem": "若矩阵 $A$ 是一个 $4\\times 3$ 的矩阵，且它的所有三阶子式都为零，则 $r(A) = 2$。",
+      "answer": false,
+      "explanation": "**错误**。所有三阶子式均为零只能说明最高阶非零子式的阶数小于 $3$，即 $r(A) \\le 2$（还可能为 $0$ 或 $1$），缺少“存在非零二阶子式”的条件。"
+    },
+    {
+      "uid": "S04-12",
+      "type": "judge",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "子式与秩的上界",
+      "source": "专项四 · 判断原题5",
+      "stem": "若矩阵 $A$ 是一个 $n\\times m$ 的矩阵，这里 $n < m$，且它的所有 $n$ 阶子式都为零，则 $r(A) \\le n - 1$。",
+      "answer": true,
+      "explanation": "**正确**。$n\\times m$（$n < m$）矩阵最多只有 $n$ 阶子式，因此 $r(A) \\le n$；当所有 $n$ 阶子式全为零时，最高阶非零子式阶数严格小于 $n$，故必有 $r(A) \\le n - 1$。"
+    },
+    {
+      "uid": "S04-13",
+      "type": "judge",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "矩阵秩的基本上界",
+      "source": "专项四 · 判断原题6",
+      "stem": "对于 $m\\times n$ 矩阵 $A$，若 $m < n$，则 $r(A) \\le m$。",
+      "answer": true,
+      "explanation": "**正确**。任意 $m\\times n$ 矩阵的秩满足 $0 \\le r(A) \\le \\min(m, n)$。由于 $m < n$，故 $\\min(m, n) = m$，必有 $r(A) \\le m$。"
+    },
+    {
+      "uid": "S04-14",
+      "type": "judge",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "矩阵秩的基本上界",
+      "source": "专项四 · 判断原题7",
+      "stem": "对于 $m\\times n$ 矩阵 $A$，若 $m < n$，则 $r(A) > m$。",
+      "answer": false,
+      "explanation": "**错误**。矩阵的秩不可能超过它的行数或列数，即 $r(A) \\le \\min(m, n) = m$，因此绝不可能有 $r(A) > m$。"
+    },
+    {
+      "uid": "S04-15",
+      "type": "judge",
+      "chapter": 4,
+      "chapterName": "四、矩阵的秩与初等变换",
+      "tag": "矩阵秩的基本上界",
+      "source": "专项四 · 判断原题8",
+      "stem": "一个 $4\\times 5$ 的矩阵，它的秩不可能是 $5$。",
+      "answer": true,
+      "explanation": "**正确**。因为 $r(A) \\le \\min(4, 5) = 4 < 5$，所以 $4\\times 5$ 矩阵的最大可能秩是 $4$，不可能是 $5$。"
+    },
+    {
+      "uid": "S05-01",
+      "type": "single",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "克拉默法则与唯一解条件",
+      "source": "专项五 · 单选原题1",
+      "stem": "设线性方程组 $\\begin{cases} (h-1)x + 2y = b_1, \\\\ 2x + (h-1)y = b_2 \\end{cases}$ 有唯一解（其中 $b_1, b_2$ 为实数），则 $h$（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "不等于零"
+        },
+        {
+          "key": "B",
+          "text": "不等于 $3,\\ -1$"
+        },
+        {
+          "key": "C",
+          "text": "等于 $3,\\ 1$"
+        },
+        {
+          "key": "D",
+          "text": "等于 $-3,\\ 1$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "二元线性方程组有唯一解的充要条件是系数行列式 $D \\ne 0$：\n$$D = \\begin{vmatrix} h-1 & 2 \\\\ 2 & h-1 \\end{vmatrix} = (h-1)^2 - 4 = (h - 3)(h + 1) \\ne 0$$\n解得 $h \\ne 3$ 且 $h \\ne -1$，选 **B**。"
+    },
+    {
+      "uid": "S05-02",
+      "type": "single",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "非齐次方程组无穷多解判定",
+      "source": "专项五 · 单选原题2",
+      "stem": "当 $\\lambda = $（　）时，方程组 $\\begin{cases} x_1 + x_2 + x_3 = 1, \\\\ 2x_1 + 2x_2 + 2x_3 = \\lambda \\end{cases}$ 有无穷多解。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$"
+        },
+        {
+          "key": "B",
+          "text": "$2$"
+        },
+        {
+          "key": "C",
+          "text": "$3$"
+        },
+        {
+          "key": "D",
+          "text": "$4$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "对增广矩阵做初等行变换 $r_2 - 2r_1$：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 2 & 2 & 2 & \\lambda \\end{array}\\right) \\xrightarrow{r_2 - 2r_1} \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 0 & 0 & \\lambda - 2 \\end{array}\\right)$$\n方程组有无穷多解 $\\iff r(A) = r(\\overline{A}) < 3$。因 $r(A) = 1 < 3$，只需 $\\lambda - 2 = 0$，即 $\\lambda = 2$，选 **B**。"
+    },
+    {
+      "uid": "S05-03",
+      "type": "single",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "非齐次方程组无解判定",
+      "source": "专项五 · 单选原题3",
+      "stem": "当满足（　）时，方程组 $\\begin{cases} x_1 + x_2 + x_3 = 1, \\\\ 2x_1 + 2x_2 + 2x_3 = \\lambda \\end{cases}$ 无解。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\lambda = 1$"
+        },
+        {
+          "key": "B",
+          "text": "$\\lambda = 2$"
+        },
+        {
+          "key": "C",
+          "text": "$\\lambda \\ne 2$"
+        },
+        {
+          "key": "D",
+          "text": "$\\lambda = 4$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "由上题增广矩阵行阶梯形 $\\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 0 & 0 & \\lambda - 2 \\end{array}\\right)$ 可知：当且仅当 $\\lambda - 2 \\ne 0$（即 $\\lambda \\ne 2$）时，$r(A) = 1 < 2 = r(\\overline{A})$，方程组无解。选 **C**。\n**易错点**：A、D 虽然也使方程组无解，但题目问的是充要条件（全部满足的情况），故应选 **C**。"
+    },
+    {
+      "uid": "S05-04",
+      "type": "single",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "非齐次方程组无穷多解判定",
+      "source": "专项五 · 单选原题4",
+      "stem": "当 $a = $（　）时，线性方程组 $\\begin{cases} 2x + y = 1, \\\\ 4x + 2y = a \\end{cases}$ 有无穷多解。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1$"
+        },
+        {
+          "key": "B",
+          "text": "$2$"
+        },
+        {
+          "key": "C",
+          "text": "$3$"
+        },
+        {
+          "key": "D",
+          "text": "$4$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "增广矩阵做行变换 $r_2 - 2r_1$ 得 $\\left(\\begin{array}{cc|c} 2 & 1 & 1 \\\\ 0 & 0 & a - 2 \\end{array}\\right)$。\n两方程等价（有无穷多解）当且仅当 $a - 2 = 0 \\Rightarrow a = 2$，选 **B**。"
+    },
+    {
+      "uid": "S05-05",
+      "type": "single",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "解的结构性质（特解差）",
+      "source": "专项五 · 解向量单选原题1",
+      "stem": "已知向量 $\\alpha_1 = (1, 0, 1)^T,\\ \\alpha_2 = (1, 1, 3)^T$ 是三元非齐次线性方程组 $Ax = b$ 的两个解向量，那么可以得到其对应的齐次线性方程组 $Ax = 0$ 的一个解向量是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(0, 1, 2)^T$"
+        },
+        {
+          "key": "B",
+          "text": "$(1, 2, 3)^T$"
+        },
+        {
+          "key": "C",
+          "text": "$(2, 3, 4)^T$"
+        },
+        {
+          "key": "D",
+          "text": "$(1, 1, 1)^T$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "若 $A\\alpha_1 = b,\\ A\\alpha_2 = b$，则 $A(\\alpha_2 - \\alpha_1) = A\\alpha_2 - A\\alpha_1 = b - b = 0$，即**两个非齐次解的差必是对应齐次方程组的解**。\n计算：$\\alpha_2 - \\alpha_1 = (1-1,\\ 1-0,\\ 3-1)^T = (0, 1, 2)^T$，选 **A**。"
+    },
+    {
+      "uid": "S05-06",
+      "type": "single",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "解的结构性质（特解差）",
+      "source": "专项五 · 解向量单选原题2",
+      "stem": "已知向量 $\\alpha_1 = (2, 1, 5)^T,\\ \\alpha_2 = (1, 1, 2)^T$ 是三元非齐次线性方程组 $Ax = b$ 的两个解向量，那么可以得到其对应的齐次线性方程组 $Ax = 0$ 的一个解向量是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(3, 2, 7)^T$"
+        },
+        {
+          "key": "B",
+          "text": "$(1, 0, 3)^T$"
+        },
+        {
+          "key": "C",
+          "text": "$(2, 3, 4)^T$"
+        },
+        {
+          "key": "D",
+          "text": "$(1, 1, 1)^T$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "由解的结构性质，$\\alpha_1 - \\alpha_2$ 是齐次方程组 $Ax = 0$ 的解：\n$$\\alpha_1 - \\alpha_2 = (2-1,\\ 1-1,\\ 5-2)^T = (1, 0, 3)^T$$\n**易错点**：A 项是 $\\alpha_1 + \\alpha_2$，它满足 $A(\\alpha_1+\\alpha_2) = 2b$，不是 $Ax=0$ 的解。选 **B**。"
+    },
+    {
+      "uid": "S05-07",
+      "type": "single",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "解的结构性质（特解差）",
+      "source": "专项五 · 解向量单选原题3",
+      "stem": "已知向量 $\\alpha_1 = (2, 1, 5)^T,\\ \\alpha_2 = (4, 2, 7)^T$ 是三元非齐次线性方程组 $Ax = b$ 的两个解向量，那么可以得到其对应的齐次线性方程组 $Ax = 0$ 的一个解向量是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(6, 3, 12)^T$"
+        },
+        {
+          "key": "B",
+          "text": "$(1, 2, 3)^T$"
+        },
+        {
+          "key": "C",
+          "text": "$(2, 1, 2)^T$"
+        },
+        {
+          "key": "D",
+          "text": "$(1, 1, 1)^T$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "两特解相减得对应齐次方程组的解：\n$$\\alpha_2 - \\alpha_1 = (4-2,\\ 2-1,\\ 7-5)^T = (2, 1, 2)^T$$\n选 **C**。"
+    },
+    {
+      "uid": "S05-08",
+      "type": "fill",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "基础解系维数（解空间秩）",
+      "source": "专项五 · 填空原题1",
+      "stem": "四元齐次线性方程组系数矩阵为 $A$，且 $R(A) = 2$，则解向量的秩为 ______。",
+      "blanks": [
+        [
+          "2"
+        ]
+      ],
+      "answer": "$2$",
+      "explanation": "对 $n$ 元齐次线性方程组 $Ax = 0$，其解空间维数（即基础解系所含解向量个数 / 解向量的秩）等于 **$n - R(A)$**。\n这里 $n = 4,\\ R(A) = 2$，故解向量的秩为 $4 - 2 = 2$。"
+    },
+    {
+      "uid": "S05-09",
+      "type": "fill",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "基础解系维数（解空间秩）",
+      "source": "专项五 · 填空原题2",
+      "stem": "四元齐次线性方程组系数矩阵为 $A$，且 $R(A) = 1$，则解向量的秩为 ______。",
+      "blanks": [
+        [
+          "3"
+        ]
+      ],
+      "answer": "$3$",
+      "explanation": "套用公式 $n - R(A)$：这里 $n = 4,\\ R(A) = 1$，故解向量的秩为 $4 - 1 = 3$。"
+    },
+    {
+      "uid": "S05-10",
+      "type": "fill",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "基础解系维数（解空间秩）",
+      "source": "专项五 · 填空原题3",
+      "stem": "四元齐次线性方程组系数矩阵为 $A$，且 $R(A) = 3$，则解向量的秩为 ______。",
+      "blanks": [
+        [
+          "1"
+        ]
+      ],
+      "answer": "$1$",
+      "explanation": "套用公式 $n - R(A)$：这里 $n = 4,\\ R(A) = 3$，故解向量的秩为 $4 - 3 = 1$。"
+    },
+    {
+      "uid": "S05-11",
+      "type": "judge",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "齐次方程组解的存在性",
+      "source": "专项五 · 判断原题1",
+      "stem": "齐次线性方程组 $Ax = 0$ 总有非零解。",
+      "answer": false,
+      "explanation": "**错误**。齐次线性方程组 $Ax = 0$ 总有**零解**；只有当 $R(A) < n$（未知数个数）时才有非零解。当 $R(A) = n$（满列秩）时，它**只有唯一零解**。"
+    },
+    {
+      "uid": "S05-12",
+      "type": "judge",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "非齐次方程组解的个数",
+      "source": "专项五 · 判断原题2",
+      "stem": "如果一个非齐次线性方程组有解，则它必有无穷多个解。",
+      "answer": false,
+      "explanation": "**错误**。非齐次线性方程组 $Ax = b$ 有解时分两种情况：若 $R(A) = R(\\overline{A}) = n$，则有**唯一解**；只有当 $R(A) = R(\\overline{A}) < n$ 时才有无穷多解。"
+    },
+    {
+      "uid": "S05-13",
+      "type": "judge",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "非齐次方程组无解充要条件",
+      "source": "专项五 · 判断原题3",
+      "stem": "若线性方程组 $Ax = b$ 无解，则增广矩阵的秩大于系数矩阵的秩。",
+      "answer": true,
+      "explanation": "**正确**。由于 $A$ 是 $\\overline{A} = (A\\mid b)$ 的子矩阵，恒有 $R(\\overline{A}) \\ge R(A)$（最多大 $1$）。方程组无解的充要条件正是 $R(\\overline{A}) = R(A) + 1 > R(A)$。"
+    },
+    {
+      "uid": "S05-14",
+      "type": "calc",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "齐次线性方程组基础解系与通解",
+      "source": "专项五 · 计算原题1",
+      "stem": "求解齐次线性方程组 $\\begin{cases} x_1 + 2x_2 + 2x_3 + x_4 = 0, \\\\ 2x_1 + x_2 - 2x_3 - 2x_4 = 0, \\\\ x_1 - x_2 - 4x_3 - 3x_4 = 0. \\end{cases}$",
+      "answer": "**解：**\n写出系数矩阵 $A$ 并通过初等行变换化为行最简形：\n$$A = \\begin{pmatrix} 1 & 2 & 2 & 1 \\\\ 2 & 1 & -2 & -2 \\\\ 1 & -1 & -4 & -3 \\end{pmatrix} \\xrightarrow{\\substack{r_2 - 2r_1 \\\\ r_3 - r_1}} \\begin{pmatrix} 1 & 2 & 2 & 1 \\\\ 0 & -3 & -6 & -4 \\\\ 0 & -3 & -6 & -4 \\end{pmatrix}$$\n$$\\xrightarrow{\\substack{r_3 - r_2 \\\\ -\\frac{1}{3}r_2}} \\begin{pmatrix} 1 & 2 & 2 & 1 \\\\ 0 & 1 & 2 & \\frac{4}{3} \\\\ 0 & 0 & 0 & 0 \\end{pmatrix} \\xrightarrow{r_1 - 2r_2} \\begin{pmatrix} 1 & 0 & -2 & -\\frac{5}{3} \\\\ 0 & 1 & 2 & \\frac{4}{3} \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$$\n可见 $R(A) = 2 < 4$，基础解系含 $4 - 2 = 2$ 个向量。取自由未知量 $x_3, x_4$，同解方程组为：\n$$\\begin{cases} x_1 = 2x_3 + \\frac{5}{3}x_4, \\\\ x_2 = -2x_3 - \\frac{4}{3}x_4. \\end{cases}$$\n分别令 $(x_3, x_4) = (1, 0)$ 与 $(0, 1)$（或 $(0, 3)$ 去分母），得基础解系：\n$$\\xi_1 = \\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\\\ 0 \\end{pmatrix}, \\qquad \\xi_2 = \\begin{pmatrix} \\frac{5}{3} \\\\ -\\frac{4}{3} \\\\ 0 \\\\ 1 \\end{pmatrix} \\quad \\left(\\text{或取整 }\\eta_2 = \\begin{pmatrix} 5 \\\\ -4 \\\\ 0 \\\\ 3 \\end{pmatrix}\\right)$$\n故原方程组的通解为：\n$$x = k_1\\begin{pmatrix} 2 \\\\ -2 \\\\ 1 \\\\ 0 \\end{pmatrix} + k_2\\begin{pmatrix} 5 \\\\ -4 \\\\ 0 \\\\ 3 \\end{pmatrix} \\qquad (k_1, k_2 \\in \\mathbb{R}\\text{ 为任意常数})$$",
+      "explanation": "**验算**：将 $\\xi_1 = (2,-2,1,0)^T$ 代入原 3 个方程：$2-4+2+0=0$，$4-2-2-0=0$，$2+2-4-0=0$；将 $\\eta_2 = (5,-4,0,3)^T$ 代入：$5-8+0+3=0$，$10-4-0-6=0$，$5+4-0-9=0$，全部成立！\n**技巧**：基础解系不唯一，将分数向量乘以分母最小公倍数 $3$ 写为整数向量更便于检查和展示。"
+    },
+    {
+      "uid": "S05-15",
+      "type": "calc",
+      "chapter": 5,
+      "chapterName": "五、线性方程组",
+      "tag": "非齐次线性方程组求解（无解判定）",
+      "source": "专项五 · 计算原题2",
+      "stem": "求解非齐次线性方程组 $\\begin{cases} x_1 - 2x_2 + 3x_3 - x_4 = 1, \\\\ 3x_1 - x_2 + 5x_3 - 3x_4 = 2, \\\\ 2x_1 + x_2 + 2x_3 - 2x_4 = 3. \\end{cases}$",
+      "answer": "**解：**\n写出增广矩阵 $\\overline{A} = (A \\mid b)$ 并施以初等行变换：\n$$\\overline{A} = \\left(\\begin{array}{cccc|c} 1 & -2 & 3 & -1 & 1 \\\\ 3 & -1 & 5 & -3 & 2 \\\\ 2 & 1 & 2 & -2 & 3 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 3r_1 \\\\ r_3 - 2r_1}} \\left(\\begin{array}{cccc|c} 1 & -2 & 3 & -1 & 1 \\\\ 0 & 5 & -4 & 0 & -1 \\\\ 0 & 5 & -4 & 0 & 1 \\end{array}\\right)$$\n$$\\xrightarrow{r_3 - r_2} \\left(\\begin{array}{cccc|c} 1 & -2 & 3 & -1 & 1 \\\\ 0 & 5 & -4 & 0 & -1 \\\\ 0 & 0 & 0 & 0 & 2 \\end{array}\\right)$$\n第 $3$ 行对应矛盾方程 $0x_1 + 0x_2 + 0x_3 + 0x_4 = 2$。此时 $R(A) = 2 < 3 = R(\\overline{A})$。\n因此，**该非齐次线性方程组无解**。",
+      "explanation": "**快速核对**：观察原方程组，将（第 2 式）减去（第 1 式）得到 $2x_1 + x_2 + 2x_3 - 2x_4 = 1$，这与第 3 式 $2x_1 + x_2 + 2x_3 - 2x_4 = 3$ 直接矛盾（$1 \\ne 3$），故必无解。\n**易错点**：切勿因为未知数个数 $4 > 方程个数 3$ 就想当然认为“一定有无穷多解”，必须检验 $R(A)$ 是否等于 $R(\\overline{A})$！"
+    },
+    {
+      "uid": "S06-01",
+      "type": "single",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "二维向量线性表示",
+      "source": "专项六 · 单选原题1",
+      "stem": "如果向量 $\\gamma = (3, 5)^T$ 可以由向量组 $\\alpha = (1, 2)^T,\\ \\beta = (-1, 1)^T$ 线性表示，则使 $\\gamma = x\\alpha + y\\beta$ 成立的系数 $x$ 和 $y$ 分别是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = -\\dfrac{8}{3},\\ y = \\dfrac{1}{3}$"
+        },
+        {
+          "key": "B",
+          "text": "$x = \\dfrac{8}{3},\\ y = -\\dfrac{1}{3}$"
+        },
+        {
+          "key": "C",
+          "text": "$x = 2,\\ y = -1$"
+        },
+        {
+          "key": "D",
+          "text": "$x = -1,\\ y = 2$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "由 $\\gamma = x\\alpha + y\\beta$ 按分量列方程组：\n$$\\begin{cases} x - y = 3, \\\\ 2x + y = 5. \\end{cases}$$\n两式相加得 $3x = 8 \\Rightarrow x = \\dfrac{8}{3}$；代入第一式得 $y = \\dfrac{8}{3} - 3 = -\\dfrac{1}{3}$。\n验算：$\\frac{8}{3}(1,2) - \\frac{1}{3}(-1,1) = (\\frac{9}{3}, \\frac{15}{3}) = (3, 5)$。选 **B**。"
+    },
+    {
+      "uid": "S06-02",
+      "type": "single",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "二维向量线性表示",
+      "source": "专项六 · 单选原题2",
+      "stem": "设向量 $\\gamma = (7, 8)^T$ 可以由向量组 $\\alpha = (2, 1)^T,\\ \\beta = (1, 2)^T$ 线性表示，则其表达式为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\gamma = 5\\alpha - 6\\beta$"
+        },
+        {
+          "key": "B",
+          "text": "$\\gamma = 5\\alpha + 6\\beta$"
+        },
+        {
+          "key": "C",
+          "text": "$\\gamma = 3\\alpha + 2\\beta$"
+        },
+        {
+          "key": "D",
+          "text": "$\\gamma = 2\\alpha + 3\\beta$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "设 $\\gamma = x\\alpha + y\\beta$，列方程组 $\\begin{cases} 2x + y = 7, \\\\ x + 2y = 8. \\end{cases}$\n两式相加得 $3(x+y) = 15 \\Rightarrow x + y = 5$。与第一式相减得 $x = 2$，进而 $y = 3$。\n验算：$2(2,1) + 3(1,2) = (4+3,\\ 2+6) = (7, 8)$，即 $\\gamma = 2\\alpha + 3\\beta$。选 **D**。"
+    },
+    {
+      "uid": "S06-03",
+      "type": "single",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "四维向量线性表示",
+      "source": "专项六 · 单选原题4",
+      "stem": "设向量 $\\alpha_1 = (1,1,2,2)^T,\\ \\alpha_2 = (1,2,1,3)^T,\\ \\alpha_3 = (1,-1,4,0)^T,\\ \\beta = (1,0,3,1)^T$，则 $\\beta = x\\alpha_1 + y\\alpha_2 + z\\alpha_3$，其中 $x, y, z$ 分别等于（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = 2,\\ y = -1,\\ z = 0$"
+        },
+        {
+          "key": "B",
+          "text": "$x = -1,\\ y = 2,\\ z = 0$"
+        },
+        {
+          "key": "C",
+          "text": "$x = 1,\\ y = 3,\\ z = 1$"
+        },
+        {
+          "key": "D",
+          "text": "$x = 1,\\ y = 1,\\ z = 3$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "构造增广矩阵 $(\\alpha_1, \\alpha_2, \\alpha_3 \\mid \\beta)$ 并做初等行变换：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 1 & 2 & -1 & 0 \\\\ 2 & 1 & 4 & 3 \\\\ 2 & 3 & 0 & 1 \\end{array}\\right) \\xrightarrow{\\text{消元}} \\left(\\begin{array}{ccc|c} 1 & 0 & 3 & 2 \\\\ 0 & 1 & -2 & -1 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right)$$\n通解为 $(x, y, z) = (2 - 3t,\\ -1 + 2t,\\ t)$（$t\\in\\mathbb{R}$）。令自由变量 $t = 0$ 得一组解 $x = 2,\\ y = -1,\\ z = 0$。\n**验证**：$2(1,1,2,2)^T - (1,2,1,3)^T = (1,0,3,1)^T = \\beta$，且其余选项均不满足第一式 $x+y+z=1$。选 **A**。"
+    },
+    {
+      "uid": "S06-04",
+      "type": "single",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "四维向量线性表示",
+      "source": "专项六 · 单选原题5",
+      "stem": "设向量 $\\alpha_1 = (1,1,2,2)^T,\\ \\alpha_2 = (1,2,1,3)^T,\\ \\alpha_3 = (1,-1,4,0)^T,\\ \\beta = (4,1,11,5)^T$，则 $\\beta = x\\alpha_1 + y\\alpha_2 + z\\alpha_3$，其中 $x, y, z$ 分别等于（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$x = -7,\\ y = 3,\\ z = 0$"
+        },
+        {
+          "key": "B",
+          "text": "$x = 7,\\ y = -3,\\ z = 0$"
+        },
+        {
+          "key": "C",
+          "text": "$x = 1,\\ y = -1,\\ z = -2$"
+        },
+        {
+          "key": "D",
+          "text": "$x = -1,\\ y = 1,\\ z = -2$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "同上题，将增广矩阵 $(\\alpha_1, \\alpha_2, \\alpha_3 \\mid \\beta)$ 化为行最简形：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 4 \\\\ 1 & 2 & -1 & 1 \\\\ 2 & 1 & 4 & 11 \\\\ 2 & 3 & 0 & 5 \\end{array}\\right) \\xrightarrow{\\text{消元}} \\left(\\begin{array}{ccc|c} 1 & 0 & 3 & 7 \\\\ 0 & 1 & -2 & -3 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right)$$\n通解为 $(x, y, z) = (7 - 3t,\\ -3 + 2t,\\ t)$。取 $t = 0$ 得 $x = 7,\\ y = -3,\\ z = 0$。\n**验证**：$7(1,1,2,2)^T - 3(1,2,1,3)^T = (4,1,11,5)^T = \\beta$。选 **B**。"
+    },
+    {
+      "uid": "S06-05",
+      "type": "fill",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "两向量线性相关求参数",
+      "source": "专项六 · 填空原题1",
+      "stem": "设向量 $\\alpha = (2, -3, 5)^T,\\ \\beta = (-4, 6, a)^T$ 线性相关，则 $a = $ ______。",
+      "blanks": [
+        [
+          "-10"
+        ]
+      ],
+      "answer": "$-10$",
+      "explanation": "两个非零向量线性相关的充要条件是它们的**对应分量成比例**。\n由前两分量得比例系数 $\\frac{-4}{2} = \\frac{6}{-3} = -2$，故 $a = (-2) \\times 5 = -10$。"
+    },
+    {
+      "uid": "S06-06",
+      "type": "fill",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "两向量线性相关求参数",
+      "source": "专项六 · 填空原题2",
+      "stem": "设向量 $\\alpha = (1, -2, 3)^T,\\ \\beta = (-2, 4, a)^T$ 线性相关，则 $a = $ ______。",
+      "blanks": [
+        [
+          "-6"
+        ]
+      ],
+      "answer": "$-6$",
+      "explanation": "由 $\\frac{-2}{1} = \\frac{4}{-2} = -2$，故对应分量满足 $a = (-2) \\times 3 = -6$。"
+    },
+    {
+      "uid": "S06-07",
+      "type": "fill",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "两向量线性相关求参数",
+      "source": "专项六 · 填空原题3",
+      "stem": "设向量 $\\alpha = (2, -1, 3)^T,\\ \\beta = (-2, a, -3)^T$ 线性相关，则 $a = $ ______。",
+      "blanks": [
+        [
+          "1"
+        ]
+      ],
+      "answer": "$1$",
+      "explanation": "由 $\\frac{-2}{2} = \\frac{-3}{3} = -1$，得 $\\beta = -\\alpha$，故 $a = (-1) \\times (-1) = 1$。"
+    },
+    {
+      "uid": "S06-08",
+      "type": "fill",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "两向量线性相关求参数",
+      "source": "专项六 · 填空原题4",
+      "stem": "设向量 $\\alpha = (-1, -2, 3)^T,\\ \\beta = (-3, a, 9)^T$ 线性相关，则 $a = $ ______。",
+      "blanks": [
+        [
+          "-6"
+        ]
+      ],
+      "answer": "$-6$",
+      "explanation": "由 $\\frac{-3}{-1} = \\frac{9}{3} = 3$，得 $\\beta = 3\\alpha$，故 $a = 3 \\times (-2) = -6$。"
+    },
+    {
+      "uid": "S06-09",
+      "type": "judge",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "线性组合判定",
+      "source": "专项六 · 判断原题1",
+      "stem": "向量 $\\gamma^T = (1, 3, 0)$ 可以表示为 $\\alpha^T = (1, 0, 0)$ 和向量 $\\beta^T = (0, 1, 0)$ 的线性组合。",
+      "answer": true,
+      "explanation": "**正确**。直接检验：$1\\cdot(1, 0, 0) + 3\\cdot(0, 1, 0) = (1, 3, 0)$，即 $\\gamma = \\alpha + 3\\beta$。"
+    },
+    {
+      "uid": "S06-10",
+      "type": "judge",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "线性组合判定",
+      "source": "专项六 · 判断原题2",
+      "stem": "向量 $\\gamma^T = (0, 1, 3)$ 可以表示为 $\\alpha^T = (1, 0, 0)$ 和向量 $\\beta^T = (0, 1, 0)$ 的线性组合。",
+      "answer": false,
+      "explanation": "**错误**。$\\alpha$ 与 $\\beta$ 的任意线性组合 $k_1\\alpha + k_2\\beta = (k_1, k_2, 0)^T$ 的第 $3$ 分量恒为 $0$，不可能等于 $\\gamma$ 的第 $3$ 分量 $3$。"
+    },
+    {
+      "uid": "S06-11",
+      "type": "judge",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "线性相关性性质辨析",
+      "source": "专项六 · 相关性判断原题1",
+      "stem": "若向量组 $\\alpha_1, \\alpha_2, \\alpha_3, \\ldots, \\alpha_s$ 线性相关，则其中任一向量都可由其余向量线性表示。",
+      "answer": false,
+      "explanation": "**错误**。正确结论是：向量组线性相关的充要条件是其中**至少有一个**向量可由其余向量线性表示，而非“**任一**向量”。\n**反例**：$\\alpha_1 = (1,0)^T,\\ \\alpha_2 = (2,0)^T,\\ \\alpha_3 = (0,1)^T$ 线性相关，但 $\\alpha_3$ 不能由 $\\alpha_1, \\alpha_2$ 线性表示。"
+    },
+    {
+      "uid": "S06-12",
+      "type": "judge",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "三阶行列式判相关性",
+      "source": "专项六 · 相关性判断原题2",
+      "stem": "向量组 $v_1 = (1, 2, 1),\\ v_2 = (2, 3, 2),\\ v_3 = (1, 1, 0)$ 线性相关。",
+      "answer": false,
+      "explanation": "**错误**。将三个向量拼成三阶矩阵并计算行列式：\n$$\\begin{vmatrix} 1 & 2 & 1 \\\\ 2 & 3 & 2 \\\\ 1 & 1 & 0 \\end{vmatrix} = \\begin{vmatrix} 1 & 2 & 1 \\\\ 0 & -1 & 0 \\\\ 0 & -1 & -1 \\end{vmatrix} = 1\\cdot(-1)\\cdot(-1) = 1 \\ne 0$$\n行列式不为零（满秩），因此该向量组**线性无关**。"
+    },
+    {
+      "uid": "S06-13",
+      "type": "calc",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "求向量组的秩",
+      "source": "专项六 · 计算原题1",
+      "stem": "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 5 \\\\ 11 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} -1 \\\\ 5 \\\\ 3 \\end{pmatrix}$，求向量组的秩。",
+      "answer": "**解：**\n以 $\\alpha_1, \\alpha_2, \\alpha_3$ 为列组成矩阵 $A$ 并做初等行变换：\n$$A = \\begin{pmatrix} 1 & 3 & -1 \\\\ 3 & 5 & 5 \\\\ 5 & 11 & 3 \\end{pmatrix} \\xrightarrow{\\substack{r_2 - 3r_1 \\\\ r_3 - 5r_1}} \\begin{pmatrix} 1 & 3 & -1 \\\\ 0 & -4 & 8 \\\\ 0 & -4 & 8 \\end{pmatrix} \\xrightarrow{\\substack{r_3 - r_2 \\\\ -\\frac{1}{4}r_2}} \\begin{pmatrix} 1 & 3 & -1 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n化为行最简形：\n$$\\xrightarrow{r_1 - 3r_2} \\begin{pmatrix} 1 & 0 & 5 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n非零行数为 $2$，故该向量组的秩为 **$2$**。",
+      "explanation": "**考点**：列向量组的秩等于它们拼成矩阵的秩。初等行变换不改变列向量之间的线性关系，因此可以直接数行阶梯形的非零行数。"
+    },
+    {
+      "uid": "S06-14",
+      "type": "calc",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "已知向量组秩求参数 k",
+      "source": "专项六 · 计算原题2",
+      "stem": "向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 5 \\\\ 11 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} -1 \\\\ k \\\\ 3 \\end{pmatrix}$ 的秩为 $2$，求 $k$ 的值。",
+      "answer": "**解：**\n拼成三阶矩阵 $A = (\\alpha_1, \\alpha_2, \\alpha_3)$ 并做初等行变换：\n$$A = \\begin{pmatrix} 1 & 3 & -1 \\\\ 3 & 5 & k \\\\ 5 & 11 & 3 \\end{pmatrix} \\xrightarrow{\\substack{r_2 - 3r_1 \\\\ r_3 - 5r_1}} \\begin{pmatrix} 1 & 3 & -1 \\\\ 0 & -4 & k+3 \\\\ 0 & -4 & 8 \\end{pmatrix} \\xrightarrow{r_3 - r_2} \\begin{pmatrix} 1 & 3 & -1 \\\\ 0 & -4 & k+3 \\\\ 0 & 0 & 5 - k \\end{pmatrix}$$\n由于 $r(A) = 2$，第 $3$ 行主元必须为零（否则 $r(A) = 3$）：\n$$5 - k = 0 \\implies k = 5$$\n此时前两行主元分别为 $1$ 和 $-4$（均非零），确实有 $r(A) = 2$。故 **$k = 5$**。",
+      "explanation": "**等价解法（行列式法）**：$3$ 个三维向量秩为 $2$，则 $|A| = 0$。计算得 $|A| = 4k - 20 = 0 \\Rightarrow k = 5$，同时 $\\alpha_1, \\alpha_2$ 不成比例保证秩不低于 $2$。"
+    },
+    {
+      "uid": "S06-15",
+      "type": "calc",
+      "chapter": 6,
+      "chapterName": "六、向量组线性表示与线性相关性",
+      "tag": "求极大线性无关组",
+      "source": "专项六 · 计算原题3",
+      "stem": "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 5 \\\\ 11 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} -1 \\\\ 5 \\\\ 3 \\end{pmatrix}$，求向量组极大线性无关组。",
+      "answer": "**解：**\n由本专项第 1 题（S06-13）的行最简形变换结果：\n$$A = (\\alpha_1, \\alpha_2, \\alpha_3) \\longrightarrow \\begin{pmatrix} 1 & 0 & 5 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n主元分别位于第 $1$、第 $2$ 列，故该向量组的一个极大线性无关组为：**$\\alpha_1,\\ \\alpha_2$**。\n（附：且第 $3$ 列满足 $\\alpha_3 = 5\\alpha_1 - 2\\alpha_2$；由于任意两向量皆不成比例，实际上 $\\{\\alpha_1, \\alpha_3\\}$ 或 $\\{\\alpha_2, \\alpha_3\\}$ 也是极大线性无关组。）",
+      "explanation": "**通法**：按行最简形中主元所在的列号直接从**原向量组**中取对应向量，即得到标准极大线性无关组。"
+    },
+    {
+      "uid": "S07-01",
+      "type": "fill",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "两向量线性相关求参数",
+      "source": "专项七 · 填空原题5",
+      "stem": "设向量 $\\alpha = (-2, -2, 3)^T,\\ \\beta = (a, -4, 6)^T$ 线性相关，则 $a = $ ______。",
+      "blanks": [
+        [
+          "-4"
+        ]
+      ],
+      "answer": "$-4$",
+      "explanation": "两向量线性相关 $\\iff$ 对应分量成比例。由第 $2$、$3$ 分量得比例系数 $\\frac{-4}{-2} = \\frac{6}{3} = 2$，故 $a = 2 \\times (-2) = -4$。"
+    },
+    {
+      "uid": "S07-02",
+      "type": "fill",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "两向量线性相关求参数",
+      "source": "专项七 · 填空原题6",
+      "stem": "设向量 $\\alpha = (1, -2, 3)^T,\\ \\beta = (a, 4, -6)^T$ 线性相关，则 $a = $ ______。",
+      "blanks": [
+        [
+          "-2"
+        ]
+      ],
+      "answer": "$-2$",
+      "explanation": "由 $\\frac{4}{-2} = \\frac{-6}{3} = -2$，得 $\\beta = -2\\alpha$，故 $a = (-2) \\times 1 = -2$。"
+    },
+    {
+      "uid": "S07-03",
+      "type": "fill",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "两向量线性相关求参数",
+      "source": "专项七 · 填空原题7",
+      "stem": "设向量 $\\alpha = (-2, -3, 1)^T,\\ \\beta = (4, 6, -a)^T$ 线性相关，则 $a = $ ______。",
+      "blanks": [
+        [
+          "2"
+        ]
+      ],
+      "answer": "$2$",
+      "explanation": "由 $\\frac{4}{-2} = \\frac{6}{-3} = -2$，得 $\\beta = -2\\alpha$。对比第 $3$ 分量：$-a = (-2)\\times 1 = -2$，解得 $a = 2$。\n**易错点**：注意原题第 $3$ 分量是 **$-a$** 而不是 $a$，切勿漏掉负号！"
+    },
+    {
+      "uid": "S07-04",
+      "type": "judge",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "零向量组的最大无关组",
+      "source": "专项七 · 判断原题1",
+      "stem": "只含零向量的向量组没有最大无关组。",
+      "answer": true,
+      "explanation": "**正确**。任何包含零向量的向量组都是线性相关的，所以只含零向量的向量组不存在任何线性无关的部分组，规定它**没有最大线性无关组**，其秩为 $0$。"
+    },
+    {
+      "uid": "S07-05",
+      "type": "judge",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "零向量组的最大无关组",
+      "source": "专项七 · 判断原题2",
+      "stem": "只含零向量的向量组有且仅有唯一的最大无关组。",
+      "answer": false,
+      "explanation": "**错误**。含零向量的单向量组 $\\{0\\}$ 是线性相关的，因此它**没有**最大线性无关组（秩为 $0$）。"
+    },
+    {
+      "uid": "S07-06",
+      "type": "judge",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "极大无关组的性质",
+      "source": "专项七 · 判断原题3",
+      "stem": "向量组 $A$ 的任意两个最大无关组所含的向量个数相同。",
+      "answer": true,
+      "explanation": "**正确**。任意两个极大线性无关组互相等价（均可互相线性表示），因此所含向量个数必然相等，这个共同的个数就定义为向量组 $A$ 的**秩** $R(A)$。"
+    },
+    {
+      "uid": "S07-07",
+      "type": "judge",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "向量组与极大无关组等价",
+      "source": "专项七 · 判断原题4",
+      "stem": "向量组 $A$ 和它自己的最大无关组 $A_0$ 是不等价的。",
+      "answer": false,
+      "explanation": "**错误**。向量组 $A$ 的极大无关组 $A_0$ 是 $A$ 的部分组，必可由 $A$ 线性表示；反过来，$A$ 中每个向量又都可由 $A_0$ 线性表示。因此 $A$ 与 $A_0$ **一定等价**。"
+    },
+    {
+      "uid": "S07-08",
+      "type": "judge",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "三秩相等定理",
+      "source": "专项七 · 判断原题5",
+      "stem": "矩阵的秩等于它的列向量组的秩，但不等于它的行向量组的秩。",
+      "answer": false,
+      "explanation": "**错误**。由线性代数著名的**三秩相等定理**：对任意矩阵 $A$，恒有 $R(A) = R(\\text{行向量组}) = R(\\text{列向量组})$。"
+    },
+    {
+      "uid": "S07-09",
+      "type": "judge",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "三秩相等定理",
+      "source": "专项七 · 判断原题6",
+      "stem": "矩阵的秩等于它的列向量组的秩，也等于它的行向量组的秩。",
+      "answer": true,
+      "explanation": "**正确**。这是“三秩相等”基本定理的直接表述：$R(A) = R(A^T) = R(\\text{行向量组}) = R(\\text{列向量组})$。"
+    },
+    {
+      "uid": "S07-10",
+      "type": "calc",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "极大无关组与线性表示",
+      "source": "专项七 · 计算原题4",
+      "stem": "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ 3 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 5 \\\\ 11 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} -1 \\\\ 5 \\\\ 3 \\end{pmatrix}$，求向量组极大线性无关组并将其余向量用极大向量组线性表示。",
+      "answer": "**解：**\n将向量按列构成矩阵 $A = (\\alpha_1, \\alpha_2, \\alpha_3)$ 并化为行最简形：\n$$A = \\begin{pmatrix} 1 & 3 & -1 \\\\ 3 & 5 & 5 \\\\ 5 & 11 & 3 \\end{pmatrix} \\xrightarrow{\\substack{r_2 - 3r_1 \\\\ r_3 - 5r_1}} \\begin{pmatrix} 1 & 3 & -1 \\\\ 0 & -4 & 8 \\\\ 0 & -4 & 8 \\end{pmatrix} \\xrightarrow{\\substack{r_3 - r_2 \\\\ -\\frac{1}{4}r_2}} \\begin{pmatrix} 1 & 3 & -1 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 0 \\end{pmatrix} \\xrightarrow{r_1 - 3r_2} \\begin{pmatrix} 1 & 0 & 5 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n主元在第 $1$、$2$ 列，故一个极大线性无关组为：**$\\alpha_1,\\ \\alpha_2$**。\n读出第 $3$ 列在主元列下的坐标，得线性表示式：\n$$\\alpha_3 = 5\\alpha_1 - 2\\alpha_2$$",
+      "explanation": "**验算**：$5\\alpha_1 - 2\\alpha_2 = 5(1,3,5)^T - 2(3,5,11)^T = (5-6,\\ 15-10,\\ 25-22)^T = (-1,5,3)^T = \\alpha_3$。\n（注：本题向量组与专项六第 1、3 题相同，此处同时要求写出线性表示式。）"
+    },
+    {
+      "uid": "S07-11",
+      "type": "calc",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "求极大线性无关组",
+      "source": "专项七 · 计算原题5",
+      "stem": "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ -2 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 2 \\\\ -1 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}$，求向量组极大线性无关组。",
+      "answer": "**解：**\n拼成矩阵 $A = (\\alpha_1, \\alpha_2, \\alpha_3)$ 并化为行最简形：\n$$A = \\begin{pmatrix} 1 & 3 & 1 \\\\ -2 & 2 & 1 \\\\ 5 & -1 & -1 \\end{pmatrix} \\xrightarrow{\\substack{r_2 + 2r_1 \\\\ r_3 - 5r_1}} \\begin{pmatrix} 1 & 3 & 1 \\\\ 0 & 8 & 3 \\\\ 0 & -16 & -6 \\end{pmatrix} \\xrightarrow{\\substack{r_3 + 2r_2 \\\\ \\frac{1}{8}r_2}} \\begin{pmatrix} 1 & 3 & 1 \\\\ 0 & 1 & \\frac{3}{8} \\\\ 0 & 0 & 0 \\end{pmatrix} \\xrightarrow{r_1 - 3r_2} \\begin{pmatrix} 1 & 0 & -\\frac{1}{8} \\\\ 0 & 1 & \\frac{3}{8} \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n主元位于第 $1$、$2$ 列，故向量组的一个极大线性无关组为：**$\\alpha_1,\\ \\alpha_2$**。",
+      "explanation": "**技巧**：$r_3 = -2r_2$ 直接消去第 $3$ 行，说明秩为 $2$；主元列对应的原向量 $\\alpha_1, \\alpha_2$ 构成极大无关组。"
+    },
+    {
+      "uid": "S07-12",
+      "type": "calc",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "极大无关组与线性表示",
+      "source": "专项七 · 计算原题6",
+      "stem": "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ -2 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 2 \\\\ -1 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}$，求向量组极大线性无关组并将其余向量用极大向量组线性表示。",
+      "answer": "**解：**\n由上题（S07-11）所得的行最简形矩阵：\n$$A = (\\alpha_1, \\alpha_2, \\alpha_3) \\longrightarrow \\begin{pmatrix} 1 & 0 & -\\frac{1}{8} \\\\ 0 & 1 & \\frac{3}{8} \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n故一个极大线性无关组为：**$\\alpha_1,\\ \\alpha_2$**；其余向量 $\\alpha_3$ 由该极大无关组线性表示为：\n$$\\alpha_3 = -\\frac{1}{8}\\alpha_1 + \\frac{3}{8}\\alpha_2$$",
+      "explanation": "**验算**：$-\\frac{1}{8}(1, -2, 5)^T + \\frac{3}{8}(3, 2, -1)^T = \\left(\\frac{-1+9}{8},\\ \\frac{2+6}{8},\\ \\frac{-5-3}{8}\\right)^T = (1, 1, -1)^T = \\alpha_3$，完全正确！"
+    },
+    {
+      "uid": "S07-13",
+      "type": "calc",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "求向量组的秩",
+      "source": "专项七 · 计算原题7",
+      "stem": "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ -2 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 2 \\\\ -1 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} 1 \\\\ 1 \\\\ -1 \\end{pmatrix}$，求向量组的秩。",
+      "answer": "**解：**\n由行变换结果（参见 S07-11）：\n$$A = \\begin{pmatrix} 1 & 3 & 1 \\\\ -2 & 2 & 1 \\\\ 5 & -1 & -1 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 3 & 1 \\\\ 0 & 8 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n行阶梯形有 $2$ 个非零行，因此该向量组的秩为 **$2$**。",
+      "explanation": "向量组的秩即极大线性无关组所含向量的个数，故与上两题一致为 $2$。"
+    },
+    {
+      "uid": "S07-14",
+      "type": "calc",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "求向量组的秩",
+      "source": "专项七 · 计算原题8",
+      "stem": "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ -2 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 2 \\\\ -1 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} 3 \\\\ 10 \\\\ -17 \\end{pmatrix}$，求向量组的秩。",
+      "answer": "**解：**\n将向量按列排成矩阵并施以初等行变换：\n$$A = \\begin{pmatrix} 1 & 3 & 3 \\\\ -2 & 2 & 10 \\\\ 5 & -1 & -17 \\end{pmatrix} \\xrightarrow{\\substack{r_2 + 2r_1 \\\\ r_3 - 5r_1}} \\begin{pmatrix} 1 & 3 & 3 \\\\ 0 & 8 & 16 \\\\ 0 & -16 & -32 \\end{pmatrix} \\xrightarrow{\\substack{r_3 + 2r_2 \\\\ \\frac{1}{8}r_2}} \\begin{pmatrix} 1 & 3 & 3 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n行阶梯形中非零行有 $2$ 行，故向量组的秩为 **$2$**。",
+      "explanation": "继续做 $r_1 - 3r_2$ 可得行最简形 $\\begin{pmatrix} 1 & 0 & -3 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$，还能看出 $\\alpha_3 = -3\\alpha_1 + 2\\alpha_2$。"
+    },
+    {
+      "uid": "S07-15",
+      "type": "calc",
+      "chapter": 7,
+      "chapterName": "七、向量组的秩与向量空间",
+      "tag": "求极大线性无关组",
+      "source": "专项七 · 计算原题9",
+      "stem": "设向量组 $\\alpha_1 = \\begin{pmatrix} 1 \\\\ -2 \\\\ 5 \\end{pmatrix},\\ \\alpha_2 = \\begin{pmatrix} 3 \\\\ 2 \\\\ -1 \\end{pmatrix},\\ \\alpha_3 = \\begin{pmatrix} 3 \\\\ 10 \\\\ -17 \\end{pmatrix}$，求向量组极大线性无关组。",
+      "answer": "**解：**\n由上题（S07-14）继续化为行最简形：\n$$A = (\\alpha_1, \\alpha_2, \\alpha_3) \\longrightarrow \\begin{pmatrix} 1 & 3 & 3 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix} \\xrightarrow{r_1 - 3r_2} \\begin{pmatrix} 1 & 0 & -3 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n主元在第 $1$、$2$ 列，故该向量组的一个极大线性无关组为：**$\\alpha_1,\\ \\alpha_2$**（且 $\\alpha_3 = -3\\alpha_1 + 2\\alpha_2$）。",
+      "explanation": "**验算**：$-3(1,-2,5)^T + 2(3,2,-1)^T = (-3+6,\\ 6+4,\\ -15-2)^T = (3,10,-17)^T = \\alpha_3$。"
+    },
+    {
+      "uid": "S08-01",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "向量正交求参数",
+      "source": "专项八 · 单选原题1",
+      "stem": "若向量 $a = \\begin{pmatrix} 1 \\\\ 2 \\\\ 2 \\end{pmatrix}$ 与向量 $b = \\begin{pmatrix} 0 \\\\ 4 \\\\ x \\end{pmatrix}$ 正交，则 $x$ 的值为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-2$"
+        },
+        {
+          "key": "B",
+          "text": "$2$"
+        },
+        {
+          "key": "C",
+          "text": "$-4$"
+        },
+        {
+          "key": "D",
+          "text": "$4$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "两向量正交的充要条件是它们的内积为零：\n$$a \\cdot b = 1\\times 0 + 2\\times 4 + 2\\times x = 8 + 2x = 0 \\implies x = -4$$\n选 **C**。"
+    },
+    {
+      "uid": "S08-02",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "向量的长度（模）",
+      "source": "专项八 · 单选原题2",
+      "stem": "向量 $x = \\begin{pmatrix} 3 \\\\ -2 \\\\ 4 \\end{pmatrix}$ 的长度为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$9$"
+        },
+        {
+          "key": "B",
+          "text": "$4$"
+        },
+        {
+          "key": "C",
+          "text": "$5$"
+        },
+        {
+          "key": "D",
+          "text": "$\\sqrt{29}$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "按向量长度（欧氏范数）公式：\n$$\\|x\\| = \\sqrt{3^2 + (-2)^2 + 4^2} = \\sqrt{9 + 4 + 16} = \\sqrt{29}$$\n选 **D**。"
+    },
+    {
+      "uid": "S08-03",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "向量内积方程",
+      "source": "专项八 · 单选原题3",
+      "stem": "若向量 $x = \\begin{pmatrix} 2 \\\\ 3 \\\\ -2 \\end{pmatrix},\\ y = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}$ 分别与向量 $z = \\begin{pmatrix} 1 \\\\ a \\\\ b \\end{pmatrix}$ 的内积为 $-5,\\ 1$，则 $a$ 的值为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-1$"
+        },
+        {
+          "key": "B",
+          "text": "$1$"
+        },
+        {
+          "key": "C",
+          "text": "$-2$"
+        },
+        {
+          "key": "D",
+          "text": "$2$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "按内积定义列方程组：\n$$\\begin{cases} 2 + 3a - 2b = -5 \\\\ 1 + 2a + b = 1 \\end{cases} \\implies \\begin{cases} 3a - 2b = -7 \\\\ 2a + b = 0 \\end{cases}$$\n由第二式得 $b = -2a$，代入第一式：$3a - 2(-2a) = 7a = -7 \\Rightarrow a = -1$（且 $b = 2$）。\n验算：$x\\cdot z = 2 - 3 - 4 = -5$，$y\\cdot z = 1 - 2 + 2 = 1$。选 **A**。"
+    },
+    {
+      "uid": "S08-04",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "两两正交向量判定",
+      "source": "专项八 · 单选原题4",
+      "stem": "已知 $3$ 维向量空间中两个向量 $x = \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix},\\ y = \\begin{pmatrix} 1 \\\\ -2 \\\\ 1 \\end{pmatrix}$ 正交，下列向量与二者两两正交的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(-1, 0, 1)^T$"
+        },
+        {
+          "key": "B",
+          "text": "$(-1, 1, 1)^T$"
+        },
+        {
+          "key": "C",
+          "text": "$(0, -1, 1)^T$"
+        },
+        {
+          "key": "D",
+          "text": "$(-1, 1, 0)^T$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "逐一检验与 $x=(1,1,1)^T$ 和 $y=(1,-2,1)^T$ 的内积是否同时为 $0$：\n- A. $(-1,0,1)^T$：$x\\cdot v = -1+0+1 = 0$，$y\\cdot v = -1+0+1 = 0$（**均正交**）；\n- B. $(-1,1,1)^T$：$x\\cdot v = 1 \\ne 0$；\n- C. $(0,-1,1)^T$：$y\\cdot v = 3 \\ne 0$；\n- D. $(-1,1,0)^T$：$y\\cdot v = -3 \\ne 0$。\n故选 **A**。"
+    },
+    {
+      "uid": "S08-05",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "正交分解（投影系数）",
+      "source": "专项八 · 单选原题5",
+      "stem": "设 $a = \\begin{pmatrix} 1 \\\\ 0 \\\\ -2 \\end{pmatrix},\\ b = \\begin{pmatrix} -4 \\\\ 2 \\\\ 3 \\end{pmatrix}$，$c$ 与 $a$ 正交，且 $b = \\lambda a + c$，则 $\\lambda$ 为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2$"
+        },
+        {
+          "key": "B",
+          "text": "$-2$"
+        },
+        {
+          "key": "C",
+          "text": "$1$"
+        },
+        {
+          "key": "D",
+          "text": "$-1$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "在 $b = \\lambda a + c$ 两边同时与 $a$ 做内积，并利用 $a \\cdot c = 0$：\n$$a \\cdot b = \\lambda (a \\cdot a) \\implies \\lambda = \\frac{a \\cdot b}{a \\cdot a} = \\frac{1(-4) + 0(2) + (-2)(3)}{1^2 + 0^2 + (-2)^2} = \\frac{-10}{5} = -2$$\n选 **B**。"
+    },
+    {
+      "uid": "S08-06",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "向量平行与正交判定",
+      "source": "专项八 · 单选原题6",
+      "stem": "两个向量 $a = \\begin{pmatrix} 3 \\\\ -2 \\\\ 4 \\end{pmatrix},\\ b = \\begin{pmatrix} -9 \\\\ 6 \\\\ -12 \\end{pmatrix}$ 的关系是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "正交"
+        },
+        {
+          "key": "B",
+          "text": "平行"
+        },
+        {
+          "key": "C",
+          "text": "相等"
+        },
+        {
+          "key": "D",
+          "text": "既不正交也不平行"
+        }
+      ],
+      "answer": "B",
+      "explanation": "观察各分量：$b = (-9, 6, -12)^T = -3(3, -2, 4)^T = -3a$。\n由于 $b$ 是 $a$ 的非零实数倍（且 $b \\ne a$），故两向量**平行**（共线），且反向。选 **B**。"
+    },
+    {
+      "uid": "S08-07",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "向量夹角余弦",
+      "source": "专项八 · 单选原题7",
+      "stem": "若向量 $a = \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}$ 与向量 $b = \\begin{pmatrix} 3 \\\\ 2 \\\\ 1 \\end{pmatrix}$ 的夹角余弦值为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\dfrac{5}{7}$"
+        },
+        {
+          "key": "B",
+          "text": "$1$"
+        },
+        {
+          "key": "C",
+          "text": "$\\dfrac{8}{7}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\dfrac{9}{7}$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "先算内积与模长：\n$$a \\cdot b = 1\\times 3 + 2\\times 2 + 3\\times 1 = 10, \\qquad \\|a\\| = \\|b\\| = \\sqrt{1^2 + 2^2 + 3^2} = \\sqrt{14}$$\n套用夹角余弦公式：\n$$\\cos\\theta = \\frac{a \\cdot b}{\\|a\\|\\,\\|b\\|} = \\frac{10}{\\sqrt{14}\\cdot\\sqrt{14}} = \\frac{10}{14} = \\frac{5}{7}$$\n（小技巧：余弦值必在 $[-1, 1]$ 之间，C、D 大于 $1$ 可直接排除！）选 **A**。"
+    },
+    {
+      "uid": "S08-08",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "向量长度记号",
+      "source": "专项八 · 单选原题8",
+      "stem": "对于任何向量 $w$，下列代表向量长度的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$w \\cdot w$"
+        },
+        {
+          "key": "B",
+          "text": "$w^2$"
+        },
+        {
+          "key": "C",
+          "text": "$\\sqrt{w}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\|w\\|$"
+        }
+      ],
+      "answer": "D",
+      "explanation": "向量 $w$ 的长度（欧氏范数）标准记号为 **$\\|w\\| = \\sqrt{w \\cdot w}$**。A 项是长度的平方 $\\|w\\|^2$，B、C 不是规范向量长度记号。选 **D**。"
+    },
+    {
+      "uid": "S08-09",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "正交矩阵定义",
+      "source": "专项八 · 正交矩阵原题1",
+      "stem": "如果一个矩阵 $A$ 是正交矩阵，那么以下结论正确的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A^T A = 2E$"
+        },
+        {
+          "key": "B",
+          "text": "$A^T A = E$"
+        },
+        {
+          "key": "C",
+          "text": "$A^T A = 0$"
+        },
+        {
+          "key": "D",
+          "text": "$A^{-1} = A + A^T$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "实方阵 $A$ 为**正交矩阵**的定义正是 $A^T A = E$（等价于 $A A^T = E$ 或 $A^{-1} = A^T$）。选 **B**。"
+    },
+    {
+      "uid": "S08-10",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "正交矩阵的逆",
+      "source": "专项八 · 正交矩阵原题2",
+      "stem": "如果矩阵 $A$ 是正交矩阵，那么下列关系成立的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A^{-1} = A^T$"
+        },
+        {
+          "key": "B",
+          "text": "$A^{-1} = -A$"
+        },
+        {
+          "key": "C",
+          "text": "$A^{-1} = 2A$"
+        },
+        {
+          "key": "D",
+          "text": "$A^{-1} = A + A^T$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "由定义 $A^T A = E$ 及逆矩阵唯一性，直接得到 $A^{-1} = A^T$。选 **A**。"
+    },
+    {
+      "uid": "S08-11",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "正交矩阵的行列式",
+      "source": "专项八 · 正交矩阵原题3",
+      "stem": "如果一个矩阵是正交矩阵，那么它的行列式等于（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$0$"
+        },
+        {
+          "key": "B",
+          "text": "$1$"
+        },
+        {
+          "key": "C",
+          "text": "$-1$ 或 $1$"
+        },
+        {
+          "key": "D",
+          "text": "$2$"
+        }
+      ],
+      "answer": "C",
+      "explanation": "对 $A^T A = E$ 两边取行列式：$|A^T|\\,|A| = |E| \\implies |A|^2 = 1 \\implies |A| = \\pm 1$（即 $-1$ 或 $1$）。选 **C**。"
+    },
+    {
+      "uid": "S08-12",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "正交矩阵行列向量性质",
+      "source": "专项八 · 正交矩阵原题4",
+      "stem": "正交矩阵的行向量和列向量具有的性质是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "行（列）向量两两正交"
+        },
+        {
+          "key": "B",
+          "text": "行向量和列向量线性相关"
+        },
+        {
+          "key": "C",
+          "text": "行向量的模是 $0$"
+        },
+        {
+          "key": "D",
+          "text": "列向量的模是 $0$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "正交矩阵 $A$ 的充要条件是：它的列（行）向量组构成**标准正交基**，即每个向量长度为 $1$（单位向量），且任意两个不同向量**两两正交**。故 A 正确，B、C、D 均错。"
+    },
+    {
+      "uid": "S08-13",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "正交矩阵识别",
+      "source": "专项八 · 正交矩阵原题5",
+      "stem": "以下矩阵是正交矩阵的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\begin{pmatrix} 1 & 0 \\\\ 1 & -1 \\end{pmatrix}$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "逐一验证 $A^T A = E$：\n- A. 行列式为 $0$，不可逆，非正交；\n- B. $\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = E$，**是正交矩阵**（平面逆时针旋转 $90^\\circ$ 矩阵）；\n- C. 列向量长度为 $2 \\ne 1$，非正交；\n- D. 第一列向量长度为 $\\sqrt{2} \\ne 1$，非正交。\n故选 **B**。"
+    },
+    {
+      "uid": "S08-14",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "正交矩阵等价式",
+      "source": "专项八 · 正交矩阵原题7",
+      "stem": "对于一个 $n\\times n$ 的正交矩阵 $Q$，下列等式成立的是（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$Q^{-1} = -Q$"
+        },
+        {
+          "key": "B",
+          "text": "$Q^{-1} = Q^T$"
+        },
+        {
+          "key": "C",
+          "text": "$Q^2 = E$"
+        },
+        {
+          "key": "D",
+          "text": "$E = Q + Q^T$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "由正交矩阵定义 $Q^T Q = Q Q^T = E$，必有 $Q^{-1} = Q^T$。选 **B**（反例排除 C：$Q = \\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ 满足 $Q^2 = -E \\ne E$）。"
+    },
+    {
+      "uid": "S08-15",
+      "type": "single",
+      "chapter": 8,
+      "chapterName": "八、内积、正交性与正交矩阵",
+      "tag": "正交矩阵性质",
+      "source": "专项八 · 正交矩阵原题8",
+      "stem": "如果 $A$ 是一个正交矩阵，则 $AA^T$ 等于（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$A^{-1}$"
+        },
+        {
+          "key": "B",
+          "text": "$E$"
+        },
+        {
+          "key": "C",
+          "text": "$0$"
+        },
+        {
+          "key": "D",
+          "text": "$A$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "正交矩阵满足 $A^T = A^{-1}$，因此 $AA^T = AA^{-1} = E$（单位矩阵）。选 **B**。"
+    },
+    {
+      "uid": "S09-01",
+      "type": "single",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "逆矩阵的特征值",
+      "source": "专项九 · 单选原题1",
+      "stem": "设 $A$ 为三阶方阵，其特征值分别为 $1, 2, 3$，则 $A^{-1}$ 的特征值为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1,\\ 2,\\ 3$"
+        },
+        {
+          "key": "B",
+          "text": "$1,\\ \\dfrac{1}{2},\\ \\dfrac{1}{3}$"
+        },
+        {
+          "key": "C",
+          "text": "$1,\\ 2,\\ \\dfrac{1}{3}$"
+        },
+        {
+          "key": "D",
+          "text": "$1,\\ \\dfrac{1}{2},\\ 3$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "若 $\\lambda$ 是可逆方阵 $A$ 的特征值（对应非零特征向量 $\\xi$），即 $A\\xi = \\lambda\\xi$，两边左乘 $\\frac{1}{\\lambda}A^{-1}$ 得 $A^{-1}\\xi = \\frac{1}{\\lambda}\\xi$。\n故 **$A^{-1}$ 的特征值为 $\\dfrac{1}{\\lambda}$**：$1,\\ \\dfrac{1}{2},\\ \\dfrac{1}{3}$。选 **B**。"
+    },
+    {
+      "uid": "S09-02",
+      "type": "single",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "逆矩阵的特征值",
+      "source": "专项九 · 单选原题2",
+      "stem": "设 $A$ 为三阶方阵，其特征值分别为 $2, 4, 6$，则 $A^{-1}$ 的特征值为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2,\\ 4,\\ 6$"
+        },
+        {
+          "key": "B",
+          "text": "$\\dfrac{1}{2},\\ \\dfrac{1}{4},\\ \\dfrac{1}{6}$"
+        },
+        {
+          "key": "C",
+          "text": "$2,\\ 4,\\ \\dfrac{1}{6}$"
+        },
+        {
+          "key": "D",
+          "text": "$2,\\ \\dfrac{1}{4},\\ 6$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "由于 $2, 4, 6$ 均不为 $0$，故 $A$ 可逆，其逆矩阵 $A^{-1}$ 的特征值为原特征值的倒数：$\\dfrac{1}{2},\\ \\dfrac{1}{4},\\ \\dfrac{1}{6}$。选 **B**。"
+    },
+    {
+      "uid": "S09-03",
+      "type": "single",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "逆矩阵的特征值",
+      "source": "专项九 · 单选原题3",
+      "stem": "设 $A$ 为三阶方阵，其特征值分别为 $1, 3, 5$，则 $A^{-1}$ 的特征值为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1,\\ 3,\\ 5$"
+        },
+        {
+          "key": "B",
+          "text": "$1,\\ \\dfrac{1}{3},\\ \\dfrac{1}{5}$"
+        },
+        {
+          "key": "C",
+          "text": "$1,\\ 3,\\ \\dfrac{1}{5}$"
+        },
+        {
+          "key": "D",
+          "text": "$1,\\ \\dfrac{1}{3},\\ 5$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "由可逆矩阵特征值性质：$A^{-1}$ 的特征值为 $1,\\ \\dfrac{1}{3},\\ \\dfrac{1}{5}$。选 **B**。"
+    },
+    {
+      "uid": "S09-04",
+      "type": "single",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "逆矩阵的特征值",
+      "source": "专项九 · 单选原题4",
+      "stem": "设 $A$ 为三阶方阵，其特征值分别为 $1, 3, 6$，则 $A^{-1}$ 的特征值为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1,\\ 3,\\ 6$"
+        },
+        {
+          "key": "B",
+          "text": "$1,\\ \\dfrac{1}{3},\\ \\dfrac{1}{6}$"
+        },
+        {
+          "key": "C",
+          "text": "$1,\\ 3,\\ \\dfrac{1}{6}$"
+        },
+        {
+          "key": "D",
+          "text": "$1,\\ \\dfrac{1}{3},\\ 6$"
+        }
+      ],
+      "answer": "B",
+      "explanation": "同理，$A^{-1}$ 的特征值为原特征值的倒数：$1,\\ \\dfrac{1}{3},\\ \\dfrac{1}{6}$。选 **B**。"
+    },
+    {
+      "uid": "S09-05",
+      "type": "single",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "二阶方阵的特征值",
+      "source": "专项九 · 单选原题6",
+      "stem": "设矩阵 $A = \\begin{pmatrix} 3 & -1 \\\\ -1 & 3 \\end{pmatrix}$，则 $A$ 的特征值为（　）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$2,\\ 4$"
+        },
+        {
+          "key": "B",
+          "text": "$-2,\\ -4$"
+        },
+        {
+          "key": "C",
+          "text": "$0,\\ 4$"
+        },
+        {
+          "key": "D",
+          "text": "$-2,\\ 2$"
+        }
+      ],
+      "answer": "A",
+      "explanation": "求解特征方程 $|\\lambda E - A| = 0$：\n$$|\\lambda E - A| = \\begin{vmatrix} \\lambda - 3 & 1 \\\\ 1 & \\lambda - 3 \\end{vmatrix} = (\\lambda - 3)^2 - 1 = (\\lambda - 2)(\\lambda - 4) = 0$$\n得特征值 $\\lambda_1 = 2,\\ \\lambda_2 = 4$。\n**秒杀验算**：迹 $\\lambda_1 + \\lambda_2 = 3 + 3 = 6$，行列式 $\\lambda_1\\lambda_2 = 9 - 1 = 8$，只有 $2, 4$ 同时满足！选 **A**。"
+    },
+    {
+      "uid": "S09-06",
+      "type": "judge",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "矩阵幂的特征值",
+      "source": "专项九 · 判断原题1",
+      "stem": "若 $\\lambda$ 是方阵 $A$ 的特征值，则 $\\lambda^2$ 是 $A^2$ 的特征值。",
+      "answer": true,
+      "explanation": "**正确**。设 $\\xi \\ne 0$ 满足 $A\\xi = \\lambda\\xi$，两边左乘 $A$ 得 $A^2\\xi = A(\\lambda\\xi) = \\lambda(A\\xi) = \\lambda^2\\xi$。因 $\\xi \\ne 0$，故 $\\lambda^2$ 是 $A^2$ 的特征值。"
+    },
+    {
+      "uid": "S09-07",
+      "type": "judge",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "特征向量定义辨析",
+      "source": "专项九 · 判断原题2",
+      "stem": "若 $A$ 为方阵，$\\alpha$ 为一列向量，且 $A\\alpha = \\lambda\\alpha\\ (\\lambda \\in \\mathbb{R})$，则 $\\alpha$ 是 $A$ 的一个特征向量。",
+      "answer": false,
+      "explanation": "**错误**。特征向量的定义严格要求 $\\alpha$ 必须是**非零列向量**（$\\alpha \\ne 0$）。当 $\\alpha = 0$ 时，$A0 = \\lambda 0$ 对任意 $\\lambda \\in \\mathbb{R}$ 恒成立，但零向量不是任何方阵的特征向量。"
+    },
+    {
+      "uid": "S09-08",
+      "type": "judge",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "矩阵可对角化充分条件",
+      "source": "专项九 · 判断原题3",
+      "stem": "$m$ 阶矩阵 $A$ 有 $m$ 个互不相等的特征值，则矩阵 $A$ 一定与对角阵相似。",
+      "answer": true,
+      "explanation": "**正确**。不同特征值对应的特征向量线性无关。$m$ 个互不相同的特征值对应 $m$ 个线性无关的特征向量，恰好可拼成可逆矩阵 $P$ 使 $P^{-1}AP = \\operatorname{diag}(\\lambda_1,\\ldots,\\lambda_m)$，故 $A$ 一定可对角化。"
+    },
+    {
+      "uid": "S09-09",
+      "type": "judge",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "相似矩阵的秩",
+      "source": "专项九 · 判断原题4",
+      "stem": "若方阵 $A$ 与 $B$ 相似，即存在可逆矩阵 $P$ 使得 $P^{-1}AP = B$，则 $R(A) = R(B)$。",
+      "answer": true,
+      "explanation": "**正确**。左乘和右乘可逆矩阵不改变矩阵的秩，因此 $R(B) = R(P^{-1}AP) = R(A)$。（记忆：相似矩阵“同秩、同迹、同行列式、同特征多项式、同特征值”。）"
+    },
+    {
+      "uid": "S09-10",
+      "type": "calc",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "三阶方阵特征值与特征向量",
+      "source": "专项九 · 计算原题1",
+      "stem": "求矩阵 $A = \\begin{pmatrix} 2 & 1 & -1 \\\\ 0 & 3 & 0 \\\\ -1 & 1 & 2 \\end{pmatrix}$ 的特征值与特征向量。",
+      "answer": "**解：**\n1. **求特征值**：按第 $2$ 行展开特征多项式：\n$$|\\lambda E - A| = \\begin{vmatrix} \\lambda - 2 & -1 & 1 \\\\ 0 & \\lambda - 3 & 0 \\\\ 1 & -1 & \\lambda - 2 \\end{vmatrix} = (\\lambda - 3)\\big[(\\lambda - 2)^2 - 1\\big] = (\\lambda - 3)^2(\\lambda - 1) = 0$$\n故特征值为 $\\lambda_1 = 1,\\ \\lambda_2 = \\lambda_3 = 3$。（核对：迹 $=1+3+3=7$，行列式 $=1\\times 3\\times 3=9$。）\n2. **求特征向量**：\n- 当 $\\lambda_1 = 1$ 时，解 $(E - A)x = 0$：\n$$E - A = \\begin{pmatrix} -1 & -1 & 1 \\\\ 0 & -2 & 0 \\\\ 1 & -1 & -1 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n得基础解系 $\\xi_1 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$。故属于 $\\lambda_1 = 1$ 的全部特征向量为 $k_1\\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}\\ (k_1 \\ne 0)$。\n- 当 $\\lambda_2 = \\lambda_3 = 3$ 时，解 $(3E - A)x = 0$：\n$$3E - A = \\begin{pmatrix} 1 & -1 & 1 \\\\ 0 & 0 & 0 \\\\ 1 & -1 & 1 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & -1 & 1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n同解方程 $x_1 = x_2 - x_3$，取自由变量 $(x_2, x_3) = (1, 0)$ 与 $(0, 1)$ 得两个线性无关的基础解系：\n$$\\xi_2 = \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix}, \\qquad \\xi_3 = \\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix}$$\n故属于 $\\lambda_2 = \\lambda_3 = 3$ 的全部特征向量为 $k_2\\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix} + k_3\\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix}$（$k_2, k_3$ 不全为零）。",
+      "explanation": "**技巧**：遇到某一行只有一个非零元素的矩阵（如本题第 $2$ 行只有 $a_{22}=3$），求 $|\\lambda E - A|$ 应首选按该行展开，能直接分离出一个一次因式。\n**易错点**：写“全部特征向量”时必须注明系数**非零**（重特征值情况注明“不全为零”）。"
+    },
+    {
+      "uid": "S09-11",
+      "type": "calc",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "实对称三阶方阵特征值与特征向量",
+      "source": "专项九 · 计算原题2",
+      "stem": "求矩阵 $A = \\begin{pmatrix} 3 & 2 & 4 \\\\ 2 & 0 & 2 \\\\ 4 & 2 & 3 \\end{pmatrix}$ 的特征值与特征向量。",
+      "answer": "**解：**\n1. **求特征值**：\n$$|\\lambda E - A| = \\begin{vmatrix} \\lambda - 3 & -2 & -4 \\\\ -2 & \\lambda & -2 \\\\ -4 & -2 & \\lambda - 3 \\end{vmatrix} \\xrightarrow{r_1 - r_3} \\begin{vmatrix} \\lambda + 1 & 0 & -(\\lambda + 1) \\\\ -2 & \\lambda & -2 \\\\ -4 & -2 & \\lambda - 3 \\end{vmatrix}$$\n提出 $(\\lambda + 1)$ 后做 $c_3 + c_1$：\n$$= (\\lambda + 1)\\begin{vmatrix} 1 & 0 & 0 \\\\ -2 & \\lambda & -4 \\\\ -4 & -2 & \\lambda - 7 \\end{vmatrix} = (\\lambda + 1)\\big[\\lambda(\\lambda - 7) - 8\\big] = (\\lambda + 1)(\\lambda^2 - 7\\lambda - 8) = (\\lambda + 1)^2(\\lambda - 8) = 0$$\n故特征值为 $\\lambda_1 = \\lambda_2 = -1,\\ \\lambda_3 = 8$。（核对：迹 $=-1-1+8=6$。）\n2. **求特征向量**：\n- 当 $\\lambda_1 = \\lambda_2 = -1$ 时：\n$$-E - A = \\begin{pmatrix} -4 & -2 & -4 \\\\ -2 & -1 & -2 \\\\ -4 & -2 & -4 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & \\frac{1}{2} & 1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n即 $x_1 = -\\frac{1}{2}x_2 - x_3$，取 $(x_2, x_3) = (2, 0)$ 与 $(0, 1)$ 得基础解系：\n$$\\xi_1 = \\begin{pmatrix} -1 \\\\ 2 \\\\ 0 \\end{pmatrix}, \\qquad \\xi_2 = \\begin{pmatrix} -1 \\\\ 0 \\\\ 1 \\end{pmatrix}$$\n全部特征向量为 $k_1\\xi_1 + k_2\\xi_2$（$k_1, k_2$ 不全为零）。\n- 当 $\\lambda_3 = 8$ 时：\n$$8E - A = \\begin{pmatrix} 5 & -2 & -4 \\\\ -2 & 8 & -2 \\\\ -4 & -2 & 5 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & -\\frac{1}{2} \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n取 $x_3 = 2$ 得基础解系 $\\xi_3 = \\begin{pmatrix} 2 \\\\ 1 \\\\ 2 \\end{pmatrix}$。全部特征向量为 $k_3\\begin{pmatrix} 2 \\\\ 1 \\\\ 2 \\end{pmatrix}\\ (k_3 \\ne 0)$。",
+      "explanation": "**技巧**：$A$ 是实对称矩阵，不同特征值对应的特征向量**必然正交**！快速验算：$\\xi_1\\cdot\\xi_3 = -2+2+0 = 0$，$\\xi_2\\cdot\\xi_3 = -2+0+2 = 0$，验证无误！（若要正交对角化，只需再对 $\\xi_1, \\xi_2$ 做施密特正交化与单位化。）"
+    },
+    {
+      "uid": "S09-12",
+      "type": "calc",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "三阶方阵特征值与特征向量",
+      "source": "专项九 · 计算原题3",
+      "stem": "求矩阵 $A = \\begin{pmatrix} -2 & 1 & 1 \\\\ 0 & 2 & 0 \\\\ -4 & 1 & 3 \\end{pmatrix}$ 的特征值与特征向量。",
+      "answer": "**解：**\n1. **求特征值**：按第 $2$ 行展开：\n$$|\\lambda E - A| = \\begin{vmatrix} \\lambda + 2 & -1 & -1 \\\\ 0 & \\lambda - 2 & 0 \\\\ 4 & -1 & \\lambda - 3 \\end{vmatrix} = (\\lambda - 2)\\big[(\\lambda + 2)(\\lambda - 3) + 4\\big] = (\\lambda - 2)(\\lambda^2 - \\lambda - 2) = (\\lambda - 2)^2(\\lambda + 1) = 0$$\n故特征值为 $\\lambda_1 = -1,\\ \\lambda_2 = \\lambda_3 = 2$。（核对：迹 $=-1+2+2=3$，行列式 $=-4$。）\n2. **求特征向量**：\n- 当 $\\lambda_1 = -1$ 时：\n$$-E - A = \\begin{pmatrix} 1 & -1 & -1 \\\\ 0 & -3 & 0 \\\\ 4 & -1 & -4 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n基础解系为 $\\xi_1 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$，全部特征向量为 $k_1\\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}\\ (k_1 \\ne 0)$。\n- 当 $\\lambda_2 = \\lambda_3 = 2$ 时：\n$$2E - A = \\begin{pmatrix} 4 & -1 & -1 \\\\ 0 & 0 & 0 \\\\ 4 & -1 & -1 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & -\\frac{1}{4} & -\\frac{1}{4} \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n即 $4x_1 = x_2 + x_3$，取 $(x_2, x_3) = (4, 0)$ 与 $(0, 4)$ 得基础解系：\n$$\\xi_2 = \\begin{pmatrix} 1 \\\\ 4 \\\\ 0 \\end{pmatrix}, \\qquad \\xi_3 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 4 \\end{pmatrix}$$\n全部特征向量为 $k_2\\xi_2 + k_3\\xi_3$（$k_2, k_3$ 不全为零）。",
+      "explanation": "**验算**：$A\\xi_1 = (-2+1, 0, -4+3)^T = (-1, 0, -1)^T = -\\xi_1$；$A\\xi_2 = (-2+4, 8, -4+4)^T = (2, 8, 0)^T = 2\\xi_2$；$A\\xi_3 = (-2+4, 0, -4+12)^T = (2, 0, 8)^T = 2\\xi_3$。全部精确成立！"
+    },
+    {
+      "uid": "S09-13",
+      "type": "calc",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "三阶方阵特征值与特征向量",
+      "source": "专项九 · 计算原题4",
+      "stem": "求矩阵 $A = \\begin{pmatrix} 4 & -1 & 6 \\\\ 2 & 1 & 6 \\\\ 2 & -1 & 8 \\end{pmatrix}$ 的特征值与特征向量。",
+      "answer": "**解：**\n1. **求特征值**：\n$$|\\lambda E - A| = \\begin{vmatrix} \\lambda - 4 & 1 & -6 \\\\ -2 & \\lambda - 1 & -6 \\\\ -2 & 1 & \\lambda - 8 \\end{vmatrix} \\xrightarrow{r_1 - r_3} \\begin{vmatrix} \\lambda - 2 & 0 & 2 - \\lambda \\\\ -2 & \\lambda - 1 & -6 \\\\ -2 & 1 & \\lambda - 8 \\end{vmatrix}$$\n提出 $(\\lambda - 2)$ 后做 $c_3 + c_1$：\n$$= (\\lambda - 2)\\begin{vmatrix} 1 & 0 & 0 \\\\ -2 & \\lambda - 1 & -8 \\\\ -2 & 1 & \\lambda - 10 \\end{vmatrix} = (\\lambda - 2)\\big[(\\lambda - 1)(\\lambda - 10) + 8\\big] = (\\lambda - 2)(\\lambda^2 - 11\\lambda + 18) = (\\lambda - 2)^2(\\lambda - 9) = 0$$\n故特征值为 $\\lambda_1 = \\lambda_2 = 2,\\ \\lambda_3 = 9$。（核对：迹 $=2+2+9=13$，行列式 $=36$。）\n2. **求特征向量**：\n- 当 $\\lambda_1 = \\lambda_2 = 2$ 时：\n$$2E - A = \\begin{pmatrix} -2 & 1 & -6 \\\\ -2 & 1 & -6 \\\\ -2 & 1 & -6 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & -\\frac{1}{2} & 3 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n即 $x_1 = \\frac{1}{2}x_2 - 3x_3$，取 $(x_2, x_3) = (2, 0)$ 与 $(0, 1)$ 得基础解系：\n$$\\xi_1 = \\begin{pmatrix} 1 \\\\ 2 \\\\ 0 \\end{pmatrix}, \\qquad \\xi_2 = \\begin{pmatrix} -3 \\\\ 0 \\\\ 1 \\end{pmatrix}$$\n全部特征向量为 $k_1\\xi_1 + k_2\\xi_2$（$k_1, k_2$ 不全为零）。\n- 当 $\\lambda_3 = 9$ 时：\n$$9E - A = \\begin{pmatrix} 5 & 1 & -6 \\\\ -2 & 8 & -6 \\\\ -2 & 1 & 1 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n得基础解系 $\\xi_3 = \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$，全部特征向量为 $k_3\\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}\\ (k_3 \\ne 0)$。",
+      "explanation": "**技巧**：看到每行元素之和都等于 $9$（$4-1+6=9,\\ 2+1+6=9,\\ 2-1+8=9$），立刻可知 **$\\lambda = 9$ 是特征值，且 $(1,1,1)^T$ 是其对应特征向量**！再利用 $r_1 - r_3$ 提公因式 $(\\lambda - 2)$ 即可迅速分解。"
+    },
+    {
+      "uid": "S09-14",
+      "type": "calc",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "三阶方阵特征值与特征向量",
+      "source": "专项九 · 计算原题5",
+      "stem": "求矩阵 $A = \\begin{pmatrix} 0 & 0 & 1 \\\\ 1 & 1 & -1 \\\\ 1 & 0 & 0 \\end{pmatrix}$ 的特征值与特征向量。",
+      "answer": "**解：**\n1. **求特征值**：按第 $2$ 列展开：\n$$|\\lambda E - A| = \\begin{vmatrix} \\lambda & 0 & -1 \\\\ -1 & \\lambda - 1 & 1 \\\\ -1 & 0 & \\lambda \\end{vmatrix} = (\\lambda - 1)(\\lambda^2 - 1) = (\\lambda - 1)^2(\\lambda + 1) = 0$$\n故特征值为 $\\lambda_1 = -1,\\ \\lambda_2 = \\lambda_3 = 1$。（核对：迹 $=1$，行列式 $=-1$。）\n2. **求特征向量**：\n- 当 $\\lambda_1 = -1$ 时：\n$$-E - A = \\begin{pmatrix} -1 & 0 & -1 \\\\ -1 & -2 & 1 \\\\ -1 & 0 & -1 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n基础解系为 $\\xi_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}$，全部特征向量为 $k_1\\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}\\ (k_1 \\ne 0)$。\n- 当 $\\lambda_2 = \\lambda_3 = 1$ 时：\n$$E - A = \\begin{pmatrix} 1 & 0 & -1 \\\\ -1 & 0 & 1 \\\\ -1 & 0 & 1 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n同解方程 $x_1 = x_3$（$x_2$ 自由），取 $(x_2, x_3) = (1, 0)$ 与 $(0, 1)$ 得基础解系：\n$$\\xi_2 = \\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\end{pmatrix}, \\qquad \\xi_3 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$$\n全部特征向量为 $k_2\\xi_2 + k_3\\xi_3$（$k_2, k_3$ 不全为零）。",
+      "explanation": "**技巧**：$\\lambda E - A$ 的第 $2$ 列只有主对角线元素 $\\lambda - 1$ 非零，按第 $2$ 列展开瞬间降阶为二阶行列式 $\\lambda^2 - 1$。"
+    },
+    {
+      "uid": "S09-15",
+      "type": "calc",
+      "chapter": 9,
+      "chapterName": "九、特征值、特征向量与相似矩阵",
+      "tag": "实对称三阶方阵特征值与特征向量",
+      "source": "专项九 · 计算原题6",
+      "stem": "求矩阵 $A = \\begin{pmatrix} 3 & 1 & 1 \\\\ 1 & 3 & -1 \\\\ 1 & -1 & 3 \\end{pmatrix}$ 的特征值与特征向量。",
+      "answer": "**解：**\n1. **求特征值**：\n$$|\\lambda E - A| = \\begin{vmatrix} \\lambda - 3 & -1 & -1 \\\\ -1 & \\lambda - 3 & 1 \\\\ -1 & 1 & \\lambda - 3 \\end{vmatrix} \\xrightarrow{r_2 + r_3} \\begin{vmatrix} \\lambda - 3 & -1 & -1 \\\\ -2 & \\lambda - 2 & \\lambda - 2 \\\\ -1 & 1 & \\lambda - 3 \\end{vmatrix}$$\n也可做 $r_2 - r_3$ 直接提出 $(\\lambda - 4)$：\n$$|\\lambda E - A| \\xrightarrow{r_2 - r_3} \\begin{vmatrix} \\lambda - 3 & -1 & -1 \\\\ 0 & \\lambda - 4 & 4 - \\lambda \\\\ -1 & 1 & \\lambda - 3 \\end{vmatrix} = (\\lambda - 4)\\begin{vmatrix} \\lambda - 3 & -1 & -2 \\\\ 0 & 1 & 0 \\\\ -1 & 1 & \\lambda - 2 \\end{vmatrix}$$\n（其中对第 $2$ 行提出 $\\lambda - 4$ 后再做 $c_3 + c_2$），按第 $2$ 行展开：\n$$= (\\lambda - 4)\\big[(\\lambda - 3)(\\lambda - 2) - 2\\big] = (\\lambda - 4)(\\lambda^2 - 5\\lambda + 4) = (\\lambda - 4)^2(\\lambda - 1) = 0$$\n故特征值为 $\\lambda_1 = 1,\\ \\lambda_2 = \\lambda_3 = 4$。（核对：迹 $=1+4+4=9$，行列式 $=16$。）\n2. **求特征向量**：\n- 当 $\\lambda_1 = 1$ 时：\n$$E - A = \\begin{pmatrix} -2 & -1 & -1 \\\\ -1 & -2 & 1 \\\\ -1 & 1 & -2 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n基础解系为 $\\xi_1 = \\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}$，全部特征向量为 $k_1\\begin{pmatrix} -1 \\\\ 1 \\\\ 1 \\end{pmatrix}\\ (k_1 \\ne 0)$。\n- 当 $\\lambda_2 = \\lambda_3 = 4$ 时：\n$$4E - A = \\begin{pmatrix} 1 & -1 & -1 \\\\ -1 & 1 & 1 \\\\ -1 & 1 & 1 \\end{pmatrix} \\longrightarrow \\begin{pmatrix} 1 & -1 & -1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n即 $x_1 = x_2 + x_3$，取 $(x_2, x_3) = (1, 0)$ 与 $(0, 1)$ 得基础解系：\n$$\\xi_2 = \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix}, \\qquad \\xi_3 = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$$\n全部特征向量为 $k_2\\xi_2 + k_3\\xi_3$（$k_2, k_3$ 不全为零）。",
+      "explanation": "**验算**：本题为实对称矩阵，不同特征值对应的特征向量正交：$\\xi_1\\cdot\\xi_2 = -1+1+0 = 0$，$\\xi_1\\cdot\\xi_3 = -1+0+1 = 0$；且重特征值 $\\lambda = 4$ 的几何重数为 $2$，可正交相似对角化。"
+    },
+    {
+      "uid": "S10-01",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题1",
+      "stem": "写出二次型 $f = -x_1^2 + 2x_1x_2 - 4x_2x_3 + 2x_3^2$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} -1 & 1 & 0 \\\\ 1 & 0 & -2 \\\\ 0 & -2 & 2 \\end{pmatrix}",
+          "-1 1 0; 1 0 -2; 0 -2 2"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} -1 & 1 & 0 \\\\ 1 & 0 & -2 \\\\ 0 & -2 & 2 \\end{pmatrix}$",
+      "explanation": "二次型矩阵规定为**实对称矩阵** $A = (a_{ij})$：平方项系数直接放主对角线 $a_{ii}$，交叉项系数**除以 $2$** 平分到对称位置 $a_{ij} = a_{ji}$：\n- 平方项：$a_{11} = -1,\\ a_{22} = 0,\\ a_{33} = 2$；\n- 交叉项：$a_{12} = a_{21} = \\frac{2}{2} = 1$，$a_{13} = a_{31} = 0$，$a_{23} = a_{32} = \\frac{-4}{2} = -2$。\n故 $A = \\begin{pmatrix} -1 & 1 & 0 \\\\ 1 & 0 & -2 \\\\ 0 & -2 & 2 \\end{pmatrix}$。"
+    },
+    {
+      "uid": "S10-02",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题2",
+      "stem": "写出二次型 $f = -3x_1^2 + 4x_1x_2 - 6x_2x_3 + 5x_3^2$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} -3 & 2 & 0 \\\\ 2 & 0 & -3 \\\\ 0 & -3 & 5 \\end{pmatrix}",
+          "-3 2 0; 2 0 -3; 0 -3 5"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} -3 & 2 & 0 \\\\ 2 & 0 & -3 \\\\ 0 & -3 & 5 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$x_1^2 \\to -3$，$x_2^2$ 缺失 $\\to 0$，$x_3^2 \\to 5$；\n- 非对角线：$x_1x_2$ 系数 $4 \\Rightarrow a_{12}=a_{21}=2$；$x_1x_3$ 缺失 $\\Rightarrow a_{13}=a_{31}=0$；$x_2x_3$ 系数 $-6 \\Rightarrow a_{23}=a_{32}=-3$。"
+    },
+    {
+      "uid": "S10-03",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题3",
+      "stem": "写出二次型 $f = x_1^2 + x_2^2 + x_3^2 + 2x_1x_2 - 4x_2x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 1 & 0 \\\\ 1 & 1 & -2 \\\\ 0 & -2 & 1 \\end{pmatrix}",
+          "1 1 0; 1 1 -2; 0 -2 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 1 & 0 \\\\ 1 & 1 & -2 \\\\ 0 & -2 & 1 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=1,\\ a_{22}=1,\\ a_{33}=1$；\n- 非对角线：$a_{12}=a_{21}=\\frac{2}{2}=1$，$a_{13}=a_{31}=0$，$a_{23}=a_{32}=\\frac{-4}{2}=-2$。"
+    },
+    {
+      "uid": "S10-04",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题4",
+      "stem": "写出二次型 $f = x_1^2 + 2x_2^2 + 3x_3^2 + 4x_1x_2 + 6x_2x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 2 & 0 \\\\ 2 & 2 & 3 \\\\ 0 & 3 & 3 \\end{pmatrix}",
+          "1 2 0; 2 2 3; 0 3 3"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 2 & 0 \\\\ 2 & 2 & 3 \\\\ 0 & 3 & 3 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=1,\\ a_{22}=2,\\ a_{33}=3$；\n- 非对角线：$a_{12}=a_{21}=\\frac{4}{2}=2$，$a_{13}=a_{31}=0$，$a_{23}=a_{32}=\\frac{6}{2}=3$。"
+    },
+    {
+      "uid": "S10-05",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题5",
+      "stem": "写出二次型 $f = x_1^2 + x_2^2 + 6x_3^2 + 2x_1x_2 + 2x_1x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 6 \\end{pmatrix}",
+          "1 1 1; 1 1 0; 1 0 6"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 6 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=1,\\ a_{22}=1,\\ a_{33}=6$；\n- 非对角线：$a_{12}=a_{21}=\\frac{2}{2}=1$，$a_{13}=a_{31}=\\frac{2}{2}=1$，$a_{23}=a_{32}=0$（注意无 $x_2x_3$ 项）。"
+    },
+    {
+      "uid": "S10-06",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题6",
+      "stem": "写出二次型 $f = x_1^2 - 2x_3^2 + 2x_1x_2 + 6x_1x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 1 & 3 \\\\ 1 & 0 & 0 \\\\ 3 & 0 & -2 \\end{pmatrix}",
+          "1 1 3; 1 0 0; 3 0 -2"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 1 & 3 \\\\ 1 & 0 & 0 \\\\ 3 & 0 & -2 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=1$，$x_2^2$ 缺失 $\\to a_{22}=0$，$a_{33}=-2$；\n- 非对角线：$a_{12}=a_{21}=\\frac{2}{2}=1$，$a_{13}=a_{31}=\\frac{6}{2}=3$，$a_{23}=a_{32}=0$。"
+    },
+    {
+      "uid": "S10-07",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题7",
+      "stem": "写出二次型 $f = -x_1^2 - 2x_3^2 + 2x_1x_2 - 8x_1x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} -1 & 1 & -4 \\\\ 1 & 0 & 0 \\\\ -4 & 0 & -2 \\end{pmatrix}",
+          "-1 1 -4; 1 0 0; -4 0 -2"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} -1 & 1 & -4 \\\\ 1 & 0 & 0 \\\\ -4 & 0 & -2 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=-1,\\ a_{22}=0,\\ a_{33}=-2$；\n- 非对角线：$a_{12}=a_{21}=\\frac{2}{2}=1$，$a_{13}=a_{31}=\\frac{-8}{2}=-4$，$a_{23}=a_{32}=0$。"
+    },
+    {
+      "uid": "S10-08",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵（乱序项）",
+      "source": "专项十 · 填空原题8",
+      "stem": "写出二次型 $f = -x_3^2 - 2x_2^2 + 2x_2x_3 - 8x_1x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 0 & 0 & -4 \\\\ 0 & -2 & 1 \\\\ -4 & 1 & -1 \\end{pmatrix}",
+          "0 0 -4; 0 -2 1; -4 1 -1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 0 & 0 & -4 \\\\ 0 & -2 & 1 \\\\ -4 & 1 & -1 \\end{pmatrix}$",
+      "explanation": "**易错点**：本题各项不是按 $x_1, x_2, x_3$ 顺序书写的，务必按**下标对应**填数：\n- 主对角线：$x_1^2$ 缺失 $\\to a_{11}=0$；$-2x_2^2 \\to a_{22}=-2$；$-x_3^2 \\to a_{33}=-1$；\n- 非对角线：$x_1x_2$ 缺失 $\\to a_{12}=a_{21}=0$；$-8x_1x_3 \\to a_{13}=a_{31}=-4$；$2x_2x_3 \\to a_{23}=a_{32}=1$。"
+    },
+    {
+      "uid": "S10-09",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵（乱序项）",
+      "source": "专项十 · 填空原题9",
+      "stem": "写出二次型 $f = x_3^2 - x_2^2 + 4x_2x_3 - 6x_1x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 0 & 0 & -3 \\\\ 0 & -1 & 2 \\\\ -3 & 2 & 1 \\end{pmatrix}",
+          "0 0 -3; 0 -1 2; -3 2 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 0 & 0 & -3 \\\\ 0 & -1 & 2 \\\\ -3 & 2 & 1 \\end{pmatrix}$",
+      "explanation": "按变量下标归类：\n- 主对角线：$a_{11}=0,\\ a_{22}=-1,\\ a_{33}=1$；\n- 非对角线：$a_{12}=a_{21}=0$；$a_{13}=a_{31}=\\frac{-6}{2}=-3$；$a_{23}=a_{32}=\\frac{4}{2}=2$。"
+    },
+    {
+      "uid": "S10-10",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵（乱序项）",
+      "source": "专项十 · 填空原题10",
+      "stem": "写出二次型 $f = x_3^2 + 9x_2^2 + 8x_2x_3 + 8x_1x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 0 & 0 & 4 \\\\ 0 & 9 & 4 \\\\ 4 & 4 & 1 \\end{pmatrix}",
+          "0 0 4; 0 9 4; 4 4 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 0 & 0 & 4 \\\\ 0 & 9 & 4 \\\\ 4 & 4 & 1 \\end{pmatrix}$",
+      "explanation": "按变量下标归类：\n- 主对角线：$a_{11}=0,\\ a_{22}=9,\\ a_{33}=1$；\n- 非对角线：$a_{12}=a_{21}=0$；$a_{13}=a_{31}=\\frac{8}{2}=4$；$a_{23}=a_{32}=\\frac{8}{2}=4$。"
+    },
+    {
+      "uid": "S10-11",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题11",
+      "stem": "写出二次型 $f = -x_1^2 + 2x_1x_2 - 4x_1x_3 - 4x_2x_3 + 2x_3^2$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} -1 & 1 & -2 \\\\ 1 & 0 & -2 \\\\ -2 & -2 & 2 \\end{pmatrix}",
+          "-1 1 -2; 1 0 -2; -2 -2 2"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} -1 & 1 & -2 \\\\ 1 & 0 & -2 \\\\ -2 & -2 & 2 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=-1,\\ a_{22}=0,\\ a_{33}=2$；\n- 非对角线：$a_{12}=a_{21}=\\frac{2}{2}=1$；$a_{13}=a_{31}=\\frac{-4}{2}=-2$；$a_{23}=a_{32}=\\frac{-4}{2}=-2$。"
+    },
+    {
+      "uid": "S10-12",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题12",
+      "stem": "写出二次型 $f = x_1^2 + 2x_1x_2 + 4x_1x_3 - 4x_2x_3 + x_3^2$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 1 & 2 \\\\ 1 & 0 & -2 \\\\ 2 & -2 & 1 \\end{pmatrix}",
+          "1 1 2; 1 0 -2; 2 -2 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 1 & 2 \\\\ 1 & 0 & -2 \\\\ 2 & -2 & 1 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=1,\\ a_{22}=0,\\ a_{33}=1$；\n- 非对角线：$a_{12}=a_{21}=1$；$a_{13}=a_{31}=2$；$a_{23}=a_{32}=-2$。"
+    },
+    {
+      "uid": "S10-13",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题13",
+      "stem": "写出二次型 $f = 2x_1^2 + 6x_1x_2 + 6x_1x_3 - 2x_2x_3 + 6x_3^2$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 2 & 3 & 3 \\\\ 3 & 0 & -1 \\\\ 3 & -1 & 6 \\end{pmatrix}",
+          "2 3 3; 3 0 -1; 3 -1 6"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 2 & 3 & 3 \\\\ 3 & 0 & -1 \\\\ 3 & -1 & 6 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=2,\\ a_{22}=0,\\ a_{33}=6$；\n- 非对角线：$a_{12}=a_{21}=\\frac{6}{2}=3$；$a_{13}=a_{31}=\\frac{6}{2}=3$；$a_{23}=a_{32}=\\frac{-2}{2}=-1$。"
+    },
+    {
+      "uid": "S10-14",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题14",
+      "stem": "写出二次型 $f = 2x_1^2 + x_2^2 + x_3^2 + 6x_1x_2 + 6x_1x_3 - 2x_2x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 2 & 3 & 3 \\\\ 3 & 1 & -1 \\\\ 3 & -1 & 1 \\end{pmatrix}",
+          "2 3 3; 3 1 -1; 3 -1 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 2 & 3 & 3 \\\\ 3 & 1 & -1 \\\\ 3 & -1 & 1 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=2,\\ a_{22}=1,\\ a_{33}=1$；\n- 非对角线：$a_{12}=a_{21}=3$；$a_{13}=a_{31}=3$；$a_{23}=a_{32}=-1$。"
+    },
+    {
+      "uid": "S10-15",
+      "type": "fill",
+      "chapter": 10,
+      "chapterName": "十、二次型及其矩阵",
+      "tag": "二次型的对称矩阵",
+      "source": "专项十 · 填空原题15",
+      "stem": "写出二次型 $f = x_1^2 + x_2^2 + x_3^2 + 2x_1x_2 + 2x_1x_3 - 2x_2x_3$ 的矩阵 $A = $ ______。",
+      "blanks": [
+        [
+          "\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & -1 \\\\ 1 & -1 & 1 \\end{pmatrix}",
+          "1 1 1; 1 1 -1; 1 -1 1"
+        ]
+      ],
+      "fillMode": "matrix",
+      "answer": "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 1 & -1 \\\\ 1 & -1 & 1 \\end{pmatrix}$",
+      "explanation": "- 主对角线：$a_{11}=1,\\ a_{22}=1,\\ a_{33}=1$；\n- 非对角线：$a_{12}=a_{21}=1$；$a_{13}=a_{31}=1$；$a_{23}=a_{32}=-1$。"
+    },
+    {
+      "uid": "S11-01",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题1",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = \\alpha_1 + \\alpha_2,\\ \\beta_2 = 2\\alpha_2 + 3\\alpha_3,\\ \\beta_3 = 5\\alpha_1 + 3\\alpha_2$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n将已知关系写成矩阵形式 $(\\beta_1, \\beta_2, \\beta_3) = (\\alpha_1, \\alpha_2, \\alpha_3)C$，其中过渡矩阵\n$$C = \\begin{pmatrix} 1 & 0 & 5 \\\\ 1 & 2 & 3 \\\\ 0 & 3 & 0 \\end{pmatrix}$$\n设存在实数 $k_1, k_2, k_3$ 使得 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，即 $(\\alpha_1, \\alpha_2, \\alpha_3)Ck = 0$（其中 $k = (k_1, k_2, k_3)^T$）。\n因为 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，必有 $Ck = 0$。计算过渡矩阵的行列式（按第 $3$ 行展开）：\n$$|C| = 3\\cdot(-1)^{3+2}\\begin{vmatrix} 1 & 5 \\\\ 1 & 3 \\end{vmatrix} = -3(3 - 5) = 6 \\ne 0$$\n故 $Ck = 0$ 只有唯一零解 $k_1 = k_2 = k_3 = 0$。因此，向量组 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "**通用证明模板（过渡矩阵法）**：当 $(\\beta_1,\\beta_2,\\beta_3) = (\\alpha_1,\\alpha_2,\\alpha_3)C$ 且 $\\alpha$ 组线性无关时，$\\beta$ 组线性无关 $\\iff |C| \\ne 0$（$\\beta$ 组线性相关 $\\iff |C| = 0$）。\n**易错点**：写矩阵 $C$ 时，第 $j$ **列**是 $\\beta_j$ 在 $\\alpha_1, \\alpha_2, \\alpha_3$ 下的坐标，切勿行、列写反（虽然转置不改变行列式的值，但写方程组 $Ck=0$ 必须按列排列）。"
+    },
+    {
+      "uid": "S11-02",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题3",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = 2\\alpha_1 + 3\\alpha_2,\\ \\beta_2 = \\alpha_2 + 4\\alpha_3,\\ \\beta_3 = \\alpha_1 + 5\\alpha_3$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n记 $(\\beta_1, \\beta_2, \\beta_3) = (\\alpha_1, \\alpha_2, \\alpha_3)C$，过渡矩阵为：\n$$C = \\begin{pmatrix} 2 & 0 & 1 \\\\ 3 & 1 & 0 \\\\ 0 & 4 & 5 \\end{pmatrix}$$\n设有 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，即 $(\\alpha_1, \\alpha_2, \\alpha_3)Ck = 0$。因 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，故 $Ck = 0$。\n按第 $1$ 行展开 $|C|$：\n$$|C| = 2\\begin{vmatrix} 1 & 0 \\\\ 4 & 5 \\end{vmatrix} + 1\\begin{vmatrix} 3 & 1 \\\\ 0 & 4 \\end{vmatrix} = 2\\times 5 + 1\\times 12 = 22 \\ne 0$$\n故 $Ck = 0$ 仅有零解 $k_1 = k_2 = k_3 = 0$，因此 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "核对 $|C|$：第 $1$ 行 $(2,0,1)$ 对应的代数余子式之和为 $2(5)+0+1(12) = 22 \\ne 0$，证明严谨完整。"
+    },
+    {
+      "uid": "S11-03",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题4",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = \\alpha_1 + 2\\alpha_2,\\ \\beta_2 = 2\\alpha_1 + 3\\alpha_3,\\ \\beta_3 = 3\\alpha_3 + \\alpha_1$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n注意整理 $\\beta_3 = \\alpha_1 + 3\\alpha_3$ 的次序，得 $(\\beta_1, \\beta_2, \\beta_3) = (\\alpha_1, \\alpha_2, \\alpha_3)C$，其中：\n$$C = \\begin{pmatrix} 1 & 2 & 1 \\\\ 2 & 0 & 0 \\\\ 0 & 3 & 3 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，即 $(\\alpha_1, \\alpha_2, \\alpha_3)Ck = 0$。因 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，必有 $Ck = 0$。\n按第 $2$ 行展开计算行列式：\n$$|C| = 2\\cdot(-1)^{2+1}\\begin{vmatrix} 2 & 1 \\\\ 3 & 3 \\end{vmatrix} = -2(6 - 3) = -6 \\ne 0$$\n因此齐次方程组 $Ck = 0$ 只有唯一零解 $k_1 = k_2 = k_3 = 0$，故 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "**易错点**：$\\beta_3 = 3\\alpha_3 + \\alpha_1$ 项次序倒置，列矩阵时务必按 $\\alpha_1, \\alpha_2, \\alpha_3$ 顺序填为 $(1, 0, 3)^T$。"
+    },
+    {
+      "uid": "S11-04",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题5",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = \\alpha_1 + \\alpha_2,\\ \\beta_2 = \\alpha_2 + 2\\alpha_3,\\ \\beta_3 = \\alpha_3 + 3\\alpha_1$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n整理得 $\\beta_3 = 3\\alpha_1 + \\alpha_3$，故 $(\\beta_1, \\beta_2, \\beta_3) = (\\alpha_1, \\alpha_2, \\alpha_3)C$，其中：\n$$C = \\begin{pmatrix} 1 & 0 & 3 \\\\ 1 & 1 & 0 \\\\ 0 & 2 & 1 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，由 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关推得 $Ck = 0$。\n按第 $1$ 行展开：\n$$|C| = 1\\begin{vmatrix} 1 & 0 \\\\ 2 & 1 \\end{vmatrix} + 3\\begin{vmatrix} 1 & 1 \\\\ 0 & 2 \\end{vmatrix} = 1 + 6 = 7 \\ne 0$$\n故 $k_1 = k_2 = k_3 = 0$，从而 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "也可直接使用定义法逐项代入展开：$(k_1 + 3k_3)\\alpha_1 + (k_1 + k_2)\\alpha_2 + (2k_2 + k_3)\\alpha_3 = 0$，得到相同的系数矩阵 $C$。"
+    },
+    {
+      "uid": "S11-05",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关（经典循环型）",
+      "source": "专项十一 · 证明原题6",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = \\alpha_1 + \\alpha_2,\\ \\beta_2 = \\alpha_2 + \\alpha_3,\\ \\beta_3 = \\alpha_3 + \\alpha_1$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n设存在 $k_1, k_2, k_3$ 使得 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，代入表达式整理得：\n$$(k_1 + k_3)\\alpha_1 + (k_1 + k_2)\\alpha_2 + (k_2 + k_3)\\alpha_3 = 0$$\n因为 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，故系数必全为零：\n$$\\begin{cases} k_1 + k_3 = 0, \\\\ k_1 + k_2 = 0, \\\\ k_2 + k_3 = 0. \\end{cases}$$\n三式相加得 $2(k_1 + k_2 + k_3) = 0 \\Rightarrow k_1 + k_2 + k_3 = 0$，分别减去上面三式立即得 $k_2 = k_3 = k_1 = 0$。\n（或算过渡矩阵行列式 $\\begin{vmatrix} 1&0&1 \\\\ 1&1&0 \\\\ 0&1&1 \\end{vmatrix} = 2 \\ne 0$。）因此 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "**经典结论拓展**：偶数个向量循环相加 $\\alpha_1+\\alpha_2, \\ldots, \\alpha_{2m}+\\alpha_1$ 是线性**相关**的（行列式为 $0$），而**奇数个**向量循环相加是线性**无关**的（行列式为 $2$）。"
+    },
+    {
+      "uid": "S11-06",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关（上三角过渡）",
+      "source": "专项十一 · 证明原题7",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = \\alpha_1,\\ \\beta_2 = \\alpha_1 + \\alpha_2,\\ \\beta_3 = \\alpha_1 + \\alpha_2 + \\alpha_3$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n写成矩阵形式 $(\\beta_1, \\beta_2, \\beta_3) = (\\alpha_1, \\alpha_2, \\alpha_3)C$，其中：\n$$C = \\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，由 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关得 $Ck = 0$。\n因为 $C$ 为上三角矩阵且主对角元全为 $1$，故 $|C| = 1\\times 1\\times 1 = 1 \\ne 0$。\n因此 $Ck = 0$ 只有零解 $k_1 = k_2 = k_3 = 0$，向量组 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "本题过渡矩阵是主对角元全为 $1$ 的上三角矩阵，行列式直接等于 $1$，是最简洁的线性无关证明题。"
+    },
+    {
+      "uid": "S11-07",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性相关",
+      "source": "专项十一 · 证明原题8",
+      "stem": "已知 $\\beta_1 = \\alpha_1 + \\alpha_2,\\ \\beta_2 = \\alpha_1 - \\alpha_2,\\ \\beta_3 = 3\\alpha_1 - 2\\alpha_2$，证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 线性相关。",
+      "answer": "**证明：**\n**方法一（定义法直接构造非零系数）**：寻找不全为零的常数 $k_1, k_2, k_3$ 使 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，即：\n$$(k_1 + k_2 + 3k_3)\\alpha_1 + (k_1 - k_2 - 2k_3)\\alpha_2 = 0$$\n只需令括号内系数全为零：\n$$\\begin{cases} k_1 + k_2 + 3k_3 = 0, \\\\ k_1 - k_2 - 2k_3 = 0. \\end{cases}$$\n取 $k_3 = -2$，解得 $k_1 = 1,\\ k_2 = 5$（不全为零）。直接验证：\n$$\\beta_1 + 5\\beta_2 - 2\\beta_3 = (\\alpha_1 + \\alpha_2) + 5(\\alpha_1 - \\alpha_2) - 2(3\\alpha_1 - 2\\alpha_2) = (1+5-6)\\alpha_1 + (1-5+4)\\alpha_2 = 0$$\n故无论 $\\alpha_1, \\alpha_2$ 是否线性无关，向量组 $\\beta_1, \\beta_2, \\beta_3$ **一定线性相关**。$\\square$\n**方法二（定理秒证）**：$\\beta_1, \\beta_2, \\beta_3$ 可由个数更少的向量组 $\\alpha_1, \\alpha_2$（$2 < 3$）线性表示，由“多向量可由少向量线性表示必相关”定理，直接知 $\\beta_1, \\beta_2, \\beta_3$ 线性相关。",
+      "explanation": "**注意**：本题原题**没有**假设 $\\alpha_1, \\alpha_2$ 线性无关，但无论如何都能找到不全为零的系数使 $k_1\\beta_1+k_2\\beta_2+k_3\\beta_3=0$！方法一与方法二均无需 $\\alpha_1, \\alpha_2$ 线性无关的条件，极其严谨。"
+    },
+    {
+      "uid": "S11-08",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题9",
+      "stem": "已知向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = 2\\alpha_1 + \\alpha_2 + \\alpha_3,\\ \\beta_2 = \\alpha_2 + \\alpha_3,\\ \\beta_3 = \\alpha_1 + 3\\alpha_3$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。",
+      "answer": "**证明：**\n写成 $(\\beta_1, \\beta_2, \\beta_3) = (\\alpha_1, \\alpha_2, \\alpha_3)C$，过渡矩阵：\n$$C = \\begin{pmatrix} 2 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 3 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，由 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关推得 $Ck = 0$。\n对 $|C|$ 做行变换 $r_3 - r_2$：\n$$|C| = \\begin{vmatrix} 2 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 0 & 3 \\end{vmatrix} = 3\\begin{vmatrix} 2 & 0 \\\\ 1 & 1 \\end{vmatrix} = 3 \\times 2 = 6 \\ne 0$$\n故 $Ck = 0$ 只有唯一零解 $k_1 = k_2 = k_3 = 0$，因此 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "观察到第 $2$、$3$ 行前两列完全相同，做 $r_3 - r_2$ 后直接按第 $3$ 行展开，一步算出 $|C| = 6 \\ne 0$。"
+    },
+    {
+      "uid": "S11-09",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题10",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = \\alpha_1 + 3\\alpha_2,\\ \\beta_2 = 3\\alpha_2 + 2\\alpha_3,\\ \\beta_3 = \\alpha_1 + \\alpha_3$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n过渡矩阵为：\n$$C = \\begin{pmatrix} 1 & 0 & 1 \\\\ 3 & 3 & 0 \\\\ 0 & 2 & 1 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，即 $(\\alpha_1, \\alpha_2, \\alpha_3)Ck = 0$。因 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，得 $Ck = 0$。\n按第 $1$ 行展开：\n$$|C| = 1\\begin{vmatrix} 3 & 0 \\\\ 2 & 1 \\end{vmatrix} + 1\\begin{vmatrix} 3 & 3 \\\\ 0 & 2 \\end{vmatrix} = 3 + 6 = 9 \\ne 0$$\n故 $Ck = 0$ 仅有零解，从而 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "核对展开符号：$a_{13}=1$ 的符号为 $(-1)^{1+3}=+1$，余子式为 $3\\times 2 - 3\\times 0 = 6$，合计 $|C| = 3 + 6 = 9 \\ne 0$。"
+    },
+    {
+      "uid": "S11-10",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性相关",
+      "source": "专项十一 · 证明原题11",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = -\\alpha_1 + \\alpha_3,\\ \\beta_2 = 2\\alpha_2 - 2\\alpha_3,\\ \\beta_3 = 2\\alpha_1 - 5\\alpha_2 + 3\\alpha_3$，证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 线性相关。",
+      "answer": "**证明：**\n写出 $(\\beta_1, \\beta_2, \\beta_3) = (\\alpha_1, \\alpha_2, \\alpha_3)C$，其中：\n$$C = \\begin{pmatrix} -1 & 0 & 2 \\\\ 0 & 2 & -5 \\\\ 1 & -2 & 3 \\end{pmatrix}$$\n计算行列式 $|C|$（按第 $1$ 行展开）：\n$$|C| = (-1)\\begin{vmatrix} 2 & -5 \\\\ -2 & 3 \\end{vmatrix} + 2\\begin{vmatrix} 0 & 2 \\\\ 1 & -2 \\end{vmatrix} = (-1)(6 - 10) + 2(0 - 2) = 4 - 4 = 0$$\n由于 $|C| = 0$，齐次方程组 $Ck = 0$ 存在非零解 $k = (k_1, k_2, k_3)^T \\ne 0$（例如解出 $k = (4, 5, 2)^T$）。\n代回验证：\n$$4\\beta_1 + 5\\beta_2 + 2\\beta_3 = 4(-\\alpha_1+\\alpha_3) + 5(2\\alpha_2-2\\alpha_3) + 2(2\\alpha_1-5\\alpha_2+3\\alpha_3) = (-4+4)\\alpha_1 + (10-10)\\alpha_2 + (4-10+6)\\alpha_3 = 0$$\n因存在不全为零的常数 $4, 5, 2$ 使 $4\\beta_1 + 5\\beta_2 + 2\\beta_3 = 0$，故 $\\beta_1, \\beta_2, \\beta_3$ **线性相关**。$\\square$",
+      "explanation": "**注意区分题型**：专项十一大部分题是证“无关”，本题（原题 11）是证“**相关**”！写出 $|C|=0$ 后再给出一组具体的非零系数 $(4, 5, 2)$ 做显式验证，最为满分保险。"
+    },
+    {
+      "uid": "S11-11",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性相关",
+      "source": "专项十一 · 证明原题12",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = \\alpha_1 + 2\\alpha_2,\\ \\beta_2 = 2\\alpha_2 - \\dfrac{3}{2}\\alpha_3,\\ \\beta_3 = 3\\alpha_3 + 2\\alpha_1$，证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 线性相关。",
+      "answer": "**证明：**\n注意整理 $\\beta_3 = 2\\alpha_1 + 3\\alpha_3$，得 $(\\beta_1, \\beta_2, \\beta_3) = (\\alpha_1, \\alpha_2, \\alpha_3)C$，其中：\n$$C = \\begin{pmatrix} 1 & 0 & 2 \\\\ 2 & 2 & 0 \\\\ 0 & -\\frac{3}{2} & 3 \\end{pmatrix}$$\n按第 $1$ 行展开计算行列式：\n$$|C| = 1\\begin{vmatrix} 2 & 0 \\\\ -\\frac{3}{2} & 3 \\end{vmatrix} + 2\\begin{vmatrix} 2 & 2 \\\\ 0 & -\\frac{3}{2} \\end{vmatrix} = 6 + 2(-3) = 0$$\n因此 $Ck = 0$ 存在非零解，取 $k = (-2, 2, 1)^T \\ne 0$ 验证：\n$$-2\\beta_1 + 2\\beta_2 + \\beta_3 = -2(\\alpha_1+2\\alpha_2) + 2\\left(2\\alpha_2-\\frac{3}{2}\\alpha_3\\right) + (2\\alpha_1+3\\alpha_3) = (-2+2)\\alpha_1 + (-4+4)\\alpha_2 + (-3+3)\\alpha_3 = 0$$\n故向量组 $\\beta_1, \\beta_2, \\beta_3$ **线性相关**。$\\square$",
+      "explanation": "**提示**：本题同样是证明“线性相关”！注意分数 $-\\frac{3}{2}$ 乘 $2$ 恰好消为 $-3$，正好与 $\\beta_3$ 中的 $+3\\alpha_3$ 抵消。"
+    },
+    {
+      "uid": "S11-12",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题13",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = 2\\alpha_1 + \\alpha_2,\\ \\beta_2 = \\alpha_2 + 3\\alpha_3,\\ \\beta_3 = \\alpha_1 + \\alpha_3$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n过渡矩阵为：\n$$C = \\begin{pmatrix} 2 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 3 & 1 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，由 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关得 $Ck = 0$。\n按第 $1$ 行展开：\n$$|C| = 2\\begin{vmatrix} 1 & 0 \\\\ 3 & 1 \\end{vmatrix} + 1\\begin{vmatrix} 1 & 1 \\\\ 0 & 3 \\end{vmatrix} = 2 + 3 = 5 \\ne 0$$\n故 $Ck = 0$ 只有零解 $k_1 = k_2 = k_3 = 0$，从而 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "三阶过渡矩阵行列式 $|C| = 5 \\ne 0$，满秩可逆，直接确保线性无关。"
+    },
+    {
+      "uid": "S11-13",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题14",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = 2\\alpha_1 + 3\\alpha_2,\\ \\beta_2 = \\alpha_2 + 2\\alpha_3,\\ \\beta_3 = \\alpha_1 + \\alpha_3$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n过渡矩阵为：\n$$C = \\begin{pmatrix} 2 & 0 & 1 \\\\ 3 & 1 & 0 \\\\ 0 & 2 & 1 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，由 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关得 $Ck = 0$。\n按第 $1$ 行展开：\n$$|C| = 2\\begin{vmatrix} 1 & 0 \\\\ 2 & 1 \\end{vmatrix} + 1\\begin{vmatrix} 3 & 1 \\\\ 0 & 2 \\end{vmatrix} = 2 + 6 = 8 \\ne 0$$\n故 $Ck = 0$ 仅有零解 $k_1 = k_2 = k_3 = 0$，向量组 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "按第 $1$ 行展开得 $|C| = 2\\times 1 + 1\\times 6 = 8 \\ne 0$。"
+    },
+    {
+      "uid": "S11-14",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题15",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = \\alpha_1 + 3\\alpha_2,\\ \\beta_2 = \\alpha_2 + 2\\alpha_3,\\ \\beta_3 = \\alpha_1 + \\alpha_3$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n过渡矩阵为：\n$$C = \\begin{pmatrix} 1 & 0 & 1 \\\\ 3 & 1 & 0 \\\\ 0 & 2 & 1 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，由 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关得 $Ck = 0$。\n按第 $1$ 行展开：\n$$|C| = 1\\begin{vmatrix} 1 & 0 \\\\ 2 & 1 \\end{vmatrix} + 1\\begin{vmatrix} 3 & 1 \\\\ 0 & 2 \\end{vmatrix} = 1 + 6 = 7 \\ne 0$$\n故 $Ck = 0$ 仅有零解，因此 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "与上一题结构相同，仅 $c_{11}$ 由 $2$ 变为 $1$，行列式由 $8$ 变为 $7 \\ne 0$。"
+    },
+    {
+      "uid": "S11-15",
+      "type": "proof",
+      "chapter": 11,
+      "chapterName": "十一、证明题专项",
+      "tag": "证明向量组线性无关",
+      "source": "专项十一 · 证明原题16",
+      "stem": "设向量组 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关，$\\beta_1 = 2\\alpha_1 + 2\\alpha_2,\\ \\beta_2 = \\alpha_2 + 3\\alpha_3,\\ \\beta_3 = \\alpha_1 + 2\\alpha_3$，试证明向量组 $\\beta_1, \\beta_2, \\beta_3$ 也线性无关。",
+      "answer": "**证明：**\n过渡矩阵为：\n$$C = \\begin{pmatrix} 2 & 0 & 1 \\\\ 2 & 1 & 0 \\\\ 0 & 3 & 2 \\end{pmatrix}$$\n设 $k_1\\beta_1 + k_2\\beta_2 + k_3\\beta_3 = 0$，由 $\\alpha_1, \\alpha_2, \\alpha_3$ 线性无关得 $Ck = 0$。\n按第 $1$ 行展开：\n$$|C| = 2\\begin{vmatrix} 1 & 0 \\\\ 3 & 2 \\end{vmatrix} + 1\\begin{vmatrix} 2 & 1 \\\\ 0 & 3 \\end{vmatrix} = 2\\times 2 + 1\\times 6 = 10 \\ne 0$$\n故 $Ck = 0$ 只有唯一零解 $k_1 = k_2 = k_3 = 0$，向量组 $\\beta_1, \\beta_2, \\beta_3$ 线性无关。$\\square$",
+      "explanation": "**规律小结**：对形如 $\\begin{pmatrix} a & 0 & c \\\\ b & d & 0 \\\\ 0 & e & f \\end{pmatrix}$ 的三阶循环过渡矩阵，其行列式一律为 **$adf + bce$**，本题 $2\\cdot 1\\cdot 2 + 2\\cdot 3\\cdot 1 = 4 + 6 = 10 \\ne 0$，考场可秒速验算！"
+    },
+    {
+      "uid": "S12-01",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "销售定价线性方程组",
+      "source": "专项十二 · 应用原题1",
+      "stem": "某电器公司的三个销售之星小邓、小王和小李，一周内销售甲、乙、丙三种电器的数量及总价见下表，问甲、乙、丙 3 种电器的售价各多少元？",
+      "table": {
+        "headers": [
+          "销售员 \\ 类型",
+          "甲",
+          "乙",
+          "丙",
+          "总价（千元）"
+        ],
+        "rows": [
+          [
+            "小邓",
+            "1",
+            "1",
+            "2",
+            "40"
+          ],
+          [
+            "小王",
+            "3",
+            "2",
+            "3",
+            "77"
+          ],
+          [
+            "小李",
+            "2",
+            "3",
+            "4",
+            "90"
+          ]
+        ]
+      },
+      "answer": "**解：**\n设甲、乙、丙三种电器的售价分别为 $x,\\ y,\\ z$（单位：**千元**），依题意列出线性方程组：\n$$\\begin{cases} x + y + 2z = 40, \\\\ 3x + 2y + 3z = 77, \\\\ 2x + 3y + 4z = 90. \\end{cases}$$\n对增广矩阵施以初等行变换：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 3 & 2 & 3 & 77 \\\\ 2 & 3 & 4 & 90 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 3r_1 \\\\ r_3 - 2r_1}} \\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 0 & -1 & -3 & -43 \\\\ 0 & 1 & 0 & 10 \\end{array}\\right)$$\n$$\\xrightarrow{\\substack{r_2 \\leftrightarrow r_3 \\\\ r_3 + r_2}} \\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 0 & 1 & 0 & 10 \\\\ 0 & 0 & -3 & -33 \\end{array}\\right) \\xrightarrow{\\substack{-\\frac{1}{3}r_3 \\\\ \\text{回代}}} \\left(\\begin{array}{ccc|c} 1 & 0 & 0 & 8 \\\\ 0 & 1 & 0 & 10 \\\\ 0 & 0 & 1 & 11 \\end{array}\\right)$$\n得唯一解 $x = 8,\\ y = 10,\\ z = 11$（千元）。\n**答**：甲、乙、丙三种电器的售价分别为 **$8000$ 元、$10000$ 元、$11000$ 元**。",
+      "explanation": "**易错点**：表格总价单位是**千元**，而题目问的是“各多少**元**”，最后务必乘以 $1000$！代回验算：小邓 $8+10+22=40$，小王 $24+20+33=77$，小李 $16+30+44=90$。"
+    },
+    {
+      "uid": "S12-02",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "配比混合（线性表示）",
+      "source": "专项十二 · 应用原题2",
+      "stem": "一种香料由三种原材料 $A, B, C$ 混合而成，现有三种规格，三种原料比例分别为 $1:3:2$ 和 $1:2:3$ 及 $2:3:4$，现需要三种原料比例为 $40:77:90$ 的第四种规格的香料，问第四种规格香料能否由前三种规格香料按一定比例混合而成？如果可以，混合比例是多少？",
+      "answer": "**解：**\n设分别取前三种规格香料 $x,\\ y,\\ z$ 份混合成第四种规格，即求向量方程\n$$x\\begin{pmatrix} 1 \\\\ 3 \\\\ 2 \\end{pmatrix} + y\\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} + z\\begin{pmatrix} 2 \\\\ 3 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 40 \\\\ 77 \\\\ 90 \\end{pmatrix}$$\n的非负解。列增广矩阵并做初等行变换（与上题 S12-01 完全相同）：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 3 & 2 & 3 & 77 \\\\ 2 & 3 & 4 & 90 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 0 & 0 & 8 \\\\ 0 & 1 & 0 & 10 \\\\ 0 & 0 & 1 & 11 \\end{array}\\right)$$\n解得唯一解 $x = 8,\\ y = 10,\\ z = 11$，三者均为正数，符合实际混合要求。\n**答**：**可以**，混合比例为 **$8 : 10 : 11$**。",
+      "explanation": "**模型本质**：原料配比问题是典型的“向量线性表示”应用——只要系数矩阵列向量构成的方程组存在**非负**（且不全为零）解，即可配成。注意按列写向量，即每种规格对应一列。代回验证：$8(1,3,2)+10(1,2,3)+11(2,3,4) = (40,77,90)$。"
+    },
+    {
+      "uid": "S12-03",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "分段折扣定价方程组",
+      "source": "专项十二 · 应用原题3",
+      "stem": "某电器公司销售 $3$ 种电器，其销售原则是：每种电器 $10$ 台以下不打折，$10$ 台及 $10$ 台以上打 $9$ 折，$20$ 台及 $20$ 台以上打 $8$ 折。有 $3$ 家公司来采购电器，其数量与总价见下表，问各电器的原价为多少？",
+      "table": {
+        "headers": [
+          "公司 \\ 电器",
+          "甲",
+          "乙",
+          "丙",
+          "总价/元"
+        ],
+        "rows": [
+          [
+            "1",
+            "8",
+            "20",
+            "30",
+            "25600"
+          ],
+          [
+            "2",
+            "30",
+            "10",
+            "10",
+            "19500"
+          ],
+          [
+            "3",
+            "20",
+            "30",
+            "20",
+            "28000"
+          ]
+        ]
+      },
+      "answer": "**解：**\n设甲、乙、丙三种电器的**原价**分别为 $x,\\ y,\\ z$ 元。先按分段折扣规则计算各采购量的折后系数：\n- 公司 1：$8$ 台甲（不打折）、$20$ 台乙（$8$ 折 $\\to 16y$）、$30$ 台丙（$8$ 折 $\\to 24z$）；\n- 公司 2：$30$ 台甲（$8$ 折 $\\to 24x$）、$10$ 台乙（$9$ 折 $\\to 9y$）、$10$ 台丙（$9$ 折 $\\to 9z$）；\n- 公司 3：$20$ 台甲（$8$ 折 $\\to 16x$）、$30$ 台乙（$8$ 折 $\\to 24y$）、$20$ 台丙（$8$ 折 $\\to 16z$）。\n得到方程组并化简（第 1 式 $\\div 8$，第 2 式 $\\div 3$，第 3 式 $\\div 8$）：\n$$\\begin{cases} x + 2y + 3z = 3200, \\\\ 8x + 3y + 3z = 6500, \\\\ 2x + 3y + 2z = 3500. \\end{cases}$$\n对增广矩阵做初等行变换：\n$$\\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 3200 \\\\ 8 & 3 & 3 & 6500 \\\\ 2 & 3 & 2 & 3500 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 8r_1 \\\\ r_3 - 2r_1}} \\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 3200 \\\\ 0 & -13 & -21 & -19100 \\\\ 0 & -1 & -4 & -2900 \\end{array}\\right)$$\n$$\\xrightarrow{\\substack{r_2 \\leftrightarrow r_3 \\\\ -r_2}} \\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 3200 \\\\ 0 & 1 & 4 & 2900 \\\\ 0 & -13 & -21 & -19100 \\end{array}\\right) \\xrightarrow{r_3 + 13r_2} \\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 3200 \\\\ 0 & 1 & 4 & 2900 \\\\ 0 & 0 & 31 & 18600 \\end{array}\\right)$$\n解得 $z = \\frac{18600}{31} = 600$；回代得 $y = 2900 - 4(600) = 500$；$x = 3200 - 2(500) - 3(600) = 400$。\n**答**：甲、乙、丙三种电器的原价分别为 **$400$ 元、$500$ 元、$600$ 元**。",
+      "explanation": "**易错点**：切勿直接用原数量建方程！一定要先判断每种采购量落入“不打折 / 9 折 / 8 折”哪一档（例如 $10$ 台是“10 台及 10 台以上”，应打 $9$ 折；$20$ 台应打 $8$ 折）。\n**验算**：公司 1：$8(400)+16(500)+24(600)=3200+8000+14400=25600$；公司 2：$24(400)+9(500)+9(600)=9600+4500+5400=19500$；公司 3：$16(400)+24(500)+16(600)=6400+12000+9600=28000$，完全吻合！"
+    },
+    {
+      "uid": "S12-04",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "无穷多解与非负整数方案",
+      "source": "专项十二 · 应用原题4",
+      "stem": "一个项目有三种方案可供选择，每种方案包含不同数量的 $a, b, c$：$A$ 种方案包括 $3$ 个 $a$、$7$ 个 $b$ 和 $8$ 个 $c$；$B$ 种方案包括 $4$ 个 $a$、$4$ 个 $b$ 和 $8$ 个 $c$；$C$ 种包括 $5$ 个 $a$、$3$ 个 $b$ 和 $9$ 个 $c$。问是否可以设计该项目，使恰有 $66$ 个 $a$、$74$ 个 $b$ 和 $136$ 个 $c$？若可能的话，写出其中一种。",
+      "answer": "**解：**\n设选取 $A,\\ B,\\ C$ 三种方案的次数分别为 $x,\\ y,\\ z$（要求为非负整数），按 $a, b, c$ 数量列方程组：\n$$\\begin{cases} 3x + 4y + 5z = 66, \\\\ 7x + 4y + 3z = 74, \\\\ 8x + 8y + 9z = 136. \\end{cases}$$\n对增广矩阵做初等行变换：\n$$\\left(\\begin{array}{ccc|c} 3 & 4 & 5 & 66 \\\\ 7 & 4 & 3 & 74 \\\\ 8 & 8 & 9 & 136 \\end{array}\\right) \\xrightarrow{r_2 - r_1} \\left(\\begin{array}{ccc|c} 3 & 4 & 5 & 66 \\\\ 4 & 0 & -2 & 8 \\\\ 8 & 8 & 9 & 136 \\end{array}\\right) \\xrightarrow{\\substack{\\frac{1}{2}r_2 \\\\ r_3 - 2r_1}} \\left(\\begin{array}{ccc|c} 3 & 4 & 5 & 66 \\\\ 2 & 0 & -1 & 4 \\\\ 2 & 0 & -1 & 4 \\end{array}\\right)$$\n$$\\xrightarrow{r_3 - r_2} \\left(\\begin{array}{ccc|c} 3 & 4 & 5 & 66 \\\\ 2 & 0 & -1 & 4 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 0 & -\\frac{1}{2} & 2 \\\\ 0 & 1 & \\frac{13}{8} & 15 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right)$$\n可见 $R(A) = R(\\overline{A}) = 2 < 3$，方程组有无穷多组解：\n$$\\begin{cases} x = 2 + \\frac{1}{2}z, \\\\ y = 15 - \\frac{13}{8}z. \\end{cases}$$\n为使 $x, y, z$ 均为**非负整数**，令 $z = 8k$（$k$ 为整数），得 $x = 2 + 4k,\\ y = 15 - 13k,\\ z = 8k$。\n由 $x \\ge 0,\\ y \\ge 0,\\ z \\ge 0$ 得 $0 \\le k \\le \\frac{15}{13}$，故 $k$ 仅能取 **$0$ 或 $1$**：\n- **$k = 0$**：$A$ 方案 **$2$ 次**、$B$ 方案 **$15$ 次**、$C$ 方案 **$0$ 次**；\n- **$k = 1$**：$A$ 方案 **$6$ 次**、$B$ 方案 **$2$ 次**、$C$ 方案 **$8$ 次**。\n**答**：**可以设计**，其中一种方案为：**$A$ 方案 $6$ 次、$B$ 方案 $2$ 次、$C$ 方案 $8$ 次**（或 $A$ 方案 $2$ 次、$B$ 方案 $15$ 次、$C$ 方案 $0$ 次）。",
+      "explanation": "**验算**：方案 $(6, 2, 8)$：$a = 18+8+40 = 66$，$b = 42+8+24 = 74$，$c = 48+16+72 = 136$；方案 $(2, 15, 0)$：$a = 6+60 = 66$，$b = 14+60 = 74$，$c = 16+120 = 136$。两种均完全精确！"
+    },
+    {
+      "uid": "S12-05",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "销售定价线性方程组",
+      "source": "专项十二 · 应用原题5",
+      "stem": "某电器公司的三个销售之星小邓、小王和小李，一周内销售甲、乙、丙三种电器的数量及总价见下表，问甲、乙、丙 3 种电器的售价各多少元？",
+      "table": {
+        "headers": [
+          "销售员 \\ 类型",
+          "甲",
+          "乙",
+          "丙",
+          "总价（千元）"
+        ],
+        "rows": [
+          [
+            "小邓",
+            "1",
+            "1",
+            "2",
+            "40"
+          ],
+          [
+            "小王",
+            "3",
+            "2",
+            "3",
+            "80"
+          ],
+          [
+            "小李",
+            "2",
+            "3",
+            "4",
+            "90"
+          ]
+        ]
+      },
+      "answer": "**解：**\n设甲、乙、丙三种电器的售价分别为 $x,\\ y,\\ z$（单位：**千元**），列方程组：\n$$\\begin{cases} x + y + 2z = 40, \\\\ 3x + 2y + 3z = 80, \\\\ 2x + 3y + 4z = 90. \\end{cases}$$\n对增广矩阵做初等行变换：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 3 & 2 & 3 & 80 \\\\ 2 & 3 & 4 & 90 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 3r_1 \\\\ r_3 - 2r_1}} \\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 0 & -1 & -3 & -40 \\\\ 0 & 1 & 0 & 10 \\end{array}\\right)$$\n$$\\xrightarrow{\\substack{r_2 \\leftrightarrow r_3 \\\\ r_3 + r_2}} \\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 0 & 1 & 0 & 10 \\\\ 0 & 0 & -3 & -30 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 0 & 0 & 10 \\\\ 0 & 1 & 0 & 10 \\\\ 0 & 0 & 1 & 10 \\end{array}\\right)$$\n得唯一解 $x = 10,\\ y = 10,\\ z = 10$（千元）。\n**答**：甲、乙、丙三种电器的售价均为 **$10000$ 元**。",
+      "explanation": "**对比提示**：本题与 S12-01 只有小王的总价从 $77$ 千元改为 $80$ 千元，结果立即变为整齐的 $(10, 10, 10)$ 千元。验算：$10+10+20=40$，$30+20+30=80$，$20+30+40=90$。"
+    },
+    {
+      "uid": "S12-06",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "配比混合（线性表示）",
+      "source": "专项十二 · 应用原题6",
+      "stem": "一种香料由三种原材料 $A, B, C$ 混合而成。现有三种规格，三种原料比例分别为 $1:2:2$ 和 $2:3:1$ 及 $2:1:2$，现需要三种原料比例为 $6:8:7$ 的第四种规格的香料，问第四种规格香料能否由前三种规格香料按一定比例混合而成？如果可以，混合比例是多少？",
+      "answer": "**解：**\n设三种规格香料各取 $x,\\ y,\\ z$ 份，按原料 $A, B, C$ 列方程组：\n$$\\begin{cases} x + 2y + 2z = 6, \\\\ 2x + 3y + z = 8, \\\\ 2x + y + 2z = 7. \\end{cases}$$\n对增广矩阵做初等行变换：\n$$\\left(\\begin{array}{ccc|c} 1 & 2 & 2 & 6 \\\\ 2 & 3 & 1 & 8 \\\\ 2 & 1 & 2 & 7 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 2r_1 \\\\ r_3 - 2r_1}} \\left(\\begin{array}{ccc|c} 1 & 2 & 2 & 6 \\\\ 0 & -1 & -3 & -4 \\\\ 0 & -3 & -2 & -5 \\end{array}\\right) \\xrightarrow{r_3 - 3r_2} \\left(\\begin{array}{ccc|c} 1 & 2 & 2 & 6 \\\\ 0 & -1 & -3 & -4 \\\\ 0 & 0 & 7 & 7 \\end{array}\\right)$$\n自下而上回代得 $z = 1,\\ y = 4 - 3(1) = 1,\\ x = 6 - 2(1) - 2(1) = 2$。\n由于 $x, y, z$ 均为正数，\n**答**：**可以**，混合比例为 **$2 : 1 : 1$**。",
+      "explanation": "**验算**：$2(1,2,2) + 1(2,3,1) + 1(2,1,2) = (2+2+2,\\ 4+3+1,\\ 4+1+2) = (6, 8, 7)$，完全准确。"
+    },
+    {
+      "uid": "S12-07",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "利润求解（范德蒙德系数阵）",
+      "source": "专项十二 · 应用原题8",
+      "stem": "某超市对三种商品进行大甩卖——A 商品、B 商品和 C 商品。有三位店员对商品进行促销，每个人卖出的个数和总利润如下表所示。请问，A 商品、B 商品和 C 商品的利润分别是多少元？（促销商品利润有正有负）",
+      "table": {
+        "headers": [
+          "顾客 \\ 饮料",
+          "A 商品",
+          "B 商品",
+          "C 商品",
+          "总利润（千元）"
+        ],
+        "rows": [
+          [
+            "小邓",
+            "1",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "小王",
+            "1",
+            "2",
+            "4",
+            "3"
+          ],
+          [
+            "小李",
+            "1",
+            "3",
+            "9",
+            "5"
+          ]
+        ]
+      },
+      "answer": "**解：**\n设 A、B、C 三种商品的单件利润分别为 $x,\\ y,\\ z$（单位：**千元**），列方程组：\n$$\\begin{cases} x + y + z = 2, \\\\ x + 2y + 4z = 3, \\\\ x + 3y + 9z = 5. \\end{cases}$$\n对增广矩阵做初等行变换：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\\\ 1 & 2 & 4 & 3 \\\\ 1 & 3 & 9 & 5 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - r_1 \\\\ r_3 - r_1}} \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 2 & 8 & 3 \\end{array}\\right) \\xrightarrow{r_3 - 2r_2} \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & 2 & 1 \\end{array}\\right)$$\n回代得：$z = \\frac{1}{2}$，$y = 1 - \\frac{3}{2} = -\\frac{1}{2}$，$x = 2 - (-\\frac{1}{2}) - \\frac{1}{2} = 2$（单位：千元）。\n**答**：A、B、C 三种商品的利润分别为 **$2000$ 元、$-500$ 元（亏损 $500$ 元）、$500$ 元**。",
+      "explanation": "**提示**：系数矩阵是转置的范德蒙德矩阵（$|A| = (2-1)(3-1)(3-2) = 2 \\ne 0$），解唯一。注意题目单位为“千元”，且允许利润为负！验算：$2-0.5+0.5=2$，$2-1+2=3$，$2-1.5+4.5=5$。"
+    },
+    {
+      "uid": "S12-08",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "利润求解（范德蒙德系数阵）",
+      "source": "专项十二 · 应用原题9",
+      "stem": "某超市对三种商品进行大甩卖——A 商品、B 商品和 C 商品。有三位店员对商品进行促销，每个人卖出的个数和总利润如下表所示。请问，A 商品、B 商品和 C 商品的利润分别是多少元？（促销商品利润有正有负）",
+      "table": {
+        "headers": [
+          "顾客 \\ 饮料",
+          "A 商品",
+          "B 商品",
+          "C 商品",
+          "总利润（千元）"
+        ],
+        "rows": [
+          [
+            "小邓",
+            "1",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "小王",
+            "1",
+            "2",
+            "4",
+            "3"
+          ],
+          [
+            "小李",
+            "1",
+            "3",
+            "9",
+            "5"
+          ]
+        ]
+      },
+      "answer": "**解：**\n设 A、B、C 三种商品的单件利润分别为 $x,\\ y,\\ z$（单位：**千元**），列方程组：\n$$\\begin{cases} x + y + z = 2, \\\\ x + 2y + 4z = 3, \\\\ x + 3y + 9z = 5. \\end{cases}$$\n消元过程同 S12-07：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\\\ 1 & 2 & 4 & 3 \\\\ 1 & 3 & 9 & 5 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & 2 & 1 \\end{array}\\right)$$\n解得 $x = 2,\\ y = -\\frac{1}{2},\\ z = \\frac{1}{2}$（千元）。\n**答**：A、B、C 三种商品的利润分别为 **$2000$ 元、$-500$ 元、$500$ 元**。",
+      "explanation": "（注：本题在原专项训练册中与同专项第 8 题即 S12-07 题干及表格完全相同。）"
+    },
+    {
+      "uid": "S12-09",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "车间工时与产量方程组",
+      "source": "专项十二 · 应用原题10",
+      "stem": "某药厂生产 $3$ 种中成药，每件中成药的生产要经过 $3$ 个车间加工。$3$ 个车间每周的工时、每件中成药在各车间需要的工时数如下表所示，问 $3$ 种中成药每周的产量各是多少？",
+      "table": {
+        "headers": [
+          "",
+          "中成药 1",
+          "中成药 2",
+          "中成药 3",
+          "车间工时（时/周）"
+        ],
+        "rows": [
+          [
+            "车间 1",
+            "1",
+            "1",
+            "2",
+            "40"
+          ],
+          [
+            "车间 2",
+            "3",
+            "2",
+            "3",
+            "75"
+          ],
+          [
+            "车间 3",
+            "1",
+            "1",
+            "1",
+            "28"
+          ]
+        ]
+      },
+      "answer": "**解：**\n设中成药 1、2、3 每周的产量分别为 $x,\\ y,\\ z$ 件，按 3 个车间的每周工时列方程组：\n$$\\begin{cases} x + y + 2z = 40, \\\\ 3x + 2y + 3z = 75, \\\\ x + y + z = 28. \\end{cases}$$\n利用第 $1$ 式减第 $3$ 式立得 $z = 40 - 28 = 12$！再做完整矩阵消元验证：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 3 & 2 & 3 & 75 \\\\ 1 & 1 & 1 & 28 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 3r_1 \\\\ r_3 - r_1}} \\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 0 & -1 & -3 & -45 \\\\ 0 & 0 & -1 & -12 \\end{array}\\right)$$\n自下而上回代：$z = 12$；$y = 45 - 3(12) = 9$；$x = 40 - 9 - 2(12) = 7$。\n**答**：中成药 1、2、3 每周的产量分别为 **$7$ 件、$9$ 件、$12$ 件**。",
+      "explanation": "**验算**：车间 1：$7+9+24=40$；车间 2：$21+18+36=75$；车间 3：$7+9+12=28$。全部刚好用完车间工时！"
+    },
+    {
+      "uid": "S12-10",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "利润求解（对称系数阵）",
+      "source": "专项十二 · 应用原题12",
+      "stem": "某超市对三种商品进行大甩卖——A 商品、B 商品和 C 商品。有三位店员对商品进行促销，每个人卖出的个数和总利润如下表所示。请问，A 商品、B 商品和 C 商品的利润分别是多少元？（促销商品利润有正有负）",
+      "table": {
+        "headers": [
+          "顾客 \\ 饮料",
+          "A 商品",
+          "B 商品",
+          "C 商品",
+          "总利润（千元）"
+        ],
+        "rows": [
+          [
+            "小邓",
+            "2",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "小王",
+            "1",
+            "2",
+            "1",
+            "3"
+          ],
+          [
+            "小李",
+            "1",
+            "1",
+            "2",
+            "2"
+          ]
+        ]
+      },
+      "answer": "**解：**\n设 A、B、C 三种商品的单件利润分别为 $x,\\ y,\\ z$（单位：**千元**），列方程组：\n$$\\begin{cases} 2x + y + z = 0, \\\\ x + 2y + z = 3, \\\\ x + y + 2z = 2. \\end{cases}$$\n**技巧（整体求和法）**：三式相加得 $4(x + y + z) = 5 \\implies x + y + z = \\dfrac{5}{4}$。\n用原三式分别减去 $x + y + z = \\dfrac{5}{4}$，立即得：\n$$x = 0 - \\frac{5}{4} = -\\frac{5}{4}, \\qquad y = 3 - \\frac{5}{4} = \\frac{7}{4}, \\qquad z = 2 - \\frac{5}{4} = \\frac{3}{4} \\quad (\\text{千元})$$\n换算为元（乘以 $1000$）：\n**答**：A、B、C 三种商品的利润分别为 **$-1250$ 元（亏损 $1250$ 元）、$1750$ 元、$750$ 元**。",
+      "explanation": "**验算**：小邓 $2(-1250)+1750+750 = 0$；小王 $-1250+2(1750)+750 = 3000$；小李 $-1250+1750+2(750) = 2000$。遇到高度对称的循环方程组，用“全体相加求 $x+y+z$ 再相减”比高斯消元快十倍！"
+    },
+    {
+      "uid": "S12-11",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "配比混合（线性表示）",
+      "source": "专项十二 · 应用原题15",
+      "stem": "一种香料由三种原材料 $A, B, C$ 混合而成。现有三种规格，三种原料比例分别为 $1:2:2$ 和 $2:3:1$ 及 $2:1:2$，现需要三种原料比例为 $6:8:7$ 的第四种规格的香料，问第四种规格香料能否由前三种规格香料按一定比例混合而成？如果可以，混合比例是多少？",
+      "answer": "**解：**\n设分别取前三种规格 $x,\\ y,\\ z$ 份，列方程组并消元（同 S12-06）：\n$$\\begin{cases} x + 2y + 2z = 6, \\\\ 2x + 3y + z = 8, \\\\ 2x + y + 2z = 7. \\end{cases} \\implies \\left(\\begin{array}{ccc|c} 1 & 2 & 2 & 6 \\\\ 0 & -1 & -3 & -4 \\\\ 0 & 0 & 7 & 7 \\end{array}\\right)$$\n解得唯一正数解 $x = 2,\\ y = 1,\\ z = 1$。\n**答**：**可以**，混合比例为 **$2 : 1 : 1$**。",
+      "explanation": "（注：本题在原专项训练册中与同专项第 6 题即 S12-06 题干完全相同。）"
+    },
+    {
+      "uid": "S12-12",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "配比混合（线性表示）",
+      "source": "专项十二 · 应用原题17",
+      "stem": "一种香料由三种原材料 $A, B, C$ 混合而成，现有三种规格，三种原料比例分别为 $1:3:2$ 和 $1:2:3$ 及 $2:3:4$，现需要三种原料比例为 $40:80:90$ 的第四种规格的香料，问第四种规格香料能否由前三种规格香料按一定比例混合而成？如果可以，混合比例是多少？",
+      "answer": "**解：**\n设分别取前三种规格香料 $x,\\ y,\\ z$ 份，按原料 $A, B, C$ 列方程组：\n$$\\begin{cases} x + y + 2z = 40, \\\\ 3x + 2y + 3z = 80, \\\\ 2x + 3y + 4z = 90. \\end{cases}$$\n消元过程同 S12-05：\n$$\\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 40 \\\\ 3 & 2 & 3 & 80 \\\\ 2 & 3 & 4 & 90 \\end{array}\\right) \\longrightarrow \\left(\\begin{array}{ccc|c} 1 & 0 & 0 & 10 \\\\ 0 & 1 & 0 & 10 \\\\ 0 & 0 & 1 & 10 \\end{array}\\right)$$\n解得唯一正数解 $x = 10,\\ y = 10,\\ z = 10$。\n**答**：**可以**，混合比例为 **$10 : 10 : 10 = 1 : 1 : 1$**（三种规格等量混合）。",
+      "explanation": "**验算**：$1(1,3,2) + 1(1,2,3) + 1(2,3,4) = (4, 8, 9)$，扩大 $10$ 倍恰好为 $40:80:90$！"
+    },
+    {
+      "uid": "S12-13",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "道具增减（无解判定）",
+      "source": "专项十二 · 应用原题18",
+      "stem": "一个项目有三种方案，每种方案需要去掉或增加不同长度的 $a$ 道具、$b$ 道具、$c$ 道具：$A$ 种方案需要增加 $4\\text{ cm } a$、$3\\text{ cm } b$、$11\\text{ cm } c$；$B$ 种方案需要增加 $2\\text{ cm } a$、减掉 $1\\text{ cm } b$ 和增加 $3\\text{ cm } c$；$C$ 种需要减少 $1\\text{ cm } a$、增加 $2\\text{ cm } b$。问是否可以设计该项目，使恰增加 $2\\text{ cm } a$、$10\\text{ cm } b$ 和 $8\\text{ cm } c$？若可能的话，写出其中一种。（例如选取 $A$ 方案 $x$ 次，$B$ 方案 $y$ 次，$C$ 方案 $z$ 次）",
+      "answer": "**解：**\n设选取 $A,\\ B,\\ C$ 方案的次数分别为 $x,\\ y,\\ z$。规定“增加”记为正，“减掉/减少”记为负（$C$ 方案未涉及 $c$ 道具，故系数为 $0$），按 $a, b, c$ 道具长度列方程组：\n$$\\begin{cases} 4x + 2y - z = 2, \\\\ 3x - y + 2z = 10, \\\\ 11x + 3y + 0z = 8. \\end{cases}$$\n构造增广矩阵并做初等行变换（先做 $r_3 - 2r_1 - r_2$）：\n$$\\left(\\begin{array}{ccc|c} 4 & 2 & -1 & 2 \\\\ 3 & -1 & 2 & 10 \\\\ 11 & 3 & 0 & 8 \\end{array}\\right) \\xrightarrow{r_3 - 2r_1 - r_2} \\left(\\begin{array}{ccc|c} 4 & 2 & -1 & 2 \\\\ 3 & -1 & 2 & 10 \\\\ 0 & 0 & 0 & -6 \\end{array}\\right)$$\n第 $3$ 行对应矛盾方程 $0x + 0y + 0z = -6$。此时 $R(A) = 2 < 3 = R(\\overline{A})$，方程组**无解**。\n**答**：**不可以**设计出满足该要求的项目方案。",
+      "explanation": "**快速核对**：注意到 $2\\times(\\text{第 1 式}) + (\\text{第 2 式})$ 的左边为 $(8+3)x + (4-1)y + (-2+2)z = 11x + 3y$，正好等于第 3 式左边；但右边为 $2\\times 2 + 10 = 14 \\ne 8$，产生直接矛盾，故无解！"
+    },
+    {
+      "uid": "S12-14",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "道具增减（唯一分数解讨论）",
+      "source": "专项十二 · 应用原题19",
+      "stem": "一个项目有三种方案，每种方案需要去掉或增加不同长度的 $a$ 道具、$b$ 道具、$c$ 道具：$A$ 种方案需要增加 $2\\text{ cm } a$、$1\\text{ cm } b$、减掉 $1\\text{ cm } c$；$B$ 种方案需要增加 $1\\text{ cm } a$、$2\\text{ cm } b$ 和 $3\\text{ cm } c$；$C$ 种需要减掉 $1\\text{ cm } a$、$2\\text{ cm } b$，增加 $2\\text{ cm } c$。问是否可以设计该项目，使恰减掉 $1\\text{ cm } a$、$0\\text{ cm } b$ 和增加 $5\\text{ cm } c$？若可能的话，写出其中一种。（例如选取 $A$ 方案 $x$ 次，$B$ 方案 $y$ 次，$C$ 方案 $z$ 次）",
+      "answer": "**解：**\n设选取 $A,\\ B,\\ C$ 方案的次数分别为 $x,\\ y,\\ z$。“增加”为正、“减掉”为负，列方程组：\n$$\\begin{cases} 2x + y - z = -1, \\\\ x + 2y - 2z = 0, \\\\ -x + 3y + 2z = 5. \\end{cases}$$\n对增广矩阵做初等行变换（先互换 $r_1, r_2$ 使首元为 $1$）：\n$$\\left(\\begin{array}{ccc|c} 1 & 2 & -2 & 0 \\\\ 2 & 1 & -1 & -1 \\\\ -1 & 3 & 2 & 5 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 2r_1 \\\\ r_3 + r_1}} \\left(\\begin{array}{ccc|c} 1 & 2 & -2 & 0 \\\\ 0 & -3 & 3 & -1 \\\\ 0 & 5 & 0 & 5 \\end{array}\\right)$$\n由第 $3$ 行得 $5y = 5 \\implies y = 1$！\n代入第 $2$ 行得 $-3(1) + 3z = -1 \\implies 3z = 2 \\implies z = \\dfrac{2}{3}$；\n代入第 $1$ 行得 $x + 2(1) - 2\\left(\\dfrac{2}{3}\\right) = 0 \\implies x = -\\dfrac{2}{3}$。\n故该方程组有**唯一实数解**：$(x, y, z) = \\left(-\\dfrac{2}{3},\\ 1,\\ \\dfrac{2}{3}\\right)$。\n**答**：\n- 若允许非整数/反向操作（把负数理解为逆向执行），则**可以**，唯一方案为 $x = -\\dfrac{2}{3},\\ y = 1,\\ z = \\dfrac{2}{3}$；\n- 若按实际意义严格要求“选取次数 $x, y, z$ 为**非负整数**”，因唯一解含负分数 $x = -\\dfrac{2}{3}$ 与分数 $z = \\dfrac{2}{3}$，则**不可以**设计。",
+      "explanation": "**验算**：将 $(-\\frac{2}{3}, 1, \\frac{2}{3})$ 代回原方程组：第 1 式 $-\\frac{4}{3}+1-\\frac{2}{3}=-1$；第 2 式 $-\\frac{2}{3}+2-\\frac{4}{3}=0$；第 3 式 $\\frac{2}{3}+3+\\frac{4}{3}=5$，完全精确！\n**易错点**：注意题目描述里“$C$ 种需要减掉 $1\\text{ cm } a$、$2\\text{ cm } b$”，两者都是**减掉**，所以 $a$ 和 $b$ 的系数分别是 $-1$ 和 $-2$；另外作答时把“实数解”与“非负整数次数”两层含义都交代清楚最严谨。"
+    },
+    {
+      "uid": "S12-15",
+      "type": "app",
+      "chapter": 12,
+      "chapterName": "十二、综合应用题专项",
+      "tag": "道具增减（唯一正整数解）",
+      "source": "专项十二 · 应用原题20",
+      "stem": "一个项目有三种方案，每种方案需要去掉或增加不同长度的 $a$ 道具、$b$ 道具、$c$ 道具：$A$ 种方案需要增加 $1\\text{ cm } a$、$2\\text{ cm } b$、$3\\text{ cm } c$；$B$ 种方案需要增加 $2\\text{ cm } a$、$2\\text{ cm } b$ 和增加 $5\\text{ cm } c$；$C$ 种需要增加 $3\\text{ cm } a$、$5\\text{ cm } b$、$1\\text{ cm } c$。问是否可以设计该项目，使恰增加 $61\\text{ cm } a$、$92\\text{ cm } b$ 和 $78\\text{ cm } c$？若可能的话，写出其中一种。（例如选取 $A$ 方案 $x$ 次，$B$ 方案 $y$ 次，$C$ 方案 $z$ 次）",
+      "answer": "**解：**\n设选取 $A,\\ B,\\ C$ 方案的次数分别为 $x,\\ y,\\ z$，依题意列方程组：\n$$\\begin{cases} x + 2y + 3z = 61, \\\\ 2x + 2y + 5z = 92, \\\\ 3x + 5y + z = 78. \\end{cases}$$\n对增广矩阵施以初等行变换：\n$$\\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 61 \\\\ 2 & 2 & 5 & 92 \\\\ 3 & 5 & 1 & 78 \\end{array}\\right) \\xrightarrow{\\substack{r_2 - 2r_1 \\\\ r_3 - 3r_1}} \\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 61 \\\\ 0 & -2 & -1 & -30 \\\\ 0 & -1 & -8 & -105 \\end{array}\\right)$$\n$$\\xrightarrow{\\substack{r_2 \\leftrightarrow r_3 \\\\ -r_2}} \\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 61 \\\\ 0 & 1 & 8 & 105 \\\\ 0 & -2 & -1 & -30 \\end{array}\\right) \\xrightarrow{r_3 + 2r_2} \\left(\\begin{array}{ccc|c} 1 & 2 & 3 & 61 \\\\ 0 & 1 & 8 & 105 \\\\ 0 & 0 & 15 & 180 \\end{array}\\right)$$\n自下而上回代：$z = \\dfrac{180}{15} = 12$；$y = 105 - 8(12) = 9$；$x = 61 - 2(9) - 3(12) = 7$。\n由于 $x, y, z$ 均为正整数，\n**答**：**可以设计**，唯一方案为：**选取 $A$ 方案 $7$ 次、$B$ 方案 $9$ 次、$C$ 方案 $12$ 次**。",
+      "explanation": "**验算**：$a = 7+18+36 = 61$；$b = 14+18+60 = 92$；$c = 21+45+12 = 78$。全部精确满足！"
+    }
+  ]
+}

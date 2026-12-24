@@ -55,6 +55,21 @@ import PaperLayout from '../../layouts/PaperLayout.astro';
           <span class="hub-go">进入复习 →</span>
         </div>
       </a>
+
+      <a href="/QB/linalg/" class="hub-card hub-card-linalg">
+        <div class="hub-card-top">
+          <span class="hub-code p-mono">LINALG · 12 TOPICS</span>
+          <span class="hub-meta">12 大专项 · 180 题全解析</span>
+        </div>
+        <h2 class="hub-card-title p-serif">《线性代数》</h2>
+        <p class="hub-card-desc">
+          覆盖行列式、矩阵运算、逆与伴随、秩与初等变换、线性方程组、向量组、内积正交、特征值与相似矩阵、二次型、证明与综合应用 12 大专项，共 180 题并附逐题详细分步解析与 KaTeX 公式排版。
+        </p>
+        <div class="hub-card-foot">
+          <span class="p-mono">/QB/linalg</span>
+          <span class="hub-go">进入复习 →</span>
+        </div>
+      </a>
     </section>
   </div>
 </PaperLayout>
@@ -165,6 +180,26 @@ import PaperLayout from '../../layouts/PaperLayout.astro';
   }
   .hub-card-prob:hover {
     border-color: var(--p-ok);
+  }
+  .hub-card-linalg {
+    border-top-color: #6b4c9a;
+  }
+  .hub-card-linalg .hub-code,
+  .hub-card-linalg .hub-go {
+    color: #6b4c9a;
+  }
+  .hub-card-linalg:hover {
+    border-color: #6b4c9a;
+  }
+  :global(:root[data-qb-theme='dark']) .hub-card-linalg {
+    border-top-color: #a78bfa;
+  }
+  :global(:root[data-qb-theme='dark']) .hub-card-linalg .hub-code,
+  :global(:root[data-qb-theme='dark']) .hub-card-linalg .hub-go {
+    color: #a78bfa;
+  }
+  :global(:root[data-qb-theme='dark']) .hub-card-linalg:hover {
+    border-color: #a78bfa;
   }
   .hub-card-top {
     display: flex;

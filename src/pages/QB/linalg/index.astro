@@ -1,0 +1,573 @@
+---
+import PaperLayout from '../../../layouts/PaperLayout.astro';
+---
+<PaperLayout
+  title="线性代数分类专项训练与详细解析 · 清雅考卷"
+  description="《线性代数题库分类专项训练》12 大专项共 180 题，覆盖单选、填空、判断、计算、证明与应用题，全量附详细分步解析与 KaTeX 公式排版。"
+  favicon="/QB/linalg/linalg-favicon.svg"
+>
+  <div class="la-wrap">
+    <!-- 顶部学术报头 -->
+    <header class="la-header">
+      <div class="la-brand">
+        <a href="/QB/" class="la-logo p-serif">
+          <img src="/QB/linalg/linalg-favicon.svg" alt="线性代数图标" class="la-logo-img" width="28" height="28" />
+          <span>QB · 复习题库</span>
+        </a>
+        <span class="la-edition">线性代数 · 分类专项训练</span>
+      </div>
+      <nav class="la-nav" aria-label="快捷导航">
+        <a href="/QB/linalg/bank/" class="la-nav-link">专项题库</a>
+        <a href="/QB/linalg/bank/?study=1" class="la-nav-link">全部 180 题背题</a>
+        <a href="/QB/" class="la-nav-link la-nav-dim">题库中心</a>
+        <a href="/" class="la-nav-link la-nav-dim">返回博客</a>
+        <button type="button" class="la-theme-btn" data-qb-theme-toggle>深夜墨卷</button>
+      </nav>
+    </header>
+
+    <!-- 双栏学术封面 Hero -->
+    <section class="la-hero">
+      <div class="la-hero-left">
+        <div class="la-kicker">Linear Algebra · Classified Practice</div>
+        <h1 class="la-title p-serif">
+          线性代数<br />分类专项训练与详细解析
+        </h1>
+        <p class="la-lead">
+          完整收录《线性代数题库分类专项训练》全部 12 个专项、每专项 15 题共 180 题（保留原题号与题型结构）。每道题均经精确有理数验算并配齐详细分步解析，支持矩阵简写填空判分、表格数据展示与背题模式。
+        </p>
+        <div class="la-cta-row">
+          <a href="/QB/linalg/bank/" class="la-btn la-btn-primary">进入专项刷题</a>
+          <a href="/QB/linalg/bank/?study=1" class="la-btn la-btn-outline">开启背题模式</a>
+          <a href="/QB/linalg/bank/?scope=wrong" class="la-btn la-btn-soft" id="la-cta-wrong">查看错题本 (0)</a>
+        </div>
+      </div>
+
+      <!-- 右侧：题库结构与进度明细 -->
+      <aside class="la-spec-card" aria-label="题库结构与进度明细">
+        <div class="la-spec-head">
+          <span class="la-spec-title p-serif">题库结构与进度明细</span>
+          <span class="la-spec-total p-mono" id="la-spec-total">共 180 题</span>
+        </div>
+        <ul class="la-spec-list" id="la-type-list">
+          <li><span class="la-spec-name">单选题</span><span class="la-spec-val p-mono">统计中...</span></li>
+          <li><span class="la-spec-name">填空题</span><span class="la-spec-val p-mono">统计中...</span></li>
+          <li><span class="la-spec-name">判断题</span><span class="la-spec-val p-mono">统计中...</span></li>
+          <li><span class="la-spec-name">计算题</span><span class="la-spec-val p-mono">统计中...</span></li>
+          <li><span class="la-spec-name">证明题</span><span class="la-spec-val p-mono">统计中...</span></li>
+          <li><span class="la-spec-name">应用题</span><span class="la-spec-val p-mono">统计中...</span></li>
+        </ul>
+        <div class="la-spec-progress">
+          <div class="la-spec-prog-top">
+            <span>本地复习进度</span>
+            <span class="p-mono" id="la-prog-text">已刷 0 / 180</span>
+          </div>
+          <div class="la-spec-bar"><i id="la-prog-bar" style="width:0%"></i></div>
+        </div>
+        <div class="la-spec-foot">
+          <span id="la-stat-wrong">错题 0</span>
+          <span id="la-stat-fav">收藏 0</span>
+          <span id="la-stat-acc">正确率 —</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 12 专项直达网格 -->
+    <section class="la-ch-section" aria-label="十二大专项练习直达">
+      <div class="la-ch-head">
+        <h2 class="la-ch-title p-serif">十二大专项直达</h2>
+        <span class="la-ch-sub">点击任意专项即可进入对应的刷题、核对与分步解析页面</span>
+      </div>
+      <div class="la-ch-grid" id="cv-ch-grid">
+        <div class="la-ch-loading">正在读取专项题量统计...</div>
+      </div>
+    </section>
+
+    <footer class="la-footer">
+      <span>所有刷题进度、错题本与收藏夹均保存在当前浏览器本地，与 Java 和概率论题库完全隔离。</span>
+    </footer>
+  </div>
+</PaperLayout>
+
+<script>
+  const STORAGE_KEY = 'tomsawyer:qb:linalg:bank:v1';
+
+  interface ChapterMeta {
+    id: number;
+    name: string;
+    short: string;
+    desc?: string;
+    count: number;
+  }
+
+  interface BankItem {
+    uid: string;
+    chapter: number;
+    type: 'single' | 'fill' | 'judge' | 'calc' | 'proof' | 'app';
+  }
+
+  const TYPE_LABELS: Array<{ key: BankItem['type']; label: string }> = [
+    { key: 'single', label: '单选题' },
+    { key: 'fill', label: '填空题' },
+    { key: 'judge', label: '判断题' },
+    { key: 'calc', label: '计算题' },
+    { key: 'proof', label: '证明题' },
+    { key: 'app', label: '应用题' },
+  ];
+
+  let doneMap: Record<string, boolean> = {};
+  let wrongsLen = 0;
+  let favsLen = 0;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      doneMap = p.done ?? {};
+      wrongsLen = Array.isArray(p.wrongs) ? p.wrongs.length : 0;
+      favsLen = Array.isArray(p.favs) ? p.favs.length : 0;
+    }
+  } catch {
+    /* ignore */
+  }
+
+  const wrongBtn = document.getElementById('la-cta-wrong');
+  if (wrongBtn) wrongBtn.textContent = `查看错题本 (${wrongsLen})`;
+
+  fetch('/QB/linalg/bank.json')
+    .then((r) => r.json())
+    .then((data) => {
+      const items: BankItem[] = Array.isArray(data.items) ? data.items : [];
+      const chapters: ChapterMeta[] = Array.isArray(data.chapters) ? data.chapters : [];
+      const total = items.length;
+      const doneEntries = Object.entries(doneMap).filter(([uid]) => items.some((it) => it.uid === uid));
+      const doneTotal = doneEntries.length;
+      const okTotal = doneEntries.filter(([, ok]) => Boolean(ok)).length;
+      const pctTotal = total > 0 ? Math.round((doneTotal / total) * 100) : 0;
+
+      const totalEl = document.getElementById('la-spec-total');
+      if (totalEl) totalEl.textContent = `共 ${total} 题`;
+
+      const typeListEl = document.getElementById('la-type-list');
+      if (typeListEl) {
+        const counts = data.counts ?? {};
+        typeListEl.innerHTML = TYPE_LABELS.map(
+          ({ key, label }) => `
+            <li>
+              <a href="/QB/linalg/bank/?type=${key}" class="la-spec-link">
+                <span class="la-spec-name">${label}</span>
+                <span class="la-spec-val p-mono">${counts[key] ?? items.filter((it) => it.type === key).length} 题 →</span>
+              </a>
+            </li>
+          `,
+        ).join('');
+      }
+
+      const progText = document.getElementById('la-prog-text');
+      if (progText) progText.textContent = `已刷 ${doneTotal} / ${total}`;
+      const progBar = document.getElementById('la-prog-bar');
+      if (progBar) progBar.style.width = `${pctTotal}%`;
+
+      const wrongEl = document.getElementById('la-stat-wrong');
+      if (wrongEl) wrongEl.textContent = `错题 ${wrongsLen}`;
+      const favEl = document.getElementById('la-stat-fav');
+      if (favEl) favEl.textContent = `收藏 ${favsLen}`;
+      const accEl = document.getElementById('la-stat-acc');
+      if (accEl) accEl.textContent = doneTotal > 0 ? `正确率 ${Math.round((okTotal / doneTotal) * 100)}%` : '正确率 —';
+
+      const grid = document.getElementById('cv-ch-grid');
+      if (grid) {
+        grid.innerHTML = chapters
+          .map((ch) => {
+            const chItems = items.filter((it) => it.chapter === ch.id);
+            const chDone = chItems.filter((it) => it.uid in doneMap).length;
+            const pct = ch.count > 0 ? Math.round((chDone / ch.count) * 100) : 0;
+            const parts: string[] = [];
+            for (const { key, label } of TYPE_LABELS) {
+              const cnt = chItems.filter((it) => it.type === key).length;
+              if (cnt > 0) parts.push(`${label.replace('题', '')} ${cnt}`);
+            }
+            return `
+              <a href="/QB/linalg/bank/?ch=${ch.id}" class="la-ch-card">
+                <div>
+                  <div class="la-ch-card-top">
+                    <span class="la-ch-idx p-mono">TOPIC ${String(ch.id).padStart(2, '0')}</span>
+                    <span class="la-ch-cnt p-mono">${ch.count} 题</span>
+                  </div>
+                  <h3 class="la-ch-name p-serif">${ch.name}</h3>
+                  ${ch.desc ? `<p class="la-ch-desc">${ch.desc}</p>` : ''}
+                </div>
+                <div>
+                  <div class="la-ch-types">${parts.join(' · ')}</div>
+                  <div class="la-ch-bar-wrap">
+                    <div class="la-ch-bar"><i style="width:${pct}%"></i></div>
+                    <span class="p-mono">${chDone}/${ch.count}</span>
+                  </div>
+                </div>
+              </a>
+            `;
+          })
+          .join('');
+      }
+    })
+    .catch(() => {
+      const grid = document.getElementById('cv-ch-grid');
+      if (grid) grid.innerHTML = '<div class="la-ch-loading">专项题量统计读取失败，请刷新重试。</div>';
+    });
+</script>
+
+<style>
+  .la-wrap {
+    --la-accent: #6b4c9a;
+    --la-accent-hover: #563a82;
+    --la-accent-soft: #f2edf8;
+    --la-accent-text: #ffffff;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 56px;
+  }
+  :global(:root[data-qb-theme='dark']) .la-wrap {
+    --la-accent: #a78bfa;
+    --la-accent-hover: #c4b5fd;
+    --la-accent-soft: rgba(167, 139, 250, 0.16);
+    --la-accent-text: #161124;
+  }
+
+  .la-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--p-ink);
+  }
+  .la-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .la-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--la-accent);
+  }
+  .la-logo-img {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .la-edition {
+    font-size: 12px;
+    padding: 2px 9px;
+    border: 1px solid var(--p-border-strong);
+    color: var(--p-muted);
+  }
+  .la-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .la-nav-link {
+    color: var(--p-text);
+  }
+  .la-nav-link:hover {
+    color: var(--la-accent);
+  }
+  .la-nav-dim {
+    color: var(--p-muted);
+  }
+  .la-theme-btn {
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: 5px;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-surface);
+    color: var(--p-ink);
+    cursor: pointer;
+  }
+  .la-theme-btn:hover {
+    border-color: var(--la-accent);
+    color: var(--la-accent);
+  }
+
+  .la-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 36px;
+    align-items: center;
+    padding: 44px 0 38px;
+    border-bottom: 1px solid var(--p-border);
+  }
+  .la-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--la-accent);
+    font-weight: 600;
+  }
+  .la-title {
+    margin: 12px 0 16px;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.28;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  .la-lead {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--p-muted);
+    max-width: 560px;
+  }
+  .la-cta-row {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+  }
+  .la-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .la-btn-primary {
+    background: var(--la-accent);
+    color: var(--la-accent-text);
+    border: 1px solid var(--la-accent);
+  }
+  .la-btn-primary:hover {
+    background: var(--la-accent-hover);
+  }
+  .la-btn-outline {
+    background: var(--p-surface);
+    color: var(--p-ink);
+    border: 1px solid var(--p-border-strong);
+  }
+  .la-btn-outline:hover {
+    border-color: var(--la-accent);
+    color: var(--la-accent);
+  }
+  .la-btn-soft {
+    background: var(--la-accent-soft);
+    color: var(--la-accent);
+    border: 1px solid transparent;
+  }
+  .la-btn-soft:hover {
+    border-color: var(--la-accent);
+  }
+
+  .la-spec-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-top: 3.5px solid var(--la-accent);
+    border-radius: 10px;
+    padding: 22px 24px;
+    box-shadow: var(--p-shadow);
+  }
+  .la-spec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--p-border-strong);
+  }
+  .la-spec-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  .la-spec-total {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 5px;
+    background: var(--la-accent-soft);
+    color: var(--la-accent);
+  }
+  .la-spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  :global(.la-spec-link) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    padding: 2px 4px;
+    border-radius: 4px;
+  }
+  :global(.la-spec-link:hover) {
+    background: var(--la-accent-soft);
+  }
+  .la-spec-name,
+  :global(.la-spec-name) {
+    color: var(--p-ink);
+  }
+  .la-spec-val,
+  :global(.la-spec-val) {
+    color: var(--p-muted);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .la-spec-progress {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--p-border);
+  }
+  .la-spec-prog-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--p-muted);
+    margin-bottom: 6px;
+  }
+  .la-spec-bar {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--p-surface-alt);
+    overflow: hidden;
+  }
+  .la-spec-bar i {
+    display: block;
+    height: 100%;
+    background: var(--la-accent);
+    border-radius: 99px;
+  }
+  .la-spec-foot {
+    margin-top: 14px;
+    padding-top: 11px;
+    border-top: 1px solid var(--p-border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--p-muted);
+  }
+
+  .la-ch-section {
+    margin-top: 38px;
+  }
+  .la-ch-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .la-ch-title {
+    margin: 0;
+    font-size: 21px;
+    color: var(--p-ink);
+  }
+  .la-ch-sub {
+    font-size: 12.5px;
+    color: var(--p-muted);
+  }
+  .la-ch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(242px, 1fr));
+    gap: 15px;
+  }
+  .la-ch-loading {
+    font-size: 13px;
+    color: var(--p-muted);
+  }
+  :global(.la-ch-card) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 17px 19px;
+    border-radius: 9px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    box-shadow: var(--p-shadow);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  :global(.la-ch-card:hover) {
+    transform: translateY(-2px);
+    border-color: var(--la-accent);
+  }
+  :global(.la-ch-card-top) {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    margin-bottom: 7px;
+  }
+  :global(.la-ch-idx) {
+    font-weight: 700;
+    color: var(--la-accent);
+  }
+  :global(.la-ch-cnt) {
+    color: var(--p-muted);
+  }
+  :global(.la-ch-name) {
+    margin: 0 0 6px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--p-ink);
+    line-height: 1.4;
+  }
+  :global(.la-ch-desc) {
+    margin: 0 0 11px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--p-muted);
+  }
+  :global(.la-ch-types) {
+    font-size: 11.5px;
+    color: var(--p-faint);
+    margin-bottom: 10px;
+  }
+  :global(.la-ch-bar-wrap) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--p-faint);
+  }
+  :global(.la-ch-bar) {
+    flex: 1;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--p-surface-alt);
+    overflow: hidden;
+  }
+  :global(.la-ch-bar i) {
+    display: block;
+    height: 100%;
+    background: var(--p-ok);
+    border-radius: 99px;
+  }
+
+  .la-footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--p-border);
+    font-size: 12.5px;
+    color: var(--p-faint);
+    text-align: center;
+  }
+  @media (max-width: 900px) {
+    .la-hero {
+      grid-template-columns: 1fr;
+      padding: 32px 0;
+    }
+  }
+</style>
