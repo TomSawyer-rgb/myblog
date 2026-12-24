@@ -1,0 +1,11 @@
+---
+import LinalgExam from '../../../components/qb/LinalgExam.astro';
+import { LINALG_PAPERS } from '../../../data/qb/linalg-papers';
+
+const paperA = LINALG_PAPERS.find((p) => p.id === 'paper-a')!;
+---
+<LinalgExam
+  paper={paperA}
+  otherPaperHref="/QB/linalg/bank/"
+  otherPaperLabel="查阅 180 题专项库"
+/>

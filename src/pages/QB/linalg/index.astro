@@ -17,6 +17,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
         <span class="la-edition">线性代数 · 分类专项训练</span>
       </div>
       <nav class="la-nav" aria-label="快捷导航">
+        <a href="/QB/linalg/paper-a/" class="la-nav-link">模拟卷 A</a>
         <a href="/QB/linalg/bank/" class="la-nav-link">专项题库</a>
         <a href="/QB/linalg/bank/?study=1" class="la-nav-link">全部 180 题背题</a>
         <a href="/QB/" class="la-nav-link la-nav-dim">题库中心</a>
@@ -36,7 +37,8 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
           完整收录《线性代数题库分类专项训练》全部 12 个专项、每专项 15 题共 180 题（保留原题号与题型结构）。每道题均经精确有理数验算并配齐详细分步解析，支持矩阵简写填空判分、表格数据展示与背题模式。
         </p>
         <div class="la-cta-row">
-          <a href="/QB/linalg/bank/" class="la-btn la-btn-primary">进入专项刷题</a>
+          <a href="/QB/linalg/paper-a/" class="la-btn la-btn-primary">开始模拟卷 A</a>
+          <a href="/QB/linalg/bank/" class="la-btn la-btn-outline">进入专项刷题</a>
           <a href="/QB/linalg/bank/?study=1" class="la-btn la-btn-outline">开启背题模式</a>
           <a href="/QB/linalg/bank/?scope=wrong" class="la-btn la-btn-soft" id="la-cta-wrong">查看错题本 (0)</a>
         </div>
@@ -69,6 +71,53 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
           <span id="la-stat-acc">正确率 —</span>
         </div>
       </aside>
+    </section>
+
+    <!-- 双入口卷册卡片区 -->
+    <section class="la-cards" aria-label="模拟考试与专项题库入口">
+      <a href="/QB/linalg/paper-a/" class="la-card la-card-a">
+        <div>
+          <div class="la-card-top">
+            <span class="la-card-code p-mono">PAPER A</span>
+            <span class="la-card-sub">38 题 · 120 分钟 · 满分 100 分</span>
+          </div>
+          <h2 class="la-card-title p-serif">期末模拟卷 A</h2>
+          <p class="la-card-desc">
+            源自《线性代数高频考点精选》（89 题），严格覆盖单选（10×2）+ 填空（10×2）+ 判断（10×1）+ 计算（6×6）+ 证明（1×6）+ 应用（1×8），支持矩阵简写判分与分步自评。
+          </p>
+          <div class="la-tags">
+            <span>高频考点全覆盖</span>
+            <span>自动判分 + 自评</span>
+            <span>单题 / 整卷双模式</span>
+          </div>
+        </div>
+        <div class="la-card-foot">
+          <span class="la-stat p-mono" id="stat-linalg-a">进度：未开始</span>
+          <span class="la-enter">进入考场 →</span>
+        </div>
+      </a>
+
+      <a href="/QB/linalg/bank/" class="la-card la-card-bank">
+        <div>
+          <div class="la-card-top">
+            <span class="la-card-code p-mono">TOPIC BANK</span>
+            <span class="la-card-sub" id="la-bank-card-sub">12 大专项 · 共 180 题</span>
+          </div>
+          <h2 class="la-card-title p-serif">12 专项分类题库</h2>
+          <p class="la-card-desc">
+            完整收录 12 大专项 × 15 题共 180 题，覆盖行列式、矩阵运算、逆与伴随、秩与变换、方程组、向量组、正交、特征值、二次型、证明与综合应用，全题配详细分步解析。
+          </p>
+          <div class="la-tags">
+            <span>按专项刷题</span>
+            <span>矩阵填空判分</span>
+            <span>自动错题本</span>
+          </div>
+        </div>
+        <div class="la-card-foot">
+          <span class="la-stat p-mono" id="stat-linalg-bank">加载统计中...</span>
+          <span class="la-enter">打开题库 →</span>
+        </div>
+      </a>
     </section>
 
     <!-- 12 专项直达网格 -->
@@ -132,6 +181,34 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
   const wrongBtn = document.getElementById('la-cta-wrong');
   if (wrongBtn) wrongBtn.textContent = `查看错题本 (${wrongsLen})`;
 
+  function countPaperProgress(key: string): string {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return '进度：未开始';
+      const st = JSON.parse(raw);
+      const s = Object.keys(st.single ?? {}).length;
+      const f = Object.values(st.fill ?? {}).filter((v: any) => Array.isArray(v) && v.some((x) => x && x.trim())).length;
+      const j = Object.keys(st.judge ?? {}).length;
+      const subjSet = new Set([
+        ...Object.entries(st.calcDraft ?? {}).filter(([, v]) => typeof v === 'string' && v.trim().length > 0).map(([k]) => k),
+        ...Object.keys(st.calcScore ?? {}),
+        ...Object.entries(st.proofDraft ?? {}).filter(([, v]) => typeof v === 'string' && v.trim().length > 0).map(([k]) => k),
+        ...Object.keys(st.proofScore ?? {}),
+        ...Object.entries(st.appDraft ?? {}).filter(([, v]) => typeof v === 'string' && v.trim().length > 0).map(([k]) => k),
+        ...Object.keys(st.appScore ?? {}),
+      ]);
+      const answered = s + f + j + subjSet.size;
+      if (st.submitted) return `已交卷 · 作答 ${answered} / 38`;
+      if (answered === 0) return '进度：未开始';
+      return `进行中：已答 ${answered} / 38`;
+    } catch {
+      return '进度：未开始';
+    }
+  }
+
+  const statA = document.getElementById('stat-linalg-a');
+  if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:linalg:v1:paper-a');
+
   fetch('/QB/linalg/bank.json')
     .then((r) => r.json())
     .then((data) => {
@@ -172,6 +249,11 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
       if (favEl) favEl.textContent = `收藏 ${favsLen}`;
       const accEl = document.getElementById('la-stat-acc');
       if (accEl) accEl.textContent = doneTotal > 0 ? `正确率 ${Math.round((okTotal / doneTotal) * 100)}%` : '正确率 —';
+
+      const bankSub = document.getElementById('la-bank-card-sub');
+      if (bankSub) bankSub.textContent = `${chapters.length} 大专项 · 共 ${total} 题`;
+      const statBank = document.getElementById('stat-linalg-bank');
+      if (statBank) statBank.textContent = `已刷 ${doneTotal} / ${total} · 错题 ${wrongsLen} · 收藏 ${favsLen}`;
 
       const grid = document.getElementById('cv-ch-grid');
       if (grid) {
@@ -460,6 +542,104 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
     color: var(--p-muted);
   }
 
+  .la-cards {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .la-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-radius: 10px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    box-shadow: var(--p-shadow);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .la-card:hover {
+    transform: translateY(-2px);
+  }
+  .la-card-a {
+    border-top: 3.5px solid var(--la-accent);
+  }
+  .la-card-a .la-card-code,
+  .la-card-a .la-enter {
+    color: var(--la-accent);
+  }
+  .la-card-a:hover {
+    border-color: var(--la-accent);
+  }
+  .la-card-bank {
+    background: var(--p-surface-warm);
+    border-top: 3.5px solid var(--p-ok);
+  }
+  .la-card-bank .la-card-code,
+  .la-card-bank .la-enter {
+    color: var(--p-ok);
+  }
+  .la-card-bank:hover {
+    border-color: var(--p-ok);
+  }
+  .la-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    margin-bottom: 9px;
+  }
+  .la-card-code {
+    font-weight: 700;
+  }
+  .la-card-sub {
+    color: var(--p-muted);
+  }
+  .la-card-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--p-ink);
+  }
+  .la-card-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--p-muted);
+  }
+  .la-tags {
+    margin-top: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .la-tags span {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
+  }
+  .la-card-foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--p-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .la-stat {
+    color: var(--p-muted);
+  }
+  .la-enter {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
   .la-ch-section {
     margin-top: 38px;
   }
@@ -568,6 +748,9 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
     .la-hero {
       grid-template-columns: 1fr;
       padding: 32px 0;
+    }
+    .la-cards {
+      grid-template-columns: 1fr;
     }
   }
 </style>
