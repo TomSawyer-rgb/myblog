@@ -1,0 +1,23 @@
+---
+import LinalgBankView from '../../../components/qb/LinalgBankView.astro';
+---
+<LinalgBankView
+  pageTitle="线性代数高频考点精选题库 · 清雅考卷"
+  pageDescription="《线性代数高频考点精选与详细解析》6 大模块 89 题全量检索与刷题页：完整保留原题库题号、核心考点提炼、详细分步解析、矩阵简写判分、错题本与背题模式。"
+  heading="线性代数高频考点精选 (89 题)"
+  dataUrl="/QB/linalg/highfreq.json"
+  storageKey="tomsawyer:qb:linalg:highfreq:v1"
+  searchPlaceholder="搜索原题号、核心考点、知识点或公式（如 HF-35、原题库第 17 题、伴随矩阵、正交、二次型）..."
+  chapterFilterLabel="模块筛选"
+  allChaptersLabel="全部模块"
+  loadingText="正在加载线性代数高频考点精选题库，请稍候..."
+  clearConfirmText="确定清空线性代数高频考点精选题库的刷题进度、错题本与收藏夹吗？"
+  allPageSizeValue={89}
+  allPageSizeLabel="全部 89 题"
+  accentVariant="amber"
+  navLinks={[
+    { href: '/QB/linalg/paper-a/', label: '模拟卷 A' },
+    { href: '/QB/linalg/bank/', label: '180 题专项库' },
+    { href: '/QB/', label: '题库中心' },
+  ]}
+/>

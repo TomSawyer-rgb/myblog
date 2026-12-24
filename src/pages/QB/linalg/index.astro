@@ -2,8 +2,8 @@
 import PaperLayout from '../../../layouts/PaperLayout.astro';
 ---
 <PaperLayout
-  title="线性代数分类专项训练与详细解析 · 清雅考卷"
-  description="《线性代数题库分类专项训练》12 大专项共 180 题，覆盖单选、填空、判断、计算、证明与应用题，全量附详细分步解析与 KaTeX 公式排版。"
+  title="线性代数复习题库 · 清雅考卷"
+  description="《线性代数》期末模拟卷 A（38 题/100 分）、高频考点精选与详细解析（6 大模块 89 题）与分类专项训练（12 大专项 180 题），全量附详细分步解析与 KaTeX 公式排版。"
   favicon="/QB/linalg/linalg-favicon.svg"
 >
   <div class="la-wrap">
@@ -18,6 +18,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
       </div>
       <nav class="la-nav" aria-label="快捷导航">
         <a href="/QB/linalg/paper-a/" class="la-nav-link">模拟卷 A</a>
+        <a href="/QB/linalg/highfreq/" class="la-nav-link">高频精选 89 题</a>
         <a href="/QB/linalg/bank/" class="la-nav-link">专项题库</a>
         <a href="/QB/linalg/bank/?study=1" class="la-nav-link">全部 180 题背题</a>
         <a href="/QB/" class="la-nav-link la-nav-dim">题库中心</a>
@@ -34,10 +35,11 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
           线性代数<br />分类专项训练与详细解析
         </h1>
         <p class="la-lead">
-          完整收录《线性代数题库分类专项训练》全部 12 个专项、每专项 15 题共 180 题（保留原题号与题型结构）。每道题均经精确有理数验算并配齐详细分步解析，支持矩阵简写填空判分、表格数据展示与背题模式。
+          完整收录期末模拟卷 A（38 题 / 100 分）、《线性代数高频考点精选与详细解析》（6 大模块 89 题）与《线性代数题库分类专项训练》（12 专项 180 题）。每道题均经精确有理数验算并配齐详细分步解析，支持矩阵简写填空判分、表格数据展示与背题模式。
         </p>
         <div class="la-cta-row">
           <a href="/QB/linalg/paper-a/" class="la-btn la-btn-primary">开始模拟卷 A</a>
+          <a href="/QB/linalg/highfreq/" class="la-btn la-btn-outline">高频精选 89 题</a>
           <a href="/QB/linalg/bank/" class="la-btn la-btn-outline">进入专项刷题</a>
           <a href="/QB/linalg/bank/?study=1" class="la-btn la-btn-outline">开启背题模式</a>
           <a href="/QB/linalg/bank/?scope=wrong" class="la-btn la-btn-soft" id="la-cta-wrong">查看错题本 (0)</a>
@@ -73,8 +75,8 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
       </aside>
     </section>
 
-    <!-- 双入口卷册卡片区 -->
-    <section class="la-cards" aria-label="模拟考试与专项题库入口">
+    <!-- 三入口卷册卡片区 -->
+    <section class="la-cards" aria-label="模拟考试、高频精选与专项题库入口">
       <a href="/QB/linalg/paper-a/" class="la-card la-card-a">
         <div>
           <div class="la-card-top">
@@ -94,6 +96,28 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
         <div class="la-card-foot">
           <span class="la-stat p-mono" id="stat-linalg-a">进度：未开始</span>
           <span class="la-enter">进入考场 →</span>
+        </div>
+      </a>
+
+      <a href="/QB/linalg/highfreq/" class="la-card la-card-hf">
+        <div>
+          <div class="la-card-top">
+            <span class="la-card-code p-mono">HIGH-FREQ BANK</span>
+            <span class="la-card-sub">6 大模块 · 共 89 题</span>
+          </div>
+          <h2 class="la-card-title p-serif">高频考点精选题库</h2>
+          <p class="la-card-desc">
+            完整收录《线性代数高频考点精选与详细解析》全部 89 题，按 6 大知识模块编排，保留原题库题号、核心考点高亮与分步解析，本地进度与 180 题专项库独立保存。
+          </p>
+          <div class="la-tags">
+            <span>核心考点提炼</span>
+            <span>保留原题库题号</span>
+            <span>矩阵判分 + 背题</span>
+          </div>
+        </div>
+        <div class="la-card-foot">
+          <span class="la-stat p-mono" id="stat-linalg-hf">加载统计中...</span>
+          <span class="la-enter">进入精选 →</span>
         </div>
       </a>
 
@@ -208,6 +232,36 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
 
   const statA = document.getElementById('stat-linalg-a');
   if (statA) statA.textContent = countPaperProgress('tomsawyer:qb:linalg:v1:paper-a');
+
+  const HF_STORAGE_KEY = 'tomsawyer:qb:linalg:highfreq:v1';
+  let hfDoneMap: Record<string, boolean> = {};
+  let hfWrongsLen = 0;
+  let hfFavsLen = 0;
+  try {
+    const rawHf = localStorage.getItem(HF_STORAGE_KEY);
+    if (rawHf) {
+      const p = JSON.parse(rawHf);
+      hfDoneMap = p.done ?? {};
+      hfWrongsLen = Array.isArray(p.wrongs) ? p.wrongs.length : 0;
+      hfFavsLen = Array.isArray(p.favs) ? p.favs.length : 0;
+    }
+  } catch {
+    /* ignore */
+  }
+
+  fetch('/QB/linalg/highfreq.json')
+    .then((r) => r.json())
+    .then((data) => {
+      const items: BankItem[] = Array.isArray(data.items) ? data.items : [];
+      const total = items.length;
+      const doneTotal = Object.keys(hfDoneMap).filter((uid) => items.some((it) => it.uid === uid)).length;
+      const statHf = document.getElementById('stat-linalg-hf');
+      if (statHf) statHf.textContent = `已刷 ${doneTotal} / ${total} · 错题 ${hfWrongsLen} · 收藏 ${hfFavsLen}`;
+    })
+    .catch(() => {
+      const statHf = document.getElementById('stat-linalg-hf');
+      if (statHf) statHf.textContent = '统计读取失败';
+    });
 
   fetch('/QB/linalg/bank.json')
     .then((r) => r.json())
@@ -545,7 +599,7 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
   .la-cards {
     margin-top: 30px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
   .la-card {
@@ -571,6 +625,20 @@ import PaperLayout from '../../../layouts/PaperLayout.astro';
   }
   .la-card-a:hover {
     border-color: var(--la-accent);
+  }
+  .la-card-hf {
+    --la-hf-accent: #b45309;
+    border-top: 3.5px solid var(--la-hf-accent);
+  }
+  :global(:root[data-qb-theme='dark']) .la-card-hf {
+    --la-hf-accent: #f59e0b;
+  }
+  .la-card-hf .la-card-code,
+  .la-card-hf .la-enter {
+    color: var(--la-hf-accent);
+  }
+  .la-card-hf:hover {
+    border-color: var(--la-hf-accent);
   }
   .la-card-bank {
     background: var(--p-surface-warm);

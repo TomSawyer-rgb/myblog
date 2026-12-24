@@ -1,0 +1,1489 @@
+---
+import PaperLayout from '../../layouts/PaperLayout.astro';
+
+export interface BankNavLink {
+  href: string;
+  label: string;
+}
+
+export interface Props {
+  pageTitle: string;
+  pageDescription: string;
+  heading: string;
+  dataUrl: string;
+  storageKey: string;
+  searchPlaceholder: string;
+  chapterFilterLabel: string;
+  allChaptersLabel: string;
+  loadingText: string;
+  clearConfirmText: string;
+  allPageSizeValue: number;
+  allPageSizeLabel: string;
+  accentVariant?: 'purple' | 'amber';
+  navLinks: BankNavLink[];
+}
+
+const {
+  pageTitle,
+  pageDescription,
+  heading,
+  dataUrl,
+  storageKey,
+  searchPlaceholder,
+  chapterFilterLabel,
+  allChaptersLabel,
+  loadingText,
+  clearConfirmText,
+  allPageSizeValue,
+  allPageSizeLabel,
+  accentVariant = 'purple',
+  navLinks,
+} = Astro.props;
+
+const clientConfig = JSON.stringify({
+  dataUrl,
+  storageKey,
+  allChaptersLabel,
+  clearConfirmText,
+});
+---
+<PaperLayout
+  title={pageTitle}
+  description={pageDescription}
+  enableMath={true}
+  favicon="/QB/linalg/linalg-favicon.svg"
+>
+  <div
+    class={`bk-wrap la-bank-wrap ${accentVariant === 'amber' ? 'la-bank-amber' : ''}`}
+    data-bank-config={clientConfig}
+  >
+    <!-- 顶部报头 -->
+    <header class="bk-header no-print">
+      <div class="bk-brand">
+        <a href="/QB/linalg/" class="bk-back">← 返回线代总览</a>
+        <div class="bk-title-box">
+          <img src="/QB/linalg/linalg-favicon.svg" alt="线性代数图标" class="bk-logo-img" width="26" height="26" />
+          <h1 class="bk-title p-serif">{heading}</h1>
+          <span class="bk-sub p-mono" id="bk-header-stat">正在加载题库...</span>
+        </div>
+      </div>
+      <div class="bk-top-actions">
+        {navLinks.map((lnk) => (
+          <a href={lnk.href} class="bk-link">{lnk.label}</a>
+        ))}
+        <button type="button" class="bk-btn" id="bk-study-btn" aria-pressed="false">背题模式：关</button>
+        <button type="button" class="bk-btn" data-qb-theme-toggle>深夜墨卷</button>
+      </div>
+    </header>
+
+    <!-- 检索与筛选工作栏 -->
+    <section class="bk-panel no-print" aria-label="题库筛选与搜索">
+      <div class="bk-search-row">
+        <div class="bk-search-box">
+          <span class="bk-search-ico" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="bk-search"
+            class="bk-search-input"
+            placeholder={searchPlaceholder}
+            autocomplete="off"
+          />
+        </div>
+        <div class="bk-scope-group" role="tablist" aria-label="学习状态筛选">
+          <button type="button" class="bk-scope active" data-scope="all">全部</button>
+          <button type="button" class="bk-scope" data-scope="todo">未做</button>
+          <button type="button" class="bk-scope" data-scope="wrong" id="bk-scope-wrong">错题本 (0)</button>
+          <button type="button" class="bk-scope" data-scope="fav" id="bk-scope-fav">收藏夹 (0)</button>
+        </div>
+      </div>
+
+      <!-- 模块 / 专项切换条 -->
+      <div class="bk-row-wrap">
+        <span class="bk-row-lbl">{chapterFilterLabel}</span>
+        <div class="bk-chip-row" id="bk-ch-tabs" role="tablist" aria-label={`按${chapterFilterLabel}`}>
+          <button type="button" class="bk-chip bk-chip-ch active" data-ch="all">
+            {allChaptersLabel} <span class="p-mono" data-ch-cnt="all">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 大题型分类条（计数随当前模块实时联动） -->
+      <div class="bk-row-wrap">
+        <span class="bk-row-lbl">题型筛选</span>
+        <div class="bk-chip-row" id="bk-type-tabs" role="tablist" aria-label="按题型筛选">
+          <button type="button" class="bk-chip active" data-type="all">全部 <span class="p-mono" data-cnt="all">0</span></button>
+          <button type="button" class="bk-chip" data-type="single">单选题 <span class="p-mono" data-cnt="single">0</span></button>
+          <button type="button" class="bk-chip" data-type="fill">填空题 <span class="p-mono" data-cnt="fill">0</span></button>
+          <button type="button" class="bk-chip" data-type="judge">判断题 <span class="p-mono" data-cnt="judge">0</span></button>
+          <button type="button" class="bk-chip" data-type="calc">计算题 <span class="p-mono" data-cnt="calc">0</span></button>
+          <button type="button" class="bk-chip" data-type="proof">证明题 <span class="p-mono" data-cnt="proof">0</span></button>
+          <button type="button" class="bk-chip" data-type="app">应用题 <span class="p-mono" data-cnt="app">0</span></button>
+        </div>
+      </div>
+
+      <!-- 匹配结果与分页大小 -->
+      <div class="bk-meta-row">
+        <span class="bk-match-info" id="bk-match-info">加载中...</span>
+        <div class="bk-meta-right">
+          <label class="bk-size-lbl">
+            每页
+            <select id="bk-page-size" class="bk-select p-mono">
+              <option value="15" selected>15 题</option>
+              <option value="30">30 题</option>
+              <option value="60">60 题</option>
+              <option value={String(allPageSizeValue)}>{allPageSizeLabel}</option>
+            </select>
+          </label>
+          <button type="button" class="bk-text-btn" id="bk-clear-progress">清空刷题记录</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 顶部分页 -->
+    <nav class="bk-pager no-print" id="bk-pager-top" aria-label="顶部分页"></nav>
+
+    <!-- 题目列表 -->
+    <main id="bk-list" class="bk-list">
+      <div class="bk-loading p-serif">{loadingText}</div>
+    </main>
+
+    <!-- 底部分页 -->
+    <nav class="bk-pager no-print" id="bk-pager-bottom" aria-label="底部分页"></nav>
+  </div>
+</PaperLayout>
+
+<script>
+  import {
+    type BankTable,
+    escapeHtml,
+    isFillBlankMatch,
+    onKatexReady,
+    renderMathText,
+    renderTableHtml,
+  } from '../../data/qb/linalg-math';
+
+  type QuestionType = 'single' | 'fill' | 'judge' | 'calc' | 'proof' | 'app';
+
+  interface BankClientConfig {
+    dataUrl: string;
+    storageKey: string;
+    allChaptersLabel: string;
+    clearConfirmText: string;
+  }
+
+  interface BankOption {
+    key: string;
+    text: string;
+  }
+
+  interface ChapterMeta {
+    id: number;
+    name: string;
+    short: string;
+    desc?: string;
+    count: number;
+  }
+
+  interface BankItem {
+    uid: string;
+    type: QuestionType;
+    chapter: number;
+    chapterName: string;
+    tag: string;
+    source?: string;
+    corePoint?: string;
+    stem: string;
+    table?: BankTable;
+    options?: BankOption[];
+    blanks?: string[][];
+    fillMode?: 'matrix' | 'default';
+    answer: string | boolean;
+    explanation?: string;
+  }
+
+  interface BankProgress {
+    done: Record<string, boolean>;
+    wrongs: string[];
+    favs: string[];
+  }
+
+  const rootEl = document.querySelector<HTMLElement>('.bk-wrap');
+  const config: BankClientConfig = JSON.parse(rootEl?.dataset.bankConfig || '{}');
+  const STORAGE_KEY = config.storageKey || 'tomsawyer:qb:linalg:bank:v1';
+  const ALL_CHAPTERS_LABEL = config.allChaptersLabel || '全部专项';
+  const CLEAR_CONFIRM_TEXT = config.clearConfirmText || '确定清空当前题库的刷题进度、错题本与收藏夹吗？';
+
+  const TYPE_LABEL: Record<QuestionType, string> = {
+    single: '单选题',
+    fill: '填空题',
+    judge: '判断题',
+    calc: '计算题',
+    proof: '证明题',
+    app: '应用题',
+  };
+
+  let chapters: ChapterMeta[] = [];
+  let allItems: BankItem[] = [];
+  let activeCh: 'all' | number = 'all';
+  let activeType: 'all' | QuestionType = 'all';
+  let activeScope: 'all' | 'todo' | 'wrong' | 'fav' = 'all';
+  let query = '';
+  let studyMode = false;
+  let pageSize = 15;
+  let currentPage = 1;
+
+  // 解析 URL 参数：?ch=N&type=X&scope=Y&study=1
+  const params = new URLSearchParams(window.location.search);
+  const initCh = params.get('ch');
+  if (initCh && /^\d+$/.test(initCh)) activeCh = Number(initCh);
+  const initType = params.get('type') as QuestionType | null;
+  if (initType && initType in TYPE_LABEL) activeType = initType;
+  const initScope = params.get('scope');
+  if (initScope === 'todo' || initScope === 'wrong' || initScope === 'fav') activeScope = initScope;
+  if (params.get('study') === '1') studyMode = true;
+
+  const userSingle: Record<string, string> = {};
+  const userJudge: Record<string, boolean> = {};
+  const userFill: Record<string, string[]> = {};
+  const checkedUids = new Set<string>();
+  const revealedUids = new Set<string>();
+
+  function loadProgress(): BankProgress {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { done: {}, wrongs: [], favs: [] };
+      const p = JSON.parse(raw);
+      return {
+        done: p.done ?? {},
+        wrongs: Array.isArray(p.wrongs) ? p.wrongs : [],
+        favs: Array.isArray(p.favs) ? p.favs : [],
+      };
+    } catch {
+      return { done: {}, wrongs: [], favs: [] };
+    }
+  }
+
+  function saveProgress(): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  let progress: BankProgress = loadProgress();
+
+  const listEl = document.getElementById('bk-list') as HTMLElement;
+  const headerStatEl = document.getElementById('bk-header-stat') as HTMLElement;
+  const matchInfoEl = document.getElementById('bk-match-info') as HTMLElement;
+  const searchInput = document.getElementById('bk-search') as HTMLInputElement;
+  const studyBtn = document.getElementById('bk-study-btn') as HTMLButtonElement;
+  const scopeWrongBtn = document.getElementById('bk-scope-wrong') as HTMLButtonElement;
+  const scopeFavBtn = document.getElementById('bk-scope-fav') as HTMLButtonElement;
+  const chTabsEl = document.getElementById('bk-ch-tabs') as HTMLElement;
+  const pageSizeSel = document.getElementById('bk-page-size') as HTMLSelectElement;
+  const clearBtn = document.getElementById('bk-clear-progress') as HTMLButtonElement;
+  const pagerTopEl = document.getElementById('bk-pager-top') as HTMLElement;
+  const pagerBottomEl = document.getElementById('bk-pager-bottom') as HTMLElement;
+
+  function syncUrl(): void {
+    const url = new URL(window.location.href);
+    if (activeCh === 'all') url.searchParams.delete('ch');
+    else url.searchParams.set('ch', String(activeCh));
+    if (activeType === 'all') url.searchParams.delete('type');
+    else url.searchParams.set('type', activeType);
+    if (activeScope === 'all') url.searchParams.delete('scope');
+    else url.searchParams.set('scope', activeScope);
+    if (!studyMode) url.searchParams.delete('study');
+    else url.searchParams.set('study', '1');
+    window.history.replaceState({}, '', url.toString());
+  }
+
+  function recordResult(uid: string, ok: boolean): void {
+    progress.done[uid] = ok;
+    if (!ok) {
+      if (!progress.wrongs.includes(uid)) progress.wrongs.push(uid);
+    } else {
+      progress.wrongs = progress.wrongs.filter((x) => x !== uid);
+    }
+    saveProgress();
+  }
+
+  function getChapterItems(): BankItem[] {
+    return activeCh === 'all' ? allItems : allItems.filter((x) => x.chapter === activeCh);
+  }
+
+  function getFiltered(): BankItem[] {
+    const q = query.trim().toLowerCase();
+    return getChapterItems().filter((item) => {
+      if (activeType !== 'all' && item.type !== activeType) return false;
+      if (activeScope === 'todo' && item.uid in progress.done) return false;
+      if (activeScope === 'wrong' && !progress.wrongs.includes(item.uid)) return false;
+      if (activeScope === 'fav' && !progress.favs.includes(item.uid)) return false;
+      if (q) {
+        const hay = [
+          item.uid,
+          item.source ?? '',
+          item.tag,
+          item.corePoint ?? '',
+          item.chapterName,
+          item.stem,
+          ...(item.table ? [...item.table.headers, ...item.table.rows.flat()] : []),
+          ...(item.options?.map((o) => `${o.key} ${o.text}`) ?? []),
+          typeof item.answer === 'string' ? item.answer : '',
+          item.explanation ?? '',
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function buildChapterTabs(): void {
+    const html = [
+      `<button type="button" class="bk-chip bk-chip-ch ${activeCh === 'all' ? 'active' : ''}" data-ch="all">${escapeHtml(ALL_CHAPTERS_LABEL)} <span class="p-mono">${allItems.length}</span></button>`,
+      ...chapters.map(
+        (c) => `
+          <button type="button" class="bk-chip bk-chip-ch ${activeCh === c.id ? 'active' : ''}" data-ch="${c.id}" title="${escapeHtml(c.name)}">
+            ${escapeHtml(c.short)} <span class="p-mono">${c.count}</span>
+          </button>
+        `,
+      ),
+    ];
+    chTabsEl.innerHTML = html.join('');
+  }
+
+  function updateTypeCounts(): void {
+    const chItems = getChapterItems();
+    const counts: Record<'all' | QuestionType, number> = {
+      all: chItems.length,
+      single: 0,
+      fill: 0,
+      judge: 0,
+      calc: 0,
+      proof: 0,
+      app: 0,
+    };
+    for (const it of chItems) counts[it.type] += 1;
+    (Object.keys(counts) as (keyof typeof counts)[]).forEach((k) => {
+      const el = document.querySelector(`[data-cnt="${k}"]`);
+      if (el) el.textContent = String(counts[k]);
+    });
+  }
+
+  function renderCorePoint(item: BankItem): string {
+    if (!item.corePoint) return '';
+    return `<div class="bk-core"><span class="bk-core-lbl">核心考点</span><span class="bk-core-txt">${renderMathText(item.corePoint)}</span></div>`;
+  }
+
+  function renderCard(item: BankItem): string {
+    const isFav = progress.favs.includes(item.uid);
+    const isWrongHist = progress.wrongs.includes(item.uid);
+    const histDone = item.uid in progress.done;
+    const isChecked = checkedUids.has(item.uid);
+    const showAns = studyMode || isChecked || revealedUids.has(item.uid);
+
+    let statusPill = '';
+    if (isWrongHist) {
+      statusPill = `<span class="bk-status err">错题本</span>`;
+    } else if (histDone && progress.done[item.uid]) {
+      statusPill = `<span class="bk-status ok">已掌握</span>`;
+    }
+
+    const tableHtml = item.table ? renderTableHtml(item.table) : '';
+    const coreHtml = renderCorePoint(item);
+
+    let bodyHtml = '';
+    let ansHtml = '';
+
+    if (item.type === 'single' && item.options) {
+      const sel = userSingle[item.uid] ?? '';
+      const std = String(item.answer);
+      bodyHtml = `
+        <div class="bk-opts">
+          ${item.options
+            .map((o) => {
+              const cls = ['bk-opt'];
+              if (sel === o.key) cls.push('selected');
+              if (showAns && o.key === std) cls.push('is-right');
+              if (isChecked && sel === o.key && o.key !== std) cls.push('is-wrong');
+              return `
+                <button type="button" class="${cls.join(' ')}" data-act="single" data-uid="${item.uid}" data-val="${o.key}">
+                  <span class="bk-opt-key p-mono">${o.key}</span>
+                  <span class="bk-opt-txt">${renderMathText(o.text)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        ansHtml = `
+          <div class="bk-ans-bar">
+            <div class="bk-ans-main">标准答案：<strong class="p-mono">${std}</strong></div>
+            ${coreHtml}
+            ${item.explanation ? `<div class="bk-exp"><strong>详细解析：</strong>${renderMathText(item.explanation)}</div>` : ''}
+          </div>
+        `;
+      }
+    } else if (item.type === 'judge') {
+      const has = typeof userJudge[item.uid] === 'boolean';
+      const val = userJudge[item.uid];
+      const std = Boolean(item.answer);
+      const choices = [
+        { v: true, lbl: '✓ 正确（对）' },
+        { v: false, lbl: '✕ 错误（错）' },
+      ];
+      bodyHtml = `
+        <div class="bk-judge-row">
+          ${choices
+            .map((c) => {
+              const sel = has && val === c.v;
+              const cls = ['bk-judge-btn'];
+              if (sel) cls.push('selected');
+              if (showAns && c.v === std) cls.push('is-right');
+              if (isChecked && sel && c.v !== std) cls.push('is-wrong');
+              return `<button type="button" class="${cls.join(' ')}" data-act="judge" data-uid="${item.uid}" data-val="${c.v ? '1' : '0'}">${c.lbl}</button>`;
+            })
+            .join('')}
+        </div>
+      `;
+      if (showAns) {
+        ansHtml = `
+          <div class="bk-ans-bar">
+            <div class="bk-ans-main">标准答案：<strong>${std ? '✓ 正确' : '✕ 错误'}</strong></div>
+            ${coreHtml}
+            ${item.explanation ? `<div class="bk-exp"><strong>详细解析：</strong>${renderMathText(item.explanation)}</div>` : ''}
+          </div>
+        `;
+      }
+    } else if (item.type === 'fill') {
+      const blanks = item.blanks ?? [[String(item.answer)]];
+      const vals = userFill[item.uid] ?? [];
+      const isMatrix = item.fillMode === 'matrix';
+      const ph = isMatrix
+        ? '按行输入矩阵（空格分列、分号分行，如 1 2; 3 4），或直接点“查看解答”'
+        : '输入答案（如 1/2、-3 或 B^-1A^-1）...';
+      bodyHtml = `
+        <div class="bk-fill-list">
+          ${blanks
+            .map((acc, idx) => {
+              const cur = vals[idx] ?? '';
+              const ok = isChecked && isFillBlankMatch(cur, acc, item.fillMode);
+              const cls = ['bk-fill-input', 'p-mono'];
+              if (isMatrix) cls.push('bk-fill-matrix');
+              if (isChecked) cls.push(ok ? 'is-right' : 'is-wrong');
+              return `
+                <label class="bk-fill-row">
+                  <span class="bk-fill-idx p-mono">空 (${idx + 1})</span>
+                  <input type="text" class="${cls.join(' ')}" data-act="fill-input" data-uid="${item.uid}" data-idx="${idx}" value="${escapeHtml(cur)}" placeholder="${escapeHtml(ph)}" autocomplete="off" spellcheck="false" />
+                </label>
+              `;
+            })
+            .join('')}
+        </div>
+        ${
+          !studyMode && !isChecked
+            ? `<div class="bk-check-row">
+                <button type="button" class="bk-check-btn" data-act="check-fill" data-uid="${item.uid}">核对填空答案</button>
+                ${isMatrix ? `<button type="button" class="bk-mini-btn" data-act="mark-done" data-uid="${item.uid}">标为已掌握</button>` : ''}
+              </div>`
+            : ''
+        }
+      `;
+      if (showAns) {
+        ansHtml = `
+          <div class="bk-ans-bar">
+            <div class="bk-ans-main">参考答案：<strong>${renderMathText(String(item.answer))}</strong></div>
+            ${coreHtml}
+            ${item.explanation ? `<div class="bk-exp"><strong>详细解析：</strong>${renderMathText(item.explanation)}</div>` : ''}
+          </div>
+        `;
+      }
+    } else {
+      const ansText = String(item.answer ?? '');
+      if (!showAns) {
+        bodyHtml = `
+          <div class="bk-subj-cta no-print">
+            <button type="button" class="bk-check-btn" data-act="reveal" data-uid="${item.uid}">展开详细分步解答</button>
+          </div>
+        `;
+      } else {
+        ansHtml = `
+          <div class="bk-ref-wrap">
+            <div class="bk-ref-head">
+              <span>${item.type === 'proof' ? '完整证明过程' : '分步参考解答'}</span>
+              <div class="bk-ref-tools no-print">
+                <button type="button" class="bk-mini-btn" data-act="mark-done" data-uid="${item.uid}">标为已掌握</button>
+                <button type="button" class="bk-mini-btn" data-act="toggle-wrong" data-uid="${item.uid}">
+                  ${isWrongHist ? '移出错题本' : '加入错题本'}
+                </button>
+              </div>
+            </div>
+            ${coreHtml}
+            <div class="bk-ref-text">${renderMathText(ansText)}</div>
+            ${item.explanation ? `<div class="bk-exp"><strong>考点与思路：</strong>${renderMathText(item.explanation)}</div>` : ''}
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <article class="bk-card" id="item-${item.uid}">
+        <header class="bk-card-head">
+          <div class="bk-card-meta">
+            <span class="bk-uid p-mono">${item.uid}</span>
+            <span class="bk-ch-tag">${escapeHtml(item.chapterName)}</span>
+            <span class="bk-type-tag">${TYPE_LABEL[item.type]}</span>
+            <span class="bk-topic-tag">${escapeHtml(item.tag)}</span>
+            ${item.source ? `<span class="bk-src-tag">${escapeHtml(item.source)}</span>` : ''}
+            ${statusPill}
+          </div>
+          <div class="bk-card-tools no-print">
+            ${!studyMode ? `<button type="button" class="bk-mini-btn" data-act="reveal" data-uid="${item.uid}">${showAns ? '隐藏答案' : '查看解答'}</button>` : ''}
+            <button type="button" class="bk-fav-btn ${isFav ? 'active' : ''}" data-act="fav" data-uid="${item.uid}">
+              ${isFav ? '★ 已收藏' : '☆ 收藏'}
+            </button>
+          </div>
+        </header>
+        <div class="bk-stem p-serif">${renderMathText(item.stem)}</div>
+        ${tableHtml}
+        ${bodyHtml}
+        ${ansHtml}
+      </article>
+    `;
+  }
+
+  function renderPager(el: HTMLElement, totalPages: number): void {
+    if (totalPages <= 1) {
+      el.innerHTML = '';
+      return;
+    }
+    const pages: (number | '...')[] = [];
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || Math.abs(p - currentPage) <= 2) pages.push(p);
+      else if (pages[pages.length - 1] !== '...') pages.push('...');
+    }
+    el.innerHTML = `
+      <button type="button" class="bk-pg-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}>← 上一页</button>
+      <div class="bk-pg-nums">
+        ${pages
+          .map((p) =>
+            p === '...'
+              ? `<span class="bk-pg-dots">…</span>`
+              : `<button type="button" class="bk-pg-num p-mono ${p === currentPage ? 'active' : ''}" data-page="${p}">${p}</button>`,
+          )
+          .join('')}
+      </div>
+      <button type="button" class="bk-pg-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}>下一页 →</button>
+    `;
+  }
+
+  function render(): void {
+    if (allItems.length === 0) return;
+    const validDone = Object.entries(progress.done).filter(([uid]) => allItems.some((it) => it.uid === uid));
+    const doneCount = validDone.length;
+    const okCount = validDone.filter(([, ok]) => Boolean(ok)).length;
+    const acc = doneCount > 0 ? Math.round((okCount / doneCount) * 100) : 0;
+
+    headerStatEl.textContent = `共 ${allItems.length} 题 · 已刷 ${doneCount} 题${doneCount > 0 ? `（正确率 ${acc}%）` : ''}`;
+    scopeWrongBtn.textContent = `错题本 (${progress.wrongs.length})`;
+    scopeFavBtn.textContent = `收藏夹 (${progress.favs.length})`;
+
+    studyBtn.textContent = studyMode ? '背题模式：开' : '背题模式：关';
+    studyBtn.classList.toggle('active', studyMode);
+    studyBtn.setAttribute('aria-pressed', studyMode ? 'true' : 'false');
+
+    chTabsEl.querySelectorAll<HTMLButtonElement>('.bk-chip-ch').forEach((b) => {
+      b.classList.toggle('active', b.dataset.ch === String(activeCh));
+    });
+    document.querySelectorAll<HTMLButtonElement>('#bk-type-tabs .bk-chip').forEach((b) => {
+      b.classList.toggle('active', b.dataset.type === activeType);
+    });
+    document.querySelectorAll<HTMLButtonElement>('.bk-scope').forEach((b) => {
+      b.classList.toggle('active', b.dataset.scope === activeScope);
+    });
+
+    updateTypeCounts();
+
+    const filtered = getFiltered();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * pageSize;
+    const pageItems = filtered.slice(start, start + pageSize);
+
+    const chNameLabel =
+      activeCh === 'all' ? ALL_CHAPTERS_LABEL : chapters.find((c) => c.id === activeCh)?.name ?? `模块 ${activeCh}`;
+
+    matchInfoEl.textContent =
+      filtered.length === 0
+        ? `${chNameLabel} · 未找到匹配题目`
+        : `${chNameLabel} · 共匹配 ${filtered.length} 题 · 第 ${currentPage} / ${totalPages} 页（第 ${start + 1}–${start + pageItems.length} 题）`;
+
+    if (pageItems.length === 0) {
+      listEl.innerHTML = `<div class="bk-empty p-serif">当前筛选或搜索条件下暂无题目，试试切换模块、题型或清空关键字。</div>`;
+    } else {
+      listEl.innerHTML = pageItems.map(renderCard).join('');
+    }
+
+    renderPager(pagerTopEl, totalPages);
+    renderPager(pagerBottomEl, totalPages);
+  }
+
+  listEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const uid = btn.dataset.uid ?? '';
+    const val = btn.dataset.val ?? '';
+    const item = allItems.find((x) => x.uid === uid);
+    if (!item) return;
+
+    if (act === 'single') {
+      userSingle[uid] = val;
+      checkedUids.add(uid);
+      recordResult(uid, val === String(item.answer));
+      render();
+    } else if (act === 'judge') {
+      const bval = val === '1';
+      userJudge[uid] = bval;
+      checkedUids.add(uid);
+      recordResult(uid, bval === Boolean(item.answer));
+      render();
+    } else if (act === 'check-fill') {
+      const blanks = item.blanks ?? [[String(item.answer)]];
+      const vals = userFill[uid] ?? [];
+      const allOk = blanks.every((acc, i) => isFillBlankMatch(vals[i] ?? '', acc, item.fillMode));
+      checkedUids.add(uid);
+      recordResult(uid, allOk);
+      render();
+    } else if (act === 'reveal') {
+      if (revealedUids.has(uid)) revealedUids.delete(uid);
+      else revealedUids.add(uid);
+      render();
+    } else if (act === 'fav') {
+      if (progress.favs.includes(uid)) progress.favs = progress.favs.filter((x) => x !== uid);
+      else progress.favs.push(uid);
+      saveProgress();
+      render();
+    } else if (act === 'mark-done') {
+      recordResult(uid, true);
+      render();
+    } else if (act === 'toggle-wrong') {
+      if (progress.wrongs.includes(uid)) {
+        progress.wrongs = progress.wrongs.filter((x) => x !== uid);
+      } else {
+        progress.done[uid] = false;
+        progress.wrongs.push(uid);
+      }
+      saveProgress();
+      render();
+    }
+  });
+
+  listEl.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.act === 'fill-input') {
+      const uid = el.dataset.uid ?? '';
+      const idx = Number(el.dataset.idx);
+      const arr = userFill[uid] ? [...userFill[uid]] : [];
+      arr[idx] = el.value;
+      userFill[uid] = arr;
+    }
+  });
+
+  chTabsEl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-ch]');
+    if (!btn) return;
+    const raw = btn.dataset.ch ?? 'all';
+    activeCh = raw === 'all' ? 'all' : Number(raw);
+    currentPage = 1;
+    syncUrl();
+    render();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('#bk-type-tabs .bk-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeType = (btn.dataset.type as typeof activeType) ?? 'all';
+      currentPage = 1;
+      syncUrl();
+      render();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.bk-scope').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeScope = (btn.dataset.scope as typeof activeScope) ?? 'all';
+      currentPage = 1;
+      syncUrl();
+      render();
+    });
+  });
+
+  let searchTimer = 0;
+  searchInput.addEventListener('input', () => {
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(() => {
+      query = searchInput.value;
+      currentPage = 1;
+      render();
+    }, 160);
+  });
+
+  studyBtn.addEventListener('click', () => {
+    studyMode = !studyMode;
+    syncUrl();
+    render();
+  });
+
+  pageSizeSel.addEventListener('change', () => {
+    pageSize = Number(pageSizeSel.value) || 15;
+    currentPage = 1;
+    render();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    if (!window.confirm(CLEAR_CONFIRM_TEXT)) return;
+    progress = { done: {}, wrongs: [], favs: [] };
+    Object.keys(userSingle).forEach((k) => delete userSingle[k]);
+    Object.keys(userJudge).forEach((k) => delete userJudge[k]);
+    Object.keys(userFill).forEach((k) => delete userFill[k]);
+    checkedUids.clear();
+    revealedUids.clear();
+    saveProgress();
+    render();
+  });
+
+  function bindPager(el: HTMLElement): void {
+    el.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-page]');
+      if (!btn || btn.disabled) return;
+      const p = Number(btn.dataset.page);
+      if (p >= 1) {
+        currentPage = p;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }
+  bindPager(pagerTopEl);
+  bindPager(pagerBottomEl);
+
+  fetch(config.dataUrl)
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((data) => {
+      chapters = Array.isArray(data.chapters) ? data.chapters : [];
+      allItems = Array.isArray(data.items) ? data.items : [];
+      if (activeCh !== 'all' && !chapters.some((c) => c.id === activeCh)) {
+        activeCh = 'all';
+      }
+      buildChapterTabs();
+      render();
+      onKatexReady(render);
+    })
+    .catch((err) => {
+      listEl.innerHTML = `<div class="bk-empty">题库加载失败（${escapeHtml(String(err))}），请刷新页面重试。</div>`;
+    });
+</script>
+
+<style is:global>
+  .la-bank-wrap {
+    --la-accent: #6b4c9a;
+    --la-accent-soft: #f2edf8;
+    --la-accent-text: #ffffff;
+  }
+  :root[data-qb-theme='dark'] .la-bank-wrap {
+    --la-accent: #a78bfa;
+    --la-accent-soft: rgba(167, 139, 250, 0.16);
+    --la-accent-text: #161124;
+  }
+
+  .la-bank-amber {
+    --la-accent: #b45309;
+    --la-accent-soft: #fef3c7;
+    --la-accent-text: #ffffff;
+  }
+  :root[data-qb-theme='dark'] .la-bank-amber {
+    --la-accent: #f59e0b;
+    --la-accent-soft: rgba(245, 158, 11, 0.16);
+    --la-accent-text: #1c1304;
+  }
+
+  .bk-wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 22px 64px;
+  }
+  .bk-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--p-ink);
+  }
+  .bk-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .bk-back {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
+  }
+  .bk-back:hover {
+    color: var(--p-ink);
+  }
+  .bk-title-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .bk-logo-img {
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .bk-title {
+    margin: 0;
+    font-size: 20px;
+    color: var(--p-ink);
+  }
+  .bk-sub {
+    font-size: 12.5px;
+    color: var(--la-accent);
+    font-weight: 600;
+  }
+  .bk-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .bk-link {
+    color: var(--p-muted);
+  }
+  .bk-link:hover {
+    color: var(--la-accent);
+  }
+  .bk-btn {
+    font-size: 12.5px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-surface);
+    color: var(--p-ink);
+    cursor: pointer;
+  }
+  .bk-btn:hover,
+  .bk-btn.active {
+    border-color: var(--la-accent);
+    background: var(--la-accent-soft);
+    color: var(--la-accent);
+    font-weight: 600;
+  }
+
+  /* 筛选工作栏 */
+  .bk-panel {
+    margin: 22px 0 18px;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    box-shadow: var(--p-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bk-search-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .bk-search-box {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border-radius: 7px;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-bg);
+  }
+  .bk-search-box:focus-within {
+    border-color: var(--la-accent);
+    background: var(--p-surface);
+  }
+  .bk-search-ico {
+    font-size: 16px;
+    color: var(--p-faint);
+  }
+  .bk-search-input {
+    width: 100%;
+    padding: 9px 0;
+    border: none;
+    background: transparent;
+    color: var(--p-ink);
+    font-size: 14px;
+    outline: none;
+  }
+  .bk-scope-group {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 7px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface-alt);
+    flex-wrap: wrap;
+  }
+  .bk-scope {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--p-muted);
+    cursor: pointer;
+  }
+  .bk-scope.active {
+    background: var(--p-surface);
+    color: var(--p-ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .bk-row-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .bk-row-lbl {
+    font-size: 12px;
+    color: var(--p-faint);
+    font-weight: 600;
+    padding-top: 6px;
+    min-width: 52px;
+  }
+  .bk-chip-row {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .bk-chip {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--p-border);
+    background: var(--p-bg);
+    color: var(--p-muted);
+    cursor: pointer;
+  }
+  .bk-chip span {
+    margin-left: 3px;
+    opacity: 0.78;
+    font-size: 11px;
+  }
+  .bk-chip:hover {
+    border-color: var(--la-accent);
+    color: var(--la-accent);
+  }
+  .bk-chip.active {
+    background: var(--la-accent);
+    border-color: var(--la-accent);
+    color: var(--la-accent-text);
+    font-weight: 600;
+  }
+  .bk-chip-ch.active {
+    background: var(--p-ok);
+    border-color: var(--p-ok);
+    color: #fff;
+  }
+  .bk-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px dashed var(--p-border);
+    font-size: 12.5px;
+    color: var(--p-muted);
+  }
+  .bk-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .bk-select {
+    margin-left: 4px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-surface);
+    color: var(--p-ink);
+    font-size: 12px;
+  }
+  .bk-text-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    font-size: 12px;
+    color: var(--p-muted);
+    cursor: pointer;
+  }
+  .bk-text-btn:hover {
+    color: var(--p-err);
+  }
+
+  /* 题目卡片 */
+  .bk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bk-loading,
+  .bk-empty {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 44px 24px;
+    text-align: center;
+    color: var(--p-muted);
+  }
+  .bk-card {
+    background: var(--p-surface);
+    border: 1px solid var(--p-border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: var(--p-shadow);
+  }
+  .bk-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--p-border);
+  }
+  .bk-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .bk-uid {
+    font-weight: 700;
+    color: var(--la-accent);
+  }
+  .bk-ch-tag,
+  .bk-type-tag,
+  .bk-topic-tag,
+  .bk-src-tag {
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--p-surface-alt);
+    color: var(--p-muted);
+  }
+  .bk-ch-tag {
+    background: var(--la-accent-soft);
+    color: var(--la-accent);
+  }
+  .bk-src-tag {
+    font-size: 11px;
+    background: transparent;
+    border: 1px solid var(--p-border);
+    color: var(--p-faint);
+  }
+  .bk-status {
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .bk-status.ok {
+    background: var(--p-ok-bg);
+    color: var(--p-ok);
+  }
+  .bk-status.err {
+    background: var(--p-err-bg);
+    color: var(--p-err);
+  }
+  .bk-card-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .bk-mini-btn,
+  .bk-fav-btn {
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--p-border);
+    background: var(--p-bg);
+    color: var(--p-muted);
+    cursor: pointer;
+  }
+  .bk-mini-btn:hover,
+  .bk-fav-btn:hover {
+    border-color: var(--la-accent);
+    color: var(--la-accent);
+  }
+  .bk-fav-btn.active {
+    border-color: var(--p-flag);
+    background: var(--p-flag-bg);
+    color: var(--p-flag);
+    font-weight: 600;
+  }
+  .bk-stem {
+    font-size: 15.5px;
+    line-height: 1.95;
+    color: var(--p-ink);
+    margin-bottom: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+  }
+
+  /* 综合应用题数据表格 */
+  .bk-table-wrap {
+    margin: 10px 0 16px;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--p-border-strong);
+  }
+  .bk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    text-align: center;
+    background: var(--p-surface);
+  }
+  .bk-table th,
+  .bk-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--p-border);
+    border-right: 1px solid var(--p-border);
+    white-space: nowrap;
+  }
+  .bk-table th:last-child,
+  .bk-table td:last-child {
+    border-right: none;
+  }
+  .bk-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .bk-table thead th {
+    background: var(--p-surface-alt);
+    color: var(--p-ink);
+    font-weight: 700;
+  }
+  .bk-table tbody td:first-child {
+    font-weight: 600;
+    color: var(--p-ink);
+    background: var(--p-surface-warm);
+  }
+
+  .bk-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bk-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 7px;
+    border: 1px solid var(--p-border);
+    background: var(--p-bg);
+    color: var(--p-text);
+    font-size: 14.5px;
+    line-height: 1.65;
+    cursor: pointer;
+  }
+  .bk-opt:hover {
+    border-color: var(--la-accent);
+    background: var(--p-surface);
+  }
+  .bk-opt-key {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    line-height: 20px;
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-surface);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin-top: 2px;
+  }
+  .bk-opt-txt {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+  }
+  .bk-opt.selected {
+    border-color: var(--la-accent);
+    background: var(--la-accent-soft);
+  }
+  .bk-opt.is-right {
+    border-color: var(--p-ok);
+    background: var(--p-ok-bg);
+    color: var(--p-ink);
+  }
+  .bk-opt.is-right .bk-opt-key {
+    background: var(--p-ok);
+    border-color: var(--p-ok);
+    color: #fff;
+  }
+  .bk-opt.is-wrong {
+    border-color: var(--p-err);
+    background: var(--p-err-bg);
+    color: var(--p-ink);
+  }
+  .bk-opt.is-wrong .bk-opt-key {
+    background: var(--p-err);
+    border-color: var(--p-err);
+    color: #fff;
+  }
+  .bk-judge-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .bk-judge-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--p-border);
+    background: var(--p-bg);
+    color: var(--p-text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .bk-judge-btn:hover {
+    border-color: var(--la-accent);
+  }
+  .bk-judge-btn.selected {
+    border-color: var(--la-accent);
+    background: var(--la-accent-soft);
+    color: var(--la-accent);
+  }
+  .bk-judge-btn.is-right {
+    border-color: var(--p-ok);
+    background: var(--p-ok-bg);
+    color: var(--p-ok);
+  }
+  .bk-judge-btn.is-wrong {
+    border-color: var(--p-err);
+    background: var(--p-err-bg);
+    color: var(--p-err);
+  }
+  .bk-fill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bk-fill-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .bk-fill-idx {
+    font-size: 12px;
+    color: var(--p-muted);
+    min-width: 52px;
+  }
+  .bk-fill-input {
+    flex: 1;
+    min-width: 240px;
+    max-width: 440px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-bg);
+    color: var(--p-ink);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .bk-fill-matrix {
+    max-width: 560px;
+  }
+  .bk-fill-input:focus {
+    border-color: var(--la-accent);
+    background: var(--p-surface);
+  }
+  .bk-fill-input.is-right {
+    border-color: var(--p-ok);
+    background: var(--p-ok-bg);
+  }
+  .bk-fill-input.is-wrong {
+    border-color: var(--p-err);
+    background: var(--p-err-bg);
+  }
+  .bk-check-row,
+  .bk-subj-cta {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .bk-check-btn {
+    font-size: 12.5px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--la-accent);
+    background: var(--la-accent);
+    color: var(--la-accent-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .bk-check-btn:hover {
+    opacity: 0.92;
+  }
+  .bk-ans-bar,
+  .bk-ref-wrap {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: var(--p-surface-warm);
+    border: 1px solid var(--p-border);
+    border-left: 3.5px solid var(--p-ok);
+    font-size: 13.5px;
+  }
+  .bk-ans-main strong {
+    color: var(--p-ok);
+  }
+  .bk-core {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 9px;
+    margin-bottom: 2px;
+    padding: 7px 11px;
+    border-radius: 6px;
+    background: var(--la-accent-soft);
+    color: var(--p-ink);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .bk-core-lbl {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--la-accent);
+    color: var(--la-accent-text);
+    letter-spacing: 0.04em;
+  }
+  .bk-core-txt {
+    flex: 1;
+    min-width: 0;
+  }
+  .bk-ref-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: 700;
+    color: var(--p-ok);
+    margin-bottom: 8px;
+  }
+  .bk-ref-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bk-ref-text {
+    font-size: 14px;
+    line-height: 1.95;
+    color: var(--p-ink);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+    margin-top: 6px;
+  }
+  .bk-exp {
+    margin-top: 9px;
+    padding: 9px 0 2px;
+    border-top: 1px dashed var(--p-border-strong);
+    line-height: 1.85;
+    color: var(--p-text);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  /* 分页 */
+  .bk-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+  }
+  .bk-pg-nums {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .bk-pg-btn,
+  .bk-pg-num {
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--p-border);
+    background: var(--p-surface);
+    color: var(--p-text);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .bk-pg-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .bk-pg-num.active {
+    background: var(--la-accent);
+    border-color: var(--la-accent);
+    color: var(--la-accent-text);
+    font-weight: 700;
+  }
+  .bk-pg-dots {
+    color: var(--p-faint);
+    padding: 0 3px;
+  }
+</style>
