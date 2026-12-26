@@ -1,21 +1,41 @@
 ---
 import '../styles/global.css';
+import AmbientCanvas from '../components/AmbientCanvas.astro';
+import VinylWidget from '../components/VinylWidget.astro';
+import { HUE_PRESETS, NAV_LINKS, SITE, SOCIAL } from '../data/site';
+import { formatDate, getPublishedPosts } from '../lib/posts';
 
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  showVinyl?: boolean;
 }
 
-const { title, description = 'tomsawyer 的终端博客' } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  ogImage = SITE.defaultOgImage,
+  ogType = 'website',
+  showVinyl = true,
+} = Astro.props;
 
-const navLinks = [
-  { href: '/', label: '首页' },
-  { href: '/blog/', label: '博客' },
-  { href: '/about/', label: '关于' },
-];
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const ogImageURL = new URL(ogImage, Astro.site ?? SITE.url).href;
+
 const current = Astro.url.pathname;
 const isActive = (href: string): boolean =>
   href === '/' ? current === '/' : current === href || current.startsWith(href);
+
+const searchPosts = (await getPublishedPosts()).map((p) => ({
+  slug: p.id,
+  title: p.data.title,
+  summary: p.data.summary,
+  category: p.data.category,
+  date: formatDate(p.data.date),
+}));
+const searchJson = JSON.stringify(searchPosts).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -23,194 +43,1066 @@ const isActive = (href: string): boolean =>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- 防闪烁（FOUC）：首帧渲染前就把主题定死，此脚本必须保持内联 -->
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+
+    <!-- Open Graph / Twitter Card -->
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- 防闪烁：首帧渲染前确定昼夜主题与色相 -->
     <script is:inline>
       (() => {
         try {
-          const v = localStorage.getItem('theme');
-          const mode = v === 'light' || v === 'dark' ? v : 'system';
+          const savedTheme = localStorage.getItem('blog:theme');
           const dark =
-            mode === 'dark' ||
-            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            savedTheme === 'dark' ||
+            (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          const savedHue = Number(localStorage.getItem('blog:hue'));
+          if (Number.isFinite(savedHue) && savedHue >= 0 && savedHue <= 360) {
+            document.documentElement.style.setProperty('--hue', String(Math.round(savedHue)));
+          }
         } catch {
-          /* 存储不可用时跟随默认 */
+          document.documentElement.dataset.theme = 'light';
         }
       })();
     </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.cn" />
     <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
     <link
-      href="https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
   </head>
   <body>
-    <div class="site-wrap">
-      <header class="site-header">
-        <a href="/" class="logo">
-          <span class="logo-user">tomsawyer@blog</span><span class="logo-rest">:~$</span>
+    <AmbientCanvas />
+
+    <!-- 顶部悬浮宽幅圆角毛玻璃导航栏 -->
+    <header class="nav-shell">
+      <nav class="navbar" aria-label="主导航">
+        <a href="/" class="brand" aria-label={`${SITE.name} 首页`}>
+          <svg class="brand-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5L14.2 9.2L21 11.5L14.2 13.8L12 20.5L9.8 13.8L3 11.5L9.8 9.2L12 2.5Z" fill="url(#brandSpark)" />
+            <circle cx="19" cy="5.5" r="1.5" fill="var(--sakura)" />
+            <defs>
+              <linearGradient id="brandSpark" x1="3" y1="2.5" x2="21" y2="20.5">
+                <stop stop-color="var(--accent)" />
+                <stop offset="1" stop-color="var(--sakura)" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>{SITE.name}</span>
         </a>
-        <div class="header-right">
-          <nav class="site-nav">
-            {navLinks.map((link) => (
+
+        <div class="nav-right">
+          <div class="nav-links">
+            {NAV_LINKS.map((link) => (
               <a href={link.href} class:list={['nav-link', { active: isActive(link.href) }]}>
                 {link.label}
               </a>
             ))}
-          </nav>
-          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换主题（浅色 → 深色 → 跟随系统）">
-            theme: auto
-          </button>
+          </div>
+
+          <div class="nav-tools">
+            <!-- 色相调色盘按钮 -->
+            <div class="hue-anchor">
+              <button
+                type="button"
+                id="hue-btn"
+                class="tool-btn hue-btn"
+                aria-label="调整主题色调"
+                aria-expanded="false"
+                aria-controls="hue-popover"
+                title="调整主题色调"
+              >
+                <span class="hue-ring" aria-hidden="true"></span>
+              </button>
+              <div id="hue-popover" class="hue-popover glass-card" hidden>
+                <div class="hue-head">
+                  <span>主题色调</span>
+                  <span id="hue-value" class="hue-value">238°</span>
+                </div>
+                <input
+                  id="hue-slider"
+                  type="range"
+                  min="0"
+                  max="360"
+                  value={SITE.defaultHue}
+                  aria-label="主题色相滑块"
+                />
+                <div class="hue-presets">
+                  {HUE_PRESETS.map((preset) => (
+                    <button
+                      type="button"
+                      class="hue-swatch"
+                      data-hue-preset={preset.hue}
+                      title={`${preset.name}（${preset.hue}°）`}
+                      aria-label={`切换到${preset.name}色调`}
+                      style={`--sw:${preset.swatch}`}
+                    />
+                  ))}
+                  <button type="button" id="hue-reset" class="hue-reset" title="恢复默认紫阳花色">重置</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 昼夜主题切换按钮（触发径向星夜光圈扩散 + 粒子切换） -->
+            <button
+              type="button"
+              id="theme-toggle"
+              class="tool-btn theme-btn"
+              aria-label="切换昼夜主题"
+              title="切换昼夜主题"
+            >
+              <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5" fill="currentColor" fill-opacity="0.22" />
+                <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+              </svg>
+              <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.2 14.7A8.4 8.4 0 0 1 9.3 3.8a.6.6 0 0 0-.7-.8A9.5 9.5 0 1 0 21 15.4a.6.6 0 0 0-.8-.7Z" />
+              </svg>
+            </button>
+
+            <!-- 全局搜索按钮 -->
+            <button
+              type="button"
+              id="search-open"
+              class="tool-btn"
+              aria-label="搜索文章（Ctrl+K）"
+              title="搜索文章（Ctrl+K）"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+              </svg>
+            </button>
+          </div>
         </div>
-      </header>
-      <main class="site-main">
-        <slot />
-      </main>
-      <footer class="site-footer">
-        <span class="footer-prompt">$</span>
-        <span>echo "保持热爱，持续点灯" — tomsawyer 的终端博客 · <a href="/rss.xml" class="footer-link">rss</a></span>
-      </footer>
+      </nav>
+    </header>
+
+    <div class="site-content">
+      <slot />
     </div>
+
+    <footer class="site-footer">
+      <div class="footer-card glass-card">
+        <div class="footer-left">
+          <span class="footer-brand">{SITE.name}</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>保持热爱，奔赴远方</span>
+        </div>
+        <div class="footer-right">
+          <a href="/blog/" class="footer-link">归档</a>
+          <a href="/about/" class="footer-link">关于</a>
+          <a href="/rss.xml" class="footer-link">RSS</a>
+          <button type="button" id="footer-top" class="footer-top" aria-label="返回顶部">↑ 顶部</button>
+        </div>
+      </div>
+    </footer>
+
+    {showVinyl && <VinylWidget />}
+
+    <!-- 全局搜索弹窗（Ctrl+K） -->
+    <div id="search-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+      <div class="modal-panel glass-card search-panel">
+        <div class="search-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" />
+          </svg>
+          <label id="search-modal-title" for="global-search-input" class="sr-only">搜索文章</label>
+          <input id="global-search-input" type="search" placeholder="搜索文章标题、摘要或分类…" autocomplete="off" />
+          <button type="button" class="modal-close" data-close-modal aria-label="关闭搜索">ESC</button>
+        </div>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+    </div>
+
+    <!-- 社交联系名片弹窗：微信二维码 / QQ / Gmail -->
+    <div id="social-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="social-modal-title">
+      <div class="modal-panel glass-card social-panel">
+        <button type="button" class="social-close" data-close-modal aria-label="关闭弹窗">×</button>
+
+        <div data-social-view="wechat" hidden>
+          <h3 id="social-modal-title" class="social-title">微信 · {SOCIAL.wechat.nickname}</h3>
+          <p class="social-desc">扫码添加好友，或一键复制微信号</p>
+          <div class="qr-box">
+            <img src={SOCIAL.wechat.qr} alt="微信二维码（揽月闲）" loading="lazy" />
+          </div>
+          <div class="copy-row">
+            <code>{SOCIAL.wechat.id}</code>
+            <button type="button" class="copy-btn" data-copy={SOCIAL.wechat.id}>复制微信号</button>
+          </div>
+        </div>
+
+        <div data-social-view="qq" hidden>
+          <h3 class="social-title">QQ 联系</h3>
+          <p class="social-desc">添加 QQ 或通过 QQ 邮箱联系我</p>
+          <div class="copy-row">
+            <span class="copy-label">QQ 号</span>
+            <code>{SOCIAL.qq.id}</code>
+            <button type="button" class="copy-btn" data-copy={SOCIAL.qq.id}>复制</button>
+          </div>
+          <div class="copy-row">
+            <span class="copy-label">邮箱</span>
+            <code>{SOCIAL.qq.email}</code>
+            <button type="button" class="copy-btn" data-copy={SOCIAL.qq.email}>复制</button>
+          </div>
+        </div>
+
+        <div data-social-view="gmail" hidden>
+          <h3 class="social-title">Google 邮箱</h3>
+          <p class="social-desc">欢迎交流技术、嵌入式开发或分享有趣想法</p>
+          <div class="copy-row">
+            <code>{SOCIAL.gmail.address}</code>
+            <button type="button" class="copy-btn" data-copy={SOCIAL.gmail.address}>复制邮箱</button>
+          </div>
+          <a href={SOCIAL.gmail.mailto} class="mail-cta">打开邮件客户端写信</a>
+        </div>
+      </div>
+    </div>
+
+    <script id="search-data" type="application/json" set:html={searchJson}></script>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const THEME_KEY = 'blog:theme';
+        const HUE_KEY = 'blog:hue';
+        const DEFAULT_HUE = 238;
+
+        // ---------- 1. 昼夜主题切换（按钮圆心 View Transitions 径向星夜光圈扩散） ----------
+        const themeBtn = document.getElementById('theme-toggle');
+
+        function setThemeState(next: 'light' | 'dark') {
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem(THEME_KEY, next);
+          } catch {
+            /* ignore */
+          }
+          if (themeBtn) {
+            themeBtn.setAttribute('aria-label', next === 'dark' ? '切换到白昼暮樱主题' : '切换到深夜夜樱主题');
+          }
+        }
+
+        themeBtn?.addEventListener('click', (ev) => {
+          const current = root.dataset.theme === 'dark' ? 'dark' : 'light';
+          const next: 'light' | 'dark' = current === 'dark' ? 'light' : 'dark';
+          const rect = themeBtn.getBoundingClientRect();
+          const x = ev.clientX || rect.left + rect.width / 2;
+          const y = ev.clientY || rect.top + rect.height / 2;
+          const maxR = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y),
+          );
+
+          root.style.setProperty('--vt-x', `${x}px`);
+          root.style.setProperty('--vt-y', `${y}px`);
+          root.style.setProperty('--vt-r', `${maxR}px`);
+
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const fireParticles = () => {
+            window.dispatchEvent(new CustomEvent('blog:themechange', { detail: { theme: next, x, y } }));
+          };
+
+          const spawnRing = () => {
+            const ring = document.createElement('span');
+            ring.className = 'vt-ripple-ring';
+            document.body.appendChild(ring);
+            window.setTimeout(() => ring.remove(), 800);
+          };
+
+          const docWithVT = document as Document & {
+            startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+          };
+
+          if (reduced || typeof docWithVT.startViewTransition !== 'function') {
+            setThemeState(next);
+            fireParticles();
+            return;
+          }
+
+          root.classList.add('theme-transitioning');
+          spawnRing();
+          const transition = docWithVT.startViewTransition(() => {
+            setThemeState(next);
+          });
+          fireParticles();
+          transition.finished.finally(() => {
+            root.classList.remove('theme-transitioning');
+          });
+        });
+
+        // 同步按钮无障碍标签
+        setThemeState(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+        // ---------- 2. 实时色相调色盘 ----------
+        const hueBtn = document.getElementById('hue-btn');
+        const huePopover = document.getElementById('hue-popover');
+        const hueSlider = document.getElementById('hue-slider') as HTMLInputElement | null;
+        const hueValue = document.getElementById('hue-value');
+        const hueReset = document.getElementById('hue-reset');
+
+        function applyHue(val: number, persist = true) {
+          const clamped = Math.max(0, Math.min(360, Math.round(val)));
+          root.style.setProperty('--hue', String(clamped));
+          if (hueSlider) hueSlider.value = String(clamped);
+          if (hueValue) hueValue.textContent = `${clamped}°`;
+          if (persist) {
+            try {
+              localStorage.setItem(HUE_KEY, String(clamped));
+            } catch {
+              /* ignore */
+            }
+          }
+        }
+
+        const initialHue = Number(getComputedStyle(root).getPropertyValue('--hue').trim()) || DEFAULT_HUE;
+        applyHue(initialHue, false);
+
+        hueBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!huePopover) return;
+          const opening = huePopover.hidden;
+          huePopover.hidden = !opening;
+          hueBtn.setAttribute('aria-expanded', String(opening));
+        });
+
+        hueSlider?.addEventListener('input', () => applyHue(Number(hueSlider.value)));
+        hueReset?.addEventListener('click', () => applyHue(DEFAULT_HUE));
+        document.querySelectorAll<HTMLButtonElement>('[data-hue-preset]').forEach((sw) => {
+          sw.addEventListener('click', () => applyHue(Number(sw.dataset.huePreset ?? DEFAULT_HUE)));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!huePopover || huePopover.hidden) return;
+          if (!huePopover.contains(e.target as Node) && e.target !== hueBtn && !hueBtn?.contains(e.target as Node)) {
+            huePopover.hidden = true;
+            hueBtn?.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // ---------- 3. 顶部导航滚动轻度收紧 ----------
+        const navShell = document.querySelector<HTMLElement>('.nav-shell');
+        window.addEventListener(
+          'scroll',
+          () => {
+            navShell?.classList.toggle('is-scrolled', window.scrollY > 36);
+          },
+          { passive: true },
+        );
+
+        // ---------- 4. 全局搜索弹窗（Ctrl+K） ----------
+        interface SearchItem {
+          slug: string;
+          title: string;
+          summary: string;
+          category: string;
+          date: string;
+        }
+        const searchModal = document.getElementById('search-modal');
+        const searchOpen = document.getElementById('search-open');
+        const searchInput = document.getElementById('global-search-input') as HTMLInputElement | null;
+        const searchResults = document.getElementById('global-search-results');
+        const rawData = document.getElementById('search-data')?.textContent ?? '[]';
+        let posts: SearchItem[] = [];
+        try {
+          posts = JSON.parse(rawData) as SearchItem[];
+        } catch {
+          posts = [];
+        }
+
+        function renderSearch(q: string) {
+          if (!searchResults) return;
+          const kw = q.trim().toLowerCase();
+          const list = kw
+            ? posts.filter(
+                (p) =>
+                  p.title.toLowerCase().includes(kw) ||
+                  p.summary.toLowerCase().includes(kw) ||
+                  p.category.toLowerCase().includes(kw),
+              )
+            : posts;
+
+          searchResults.textContent = '';
+          if (list.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'search-empty';
+            empty.textContent = `没有找到包含「${q.trim()}」的文章`;
+            searchResults.appendChild(empty);
+            return;
+          }
+
+          for (const item of list) {
+            const a = document.createElement('a');
+            a.className = 'search-item';
+            a.href = `/blog/${item.slug}/`;
+            const titleEl = document.createElement('div');
+            titleEl.className = 'search-item-title';
+            titleEl.textContent = item.title;
+            const metaEl = document.createElement('div');
+            metaEl.className = 'search-item-meta';
+            metaEl.textContent = `${item.date} · ${item.category} — ${item.summary}`;
+            a.append(titleEl, metaEl);
+            searchResults.appendChild(a);
+          }
+        }
+
+        function openSearch() {
+          if (!searchModal) return;
+          searchModal.hidden = false;
+          renderSearch(searchInput?.value ?? '');
+          window.setTimeout(() => searchInput?.focus(), 40);
+        }
+
+        searchOpen?.addEventListener('click', openSearch);
+        searchInput?.addEventListener('input', () => renderSearch(searchInput.value));
+
+        // ---------- 5. 社交联系名片弹窗 ----------
+        const socialModal = document.getElementById('social-modal');
+        const socialViews = document.querySelectorAll<HTMLElement>('[data-social-view]');
+
+        document.addEventListener('click', (e) => {
+          const target = e.target as HTMLElement;
+          const trigger = target.closest<HTMLElement>('[data-social-modal]');
+          if (trigger && socialModal) {
+            const kind = trigger.dataset.socialModal;
+            socialViews.forEach((v) => {
+              v.hidden = v.dataset.socialView !== kind;
+            });
+            socialModal.hidden = false;
+            return;
+          }
+
+          const copyBtn = target.closest<HTMLButtonElement>('[data-copy]');
+          if (copyBtn) {
+            const text = copyBtn.dataset.copy ?? '';
+            if (!text) return;
+            navigator.clipboard?.writeText(text).then(() => {
+              const old = copyBtn.textContent;
+              copyBtn.textContent = '已复制';
+              copyBtn.classList.add('copied');
+              window.setTimeout(() => {
+                copyBtn.textContent = old;
+                copyBtn.classList.remove('copied');
+              }, 1600);
+            });
+            return;
+          }
+
+          if (target.closest('[data-close-modal]') || target === searchModal || target === socialModal) {
+            if (searchModal) searchModal.hidden = true;
+            if (socialModal) socialModal.hidden = true;
+          }
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openSearch();
+          } else if (e.key === 'Escape') {
+            if (searchModal) searchModal.hidden = true;
+            if (socialModal) socialModal.hidden = true;
+            if (huePopover) {
+              huePopover.hidden = true;
+              hueBtn?.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+
+        // 页脚回顶部
+        document.getElementById('footer-top')?.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      })();
+    </script>
   </body>
 </html>
 
-<script>
-  type Mode = 'light' | 'dark' | 'system';
-  const ORDER: Mode[] = ['light', 'dark', 'system'];
-  const KEY = 'theme';
-
-  const btn = document.getElementById('theme-toggle');
-
-  function getMode(): Mode {
-    try {
-      const v = localStorage.getItem(KEY);
-      if (v === 'light' || v === 'dark') return v;
-    } catch {
-      /* ignore */
-    }
-    return 'system';
-  }
-
-  function apply(mode: Mode): void {
-    const dark =
-      mode === 'dark' ||
-      (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    if (btn) btn.textContent = `theme: ${mode}`;
-  }
-
-  btn?.addEventListener('click', () => {
-    const next = ORDER[(ORDER.indexOf(getMode()) + 1) % ORDER.length] ?? 'system';
-    try {
-      localStorage.setItem(KEY, next);
-    } catch {
-      /* ignore */
-    }
-    apply(next);
-  });
-
-  // 跟随系统模式下，系统切换主题要实时响应
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (getMode() === 'system') apply('system');
-  });
-
-  apply(getMode());
-</script>
-
 <style>
-  .site-wrap {
-    max-width: 720px;
+  .nav-shell {
+    position: fixed;
+    top: 18px;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 0 20px;
+    pointer-events: none;
+    transition: top 0.25s ease;
+  }
+
+  .nav-shell.is-scrolled {
+    top: 12px;
+  }
+
+  .navbar {
+    pointer-events: auto;
+    width: 100%;
+    max-width: var(--content-max);
+    height: 62px;
     margin: 0 auto;
-    padding: 0 22px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  .site-main {
-    flex: 1;
-  }
-  .site-header {
+    padding: 0 24px;
+    border-radius: var(--radius-nav);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 28px 0 22px;
-    border-bottom: 1px solid var(--line);
+    gap: 16px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border: 1px solid var(--nav-border);
+    box-shadow: var(--shadow-nav);
   }
-  .header-right {
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .brand-icon {
+    flex-shrink: 0;
+  }
+
+  .nav-right {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 24px;
   }
-  .logo {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  .logo-rest {
-    color: var(--accent);
-  }
-  .site-nav {
+
+  .nav-links {
     display: flex;
+    align-items: center;
     gap: 22px;
   }
+
   .nav-link {
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    color: var(--muted);
-    transition: color 0.2s;
+    position: relative;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 4px 2px;
+    transition: color 0.18s ease;
+    white-space: nowrap;
   }
+
   .nav-link:hover {
+    color: var(--accent-strong);
+  }
+
+  .nav-link.active {
+    color: var(--accent-strong);
+  }
+
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 16px;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  .tool-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .tool-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent-border);
+    color: var(--accent-strong);
+  }
+
+  .hue-anchor {
+    position: relative;
+  }
+
+  .hue-ring {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: conic-gradient(#ff7aa2, #ffd166, #72efdd, #6b7ff2, #c77dff, #ff7aa2);
+    box-shadow: 0 0 0 2px var(--surface-solid), 0 2px 6px rgba(107, 127, 242, 0.24);
+  }
+
+  .hue-popover {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: -12px;
+    width: 236px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    z-index: 80;
+    box-shadow: var(--shadow-float);
+    animation: pop-in 0.18s ease;
+  }
+
+  .hue-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .hue-value {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent-strong);
+  }
+
+  #hue-slider {
+    width: 100%;
+    height: 10px;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff6b8b, #f9c74f, #4ecdc4, #5c7cfa, #b197fc, #ff6b8b);
+    outline: none;
+    cursor: pointer;
+  }
+
+  #hue-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid var(--accent-strong);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
+
+  .hue-presets {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .hue-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--surface-solid);
+    background: var(--sw);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: transform 0.16s ease;
+  }
+
+  .hue-swatch:hover {
+    transform: scale(1.16);
+  }
+
+  .hue-reset {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 9px;
+    cursor: pointer;
+  }
+
+  .hue-reset:hover {
     color: var(--ink);
   }
-  .nav-link.active {
-    color: var(--accent);
+
+  .theme-btn .icon-sun {
+    color: #e89a3c;
   }
-  .theme-toggle {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 2px 9px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s;
+  .theme-btn .icon-moon {
+    display: none;
+    color: #a9b6ff;
   }
-  .theme-toggle:hover {
-    color: var(--accent-dark);
-    border-color: var(--accent);
+
+  :global(:root[data-theme='dark']) .theme-btn .icon-sun {
+    display: none;
   }
+  :global(:root[data-theme='dark']) .theme-btn .icon-moon {
+    display: block;
+  }
+
+  .site-content {
+    position: relative;
+    z-index: 2;
+    min-height: calc(100vh - 110px);
+  }
+
   .site-footer {
+    position: relative;
+    z-index: 2;
+    max-width: var(--content-max);
+    margin: 64px auto 28px;
+    padding: 0 20px;
+  }
+
+  .footer-card {
+    padding: 16px 24px;
     display: flex;
-    gap: 8px;
-    padding: 26px 0 30px;
-    border-top: 1px solid var(--line);
-    font-family: var(--font-mono);
-    font-size: 12.5px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer-left,
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .footer-sep {
     color: var(--faint);
   }
-  .footer-link {
-    transition: color 0.2s;
+
+  .footer-link,
+  .footer-top {
+    color: var(--muted);
+    background: none;
+    border: none;
+    padding: 2px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: color 0.18s ease, background-color 0.18s ease;
   }
-  .footer-link:hover {
-    color: var(--accent-dark);
+
+  .footer-link:hover,
+  .footer-top:hover {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
   }
+
+  /* 全局弹窗 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(16, 18, 34, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .modal-panel {
+    position: relative;
+    width: 100%;
+    box-shadow: var(--shadow-float);
+    animation: pop-in 0.2s ease;
+  }
+
+  .search-panel {
+    max-width: 580px;
+    align-self: flex-start;
+    margin-top: 10vh;
+    overflow: hidden;
+  }
+
+  .search-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  #global-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 15px;
+    min-width: 0;
+  }
+
+  .modal-close {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .search-results {
+    max-height: 55vh;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  :global(.search-item) {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 13px;
+    transition: background-color 0.16s ease;
+  }
+
+  :global(.search-item:hover) {
+    background: var(--accent-soft);
+  }
+
+  :global(.search-item-title) {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  :global(.search-item-meta) {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.search-empty) {
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* 社交弹窗 */
+  .social-panel {
+    max-width: 360px;
+    padding: 26px 24px 24px;
+    text-align: center;
+  }
+
+  .social-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .social-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .social-desc {
+    margin: 6px 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .qr-box {
+    width: 224px;
+    margin: 0 auto 16px;
+    padding: 10px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 20px rgba(35, 38, 58, 0.08);
+  }
+
+  .qr-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .copy-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .copy-label {
+    color: var(--muted);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .copy-row code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    cursor: pointer;
+  }
+
+  .copy-btn.copied {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .mail-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    width: 100%;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--sakura) 100%);
+    box-shadow: 0 8px 20px hsla(var(--hue) 74% 62% / 0.28);
+  }
+
   @media (max-width: 640px) {
-    .site-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-    }
-    .header-right {
+    .nav-shell {
+      top: 10px;
+      padding: 0 10px;
+      box-sizing: border-box;
       width: 100%;
-      justify-content: space-between;
+    }
+    .navbar {
+      height: 50px;
+      padding: 0 10px;
+      border-radius: 14px;
+      gap: 6px;
+    }
+    .brand {
+      font-size: 13px;
+      gap: 4px;
+    }
+    .brand-icon {
+      width: 16px;
+      height: 16px;
+    }
+    .nav-right {
+      gap: 6px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .nav-links {
+      gap: 8px;
+    }
+    .nav-link {
+      font-size: 12px;
+      padding: 2px 0;
+    }
+    .nav-tools {
+      gap: 4px;
+      padding-left: 6px;
+    }
+    .tool-btn {
+      width: 24px;
+      height: 24px;
+    }
+    .tool-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+    .hue-ring {
+      width: 13px;
+      height: 13px;
+    }
+    .hue-popover {
+      right: -32px;
+      width: 212px;
+    }
+    .footer-card {
+      flex-direction: column;
+      text-align: center;
+      gap: 8px;
+      padding: 16px;
     }
   }
 </style>

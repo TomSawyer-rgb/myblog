@@ -1,65 +1,153 @@
+/* ============================================================
+   tomsawyer · 方案 A 布局 × 方案 B 暮樱紫阳花 / 夜樱紫罗兰设计系统
+   ============================================================ */
+
 :root {
   color-scheme: light;
-  /* 纸面 */
-  --bg: #fafafa;        /* 页面底色：纸感米白 */
-  --ink: #161616;       /* 标题墨黑 */
-  --text: #2a2a2a;      /* 正文 */
-  --muted: #777777;     /* 次要文字 */
-  --faint: #9a9a9a;
-  --line: #e8e8e8;      /* 分隔线 */
-  --num: #e6e6e6;       /* 超大编号，hover 转墨黑 */
-  /* 强调 */
-  --accent: #21c463;    /* 磷光绿：全站唯一强调色 */
-  --accent-dark: #0f8a4a;
-  --amber: #d9a03a;     /* 仅用于"进行中"状态、代码字符串 */
-  /* 终端窗口 */
-  --term-bg: #0d0d0d;
-  --term-line: #242424;
-  --term-text: #d7d7d7;
-  --term-dim: #8a8a8a;
-  /* 字体 */
-  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
-  --font-sans: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  /* 动态色相：可由导航栏调色盘滑块实时调节（默认紫阳花蓝紫 238） */
+  --hue: 238;
+  --accent: hsl(var(--hue) 74% 64%);
+  --accent-strong: hsl(var(--hue) 68% 54%);
+  --accent-soft: hsl(var(--hue) 86% 95%);
+  --accent-border: hsl(var(--hue) 68% 84%);
+  --sakura: #e88bb5;
+  --sakura-soft: #fdebf3;
+  --cyan-soft: #e7f6f8;
+  --cyan-ink: #2e8a99;
+  --peach-soft: #fff1e7;
+  --peach-ink: #c97a4a;
+
+  /* 暮樱紫阳花白昼表面 */
+  --bg: #f1f4fa;
+  --bg-subtle: #e9eef8;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-solid: #ffffff;
+  --surface-hover: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.80);
+  --nav-border: rgba(255, 255, 255, 0.92);
+  --border: rgba(214, 222, 240, 0.92);
+  --border-strong: rgba(182, 194, 224, 0.9);
+  --ink: #23263a;
+  --text: #363b54;
+  --muted: #6b708b;
+  --faint: #8f95b0;
+  --shadow-card:
+    0 14px 36px rgba(107, 127, 242, 0.08),
+    0 2px 8px rgba(35, 38, 58, 0.03);
+  --shadow-nav:
+    0 12px 32px rgba(90, 102, 168, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-float:
+    0 18px 42px rgba(84, 96, 168, 0.18),
+    0 2px 10px rgba(35, 38, 58, 0.05);
+  --code-bg: #f5f7fc;
+  --code-bar: #ebf0fa;
+  --code-border: #dce3f2;
+  --wave-1: rgba(255, 255, 255, 0.44);
+  --wave-2: rgba(241, 244, 250, 0.72);
+  --wave-3: #f1f4fa;
+  --radius-card: 22px;
+  --radius-nav: 20px;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --content-max: 1120px;
+
+  /* 径向星夜光圈切换起点（由 JS 写入真实按钮坐标） */
+  --vt-x: 80vw;
+  --vt-y: 52px;
+  --vt-r: 150vmax;
 }
 
-/* 深夜形态：同一套语义变量换一组取值，组件零改动 */
+/* 深夜夜樱紫罗兰 */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0e100e;
-  --ink: #eaede6;
-  --text: #c6cabe;
-  --muted: #8f948a;
-  --faint: #676c62;
-  --line: #232720;
-  --num: #262b22;
-  --accent: #35d974;
-  --accent-dark: #8ff0b3;  /* 深色底上 hover 要提亮而不是压暗 */
-  --amber: #e2b45f;
-  --term-bg: #141814;
-  --term-line: #2a2f28;
-  --term-text: #d7d7d7;
-  --term-dim: #8a8a8a;
+  --accent: hsl(var(--hue) 88% 76%);
+  --accent-strong: hsl(var(--hue) 90% 82%);
+  --accent-soft: hsla(var(--hue) 72% 64% / 0.17);
+  --accent-border: hsla(var(--hue) 74% 72% / 0.28);
+  --sakura: #f29ac0;
+  --sakura-soft: rgba(242, 154, 192, 0.15);
+  --cyan-soft: rgba(102, 217, 232, 0.14);
+  --cyan-ink: #8de2ee;
+  --peach-soft: rgba(246, 184, 136, 0.14);
+  --peach-ink: #f9cca6;
+
+  --bg: #101222;
+  --bg-subtle: #15182b;
+  --surface: rgba(24, 27, 46, 0.88);
+  --surface-solid: #181b2e;
+  --surface-hover: rgba(30, 34, 58, 0.94);
+  --nav-bg: rgba(20, 23, 40, 0.72);
+  --nav-border: rgba(164, 176, 255, 0.22);
+  --border: rgba(154, 166, 255, 0.16);
+  --border-strong: rgba(164, 176, 255, 0.30);
+  --ink: #eef0fa;
+  --text: #cdd2ea;
+  --muted: #989ebc;
+  --faint: #6f7596;
+  --shadow-card:
+    0 18px 42px rgba(4, 6, 18, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-nav:
+    0 14px 36px rgba(4, 6, 18, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-float:
+    0 20px 52px rgba(4, 6, 18, 0.62),
+    0 0 28px hsla(var(--hue) 80% 68% / 0.14);
+  --code-bg: #131627;
+  --code-bar: #1a1e34;
+  --code-border: rgba(154, 166, 255, 0.18);
+  --wave-1: rgba(32, 36, 62, 0.62);
+  --wave-2: rgba(19, 22, 42, 0.84);
+  --wave-3: #101222;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15.5px;
-  line-height: 1.9;
+  line-height: 1.82;
   -webkit-font-smoothing: antialiased;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 柔和环境光晕（仅在背景最底层装饰，不遮挡内容） */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 46% 36% at 14% 72%, hsla(var(--hue) 78% 72% / 0.08) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 34% at 88% 82%, rgba(232, 139, 181, 0.09) 0%, transparent 72%);
+}
+
+:root[data-theme='dark'] body::before {
+  background:
+    radial-gradient(ellipse 46% 38% at 16% 68%, hsla(var(--hue) 82% 68% / 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 36% at 86% 76%, rgba(242, 154, 192, 0.09) 0%, transparent 72%);
 }
 
 ::selection {
-  background: rgb(33 196 99 / 18%);
+  background: hsla(var(--hue) 80% 66% / 0.24);
+  color: var(--ink);
 }
 
 a {
@@ -67,49 +155,134 @@ a {
   text-decoration: none;
 }
 
-/* ---------- 终端命令行内容 ----------
-   打字机脚本运行时生成的元素没有 scoped 属性，
-   因此这里必须是全局样式（静态终端同样复用） */
-.t-line {
-  color: var(--term-text);
+button,
+input {
+  font-family: inherit;
 }
-.t-cmd {
-  white-space: pre-wrap;
-  word-break: break-all;
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
-.t-prompt {
-  margin-right: 8px;
-  color: var(--accent);
-  font-weight: 700;
+
+/* Shiki 明暗双主题切换 */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
 }
-.t-cmd-text {
-  white-space: pre-wrap;
+
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
 }
-.t-out {
-  color: var(--term-dim);
+
+/* 通用玻璃卡片 */
+.glass-card {
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
-.t-out-accent {
-  color: var(--accent);
+
+/* 昼夜切换时的按钮圆心 View Transitions 径向星夜光圈扩散 */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
 }
-.t-cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.05em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: var(--accent);
-  animation: t-blink 1s steps(1) infinite;
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
-@keyframes t-blink {
-  50% {
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-starlight-reveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vt-starlight-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+/* 切换瞬间绽放的星夜光环脉冲（纯装饰层） */
+.vt-ripple-ring {
+  position: fixed;
+  left: var(--vt-x);
+  top: var(--vt-y);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(0);
+  border: 2px solid hsla(var(--hue) 88% 76% / 0.85);
+  box-shadow:
+    0 0 28px rgba(242, 154, 192, 0.55),
+    inset 0 0 24px hsla(var(--hue) 88% 76% / 0.35);
+  animation: vt-ring-expand 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes vt-ring-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(110);
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .t-cursor {
-    animation: none;
+
+/* 弹窗/浮层打开动画 */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
   }
-  body {
-    transition: none;
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 通用隐藏辅助 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 尊重减弱动态效果偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  ::view-transition-new(root),
+  .vt-ripple-ring {
+    animation: none !important;
   }
 }

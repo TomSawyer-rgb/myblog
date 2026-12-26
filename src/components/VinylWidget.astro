@@ -1,0 +1,210 @@
+<button
+  type="button"
+  id="vinyl-widget"
+  class="vinyl-widget glass-card"
+  aria-label="播放星夜轻音乐氛围音"
+  aria-pressed="false"
+  title="点击播放 / 暂停星夜轻音乐"
+>
+  <svg class="vinyl-arm" viewBox="0 0 24 44" fill="none" aria-hidden="true">
+    <circle cx="17" cy="6" r="4" class="arm-pivot" stroke-width="1.5" />
+    <path d="M16 9L10 34L6 38" class="arm-rod" stroke-width="2" stroke-linecap="round" />
+    <rect x="3" y="36" width="5" height="6" rx="1.2" transform="rotate(35 3 36)" class="arm-head" />
+  </svg>
+  <span class="vinyl-disc" aria-hidden="true"></span>
+  <span class="vinyl-caption">Sparkle · 星夜音匣</span>
+</button>
+
+<script>
+  (() => {
+    const btn = document.getElementById('vinyl-widget') as HTMLButtonElement | null;
+    if (!btn) return;
+
+    let playing = false;
+    let ctx: AudioContext | null = null;
+    let timer: number | null = null;
+    let step = 0;
+
+    // 柔和空灵的星夜八音盒琶音（五声音阶，低音量不刺耳）
+    const notes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 739.99, 880.0, 659.25];
+
+    function playNote(freq: number) {
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.026, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 1.4);
+    }
+
+    function startAudio() {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') void ctx.resume();
+      playNote(notes[step % notes.length] ?? 523.25);
+      step += 1;
+      timer = window.setInterval(() => {
+        playNote(notes[step % notes.length] ?? 523.25);
+        step += 1;
+      }, 620);
+    }
+
+    function stopAudio() {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      playing = !playing;
+      btn.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-pressed', String(playing));
+      btn.setAttribute('aria-label', playing ? '暂停星夜轻音乐氛围音' : '播放星夜轻音乐氛围音');
+      if (playing) {
+        startAudio();
+      } else {
+        stopAudio();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .vinyl-widget {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 112px;
+    padding: 12px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 24px;
+    cursor: pointer;
+    z-index: 30;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .vinyl-widget:hover {
+    transform: translateY(-2px);
+    border-color: var(--sakura);
+    box-shadow: var(--shadow-float);
+  }
+
+  .vinyl-disc {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--surface-solid) 0 4.5px, transparent 5px),
+      radial-gradient(circle, #f2a4c6 0 15px, var(--accent) 15.5px 19px, transparent 19.5px),
+      repeating-radial-gradient(circle, #181a28 0px, #181a28 2px, #292c44 2.5px, #141624 4px);
+    box-shadow:
+      0 0 0 3px rgba(242, 154, 192, 0.24),
+      0 8px 18px rgba(20, 22, 42, 0.28);
+    animation: vinyl-spin 9s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .vinyl-widget.is-playing .vinyl-disc {
+    animation-play-state: running;
+    box-shadow:
+      0 0 0 3px rgba(242, 154, 192, 0.42),
+      0 0 22px hsla(var(--hue) 86% 70% / 0.36);
+  }
+
+  .vinyl-disc::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 30deg,
+      transparent 0 40deg,
+      rgba(255, 255, 255, 0.16) 65deg,
+      transparent 100deg,
+      transparent 210deg,
+      rgba(242, 154, 192, 0.16) 240deg,
+      transparent 280deg
+    );
+  }
+
+  .vinyl-arm {
+    position: absolute;
+    top: 8px;
+    right: 11px;
+    width: 22px;
+    height: 40px;
+    transform-origin: 17px 6px;
+    transform: rotate(-18deg);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .vinyl-widget.is-playing .vinyl-arm {
+    transform: rotate(0deg);
+  }
+
+  .arm-pivot {
+    fill: var(--surface-solid);
+    stroke: var(--muted);
+  }
+  .arm-rod {
+    stroke: var(--muted);
+  }
+  .arm-head {
+    fill: var(--sakura);
+  }
+
+  .vinyl-caption {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  @keyframes vinyl-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 1220px) {
+    .vinyl-widget {
+      right: 14px;
+      bottom: 14px;
+      width: 56px;
+      height: 56px;
+      padding: 6px;
+      border-radius: 50%;
+      gap: 0;
+    }
+    .vinyl-disc {
+      width: 42px;
+      height: 42px;
+    }
+    .vinyl-arm,
+    .vinyl-caption {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vinyl-disc {
+      animation: none;
+    }
+  }
+</style>

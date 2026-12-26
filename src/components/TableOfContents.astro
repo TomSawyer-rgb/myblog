@@ -1,0 +1,156 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length > 0 && (
+  <aside class="toc-wrap" aria-label="文章目录">
+    <details class="toc-card glass-card" open>
+      <summary class="toc-title">
+        <span>本文目录</span>
+        <span class="toc-count">{items.length}</span>
+      </summary>
+      <nav>
+        <ul class="toc-list">
+          {items.map((h) => (
+            <li class:list={['toc-item', { 'toc-sub': h.depth === 3 }]}>
+              <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </aside>
+)}
+
+<script>
+  (() => {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    if (links.length === 0) return;
+
+    const map = new Map<string, HTMLAnchorElement>();
+    const targets: HTMLElement[] = [];
+    for (const a of links) {
+      const id = a.dataset.tocLink;
+      if (!id) continue;
+      const el = document.getElementById(id);
+      if (!el) continue;
+      map.set(id, a);
+      targets.push(el);
+    }
+
+    const setActive = (id: string) => {
+      links.forEach((l) => l.classList.remove('active'));
+      map.get(id)?.classList.add('active');
+    };
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const first = visible[0];
+        if (first?.target.id) setActive(first.target.id);
+      },
+      { rootMargin: '-92px 0px -65% 0px', threshold: 0 },
+    );
+
+    targets.forEach((t) => obs.observe(t));
+    if (targets[0]?.id) setActive(targets[0].id);
+
+    // 窄屏默认折叠，避免遮挡正文
+    const details = document.querySelector<HTMLDetailsElement>('.toc-card');
+    if (details && window.innerWidth < 1040) {
+      details.open = false;
+    }
+  })();
+</script>
+
+<style>
+  .toc-wrap {
+    position: sticky;
+    top: 94px;
+    align-self: start;
+  }
+
+  .toc-card {
+    padding: 18px 18px 16px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+
+  .toc-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .toc-title::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-count {
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0 0 0 12px;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .toc-item a {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    padding: 2px 6px;
+    border-radius: 8px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .toc-sub a {
+    padding-left: 16px;
+    font-size: 12.5px;
+  }
+
+  .toc-item a:hover {
+    color: var(--ink);
+    background: var(--accent-soft);
+  }
+
+  .toc-item a.active {
+    color: var(--accent-strong);
+    font-weight: 600;
+    background: var(--accent-soft);
+  }
+
+  @media (max-width: 1040px) {
+    .toc-wrap {
+      position: static;
+      margin-bottom: 18px;
+    }
+    .toc-card {
+      max-height: none;
+    }
+  }
+</style>

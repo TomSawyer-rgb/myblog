@@ -1,45 +1,80 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Terminal from '../components/Terminal.astro';
+import HeroBanner from '../components/HeroBanner.astro';
+import { SITE } from '../data/site';
 ---
-<BaseLayout title="404 · tomsawyer@blog:~$">
-  <section class="nf">
-    <div class="nf-code">404</div>
-    <Terminal title="tomsawyer@blog: ~">
-      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">cd /未知页面</span></div>
-      <div class="t-line t-out">bash: cd: 这个页面不存在: No such file or directory</div>
-      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">cd ~</span></div>
-      <div class="t-line t-out-accent">好，带你回首页 →</div>
-      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cursor"></span></div>
-    </Terminal>
-    <a href="/" class="nf-back"><span class="arrow">←</span> cd ~ 回到首页</a>
-  </section>
+<BaseLayout title={`404 · ${SITE.name}`} description="这个页面似乎飘去远方了">
+  <HeroBanner variant="compact" eyebrow="404 Not Found" title="页面迷路在樱花风里了" />
+
+  <main class="nf-main">
+    <div class="nf-card glass-card">
+      <div class="nf-code">404</div>
+      <p class="nf-desc">你要找的地址不存在或已经被移动，可以回到首页重新出发，或者翻翻归档目录。</p>
+      <div class="nf-actions">
+        <a href="/" class="nf-btn primary">回到首页</a>
+        <a href="/blog/" class="nf-btn">浏览归档</a>
+      </div>
+    </div>
+  </main>
 </BaseLayout>
 
 <style>
-  .nf {
-    padding: 30px 0 40px;
+  .nf-main {
+    max-width: 560px;
+    margin: -18px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 6;
   }
+
+  .nf-card {
+    padding: 40px 28px;
+    text-align: center;
+  }
+
   .nf-code {
-    font-family: var(--font-mono);
-    font-size: 84px;
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--num);
-    user-select: none;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--accent), var(--sakura));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .nf-back {
-    display: inline-block;
-    margin-top: 26px;
-    font-family: var(--font-mono);
-    font-size: 13.5px;
+
+  .nf-desc {
+    margin: 16px 0 26px;
+    font-size: 14.5px;
     color: var(--muted);
-    transition: color 0.2s;
   }
-  .nf-back:hover {
-    color: var(--accent-dark);
+
+  .nf-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
   }
-  .arrow {
-    margin-right: 6px;
+
+  .nf-btn {
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+
+  .nf-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-border);
+  }
+
+  .nf-btn.primary {
+    border: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent), var(--sakura));
   }
 </style>

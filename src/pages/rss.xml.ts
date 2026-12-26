@@ -1,16 +1,15 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import { SITE } from '../data/site';
+import { getPublishedPosts } from '../lib/posts';
 
 export async function GET(context: APIContext): Promise<Response> {
-  const posts = (await getCollection('blog')).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
+  const posts = await getPublishedPosts();
 
   return rss({
-    title: 'tomsawyer@blog:~$',
-    description: 'tomsawyer 的终端博客——记录思考和学习过程',
-    site: context.site ?? 'https://tomsawyer.fun',
+    title: SITE.name,
+    description: SITE.description,
+    site: context.site ?? SITE.url,
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.summary,

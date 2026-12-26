@@ -1,87 +1,187 @@
 ---
+import { formatDate, formatIsoDate } from '../lib/posts';
+
 interface Props {
-  num: number;
   slug: string;
   title: string;
   date: Date;
   category: string;
   summary: string;
+  cover: string;
+  minutes?: number;
+  reverse?: boolean;
 }
 
-const { num, slug, title, date, category, summary } = Astro.props;
-const numStr = String(num).padStart(2, '0');
-const dateStr = date.toISOString().slice(0, 10).replace(/-/g, '.');
+const { slug, title, date, category, summary, cover, minutes, reverse = false } = Astro.props;
+const dateStr = formatDate(date);
+const isoDate = formatIsoDate(date);
 ---
-<a href={`/blog/${slug}/`} class="post-item">
-  <span class="post-num">{numStr}</span>
-  <span class="post-body">
-    <span class="post-meta">
-      <span class="post-date">{dateStr}</span>
-      <span class="post-tag">{category}</span>
-    </span>
-    <span class="post-title">{title}</span>
-    <span class="post-summary">{summary}</span>
-  </span>
+<a href={`/blog/${slug}/`} class:list={['post-card glass-card', { 'is-reverse': reverse }]}>
+  <div class="post-cover">
+    <img src={cover} alt="" loading="lazy" decoding="async" />
+  </div>
+  <div class="post-body">
+    <h2 class="post-title">{title}</h2>
+    <div class="post-meta">
+      <time datetime={isoDate}>{dateStr}</time>
+      <span class="meta-dot" aria-hidden="true">·</span>
+      <span class="post-cat">{category}</span>
+      {minutes && (
+        <>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>约 {minutes} 分钟</span>
+        </>
+      )}
+    </div>
+    <p class="post-summary">{summary}</p>
+  </div>
 </a>
 
 <style>
-  .post-item {
-    display: flex;
-    gap: 18px;
-    padding: 26px 10px;
-    border-bottom: 1px solid var(--line);
+  .post-card {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+    min-height: 168px;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
   }
-  .post-num {
-    font-family: var(--font-mono);
-    font-size: 34px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--num);
-    transition: color 0.2s;
+
+  .post-card.is-reverse {
+    grid-template-columns: 1fr 236px;
+    padding-left: 26px;
   }
-  .post-item:hover .post-num {
-    color: var(--ink);
+
+  .post-card.is-reverse .post-cover {
+    order: 2;
   }
+
+  .post-card.is-reverse .post-body {
+    order: 1;
+  }
+
+  .post-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-float);
+  }
+
+  .post-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9.5;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .post-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .post-card:hover .post-cover img {
+    transform: scale(1.06);
+  }
+
+  .post-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232, 139, 181, 0.08) 0%, hsla(var(--hue) 74% 64% / 0.08) 100%);
+    pointer-events: none;
+  }
+
   .post-body {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    min-width: 0;
+    justify-content: center;
+    padding-right: 8px;
   }
+
+  .post-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.42;
+    color: var(--ink);
+    letter-spacing: -0.012em;
+    transition: color 0.2s ease;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-card:hover .post-title {
+    color: var(--accent-strong);
+  }
+
   .post-meta {
+    margin-top: 9px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-  }
-  .post-date {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
     color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
-  .post-tag {
-    color: var(--accent-dark);
-    border: 1px solid var(--accent);
-    border-radius: 3px;
-    padding: 0 8px;
-    font-size: 11px;
-    line-height: 1.7;
-    transition: all 0.2s;
+
+  .meta-dot {
+    color: var(--faint);
   }
-  .post-item:hover .post-tag {
-    background: var(--accent);
-    color: var(--term-bg);
+
+  .post-cat {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    border: 1px solid var(--accent-border);
+    line-height: 1.5;
   }
-  .post-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--ink);
-    transition: color 0.2s;
+
+  .post-card:not(.is-reverse) .post-title {
+    font-size: 17.5px;
   }
-  .post-item:hover .post-title {
-    color: var(--accent-dark);
-  }
+
   .post-summary {
+    margin: 9px 0 0;
     font-size: 13.5px;
+    line-height: 1.62;
     color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 720px) {
+    .post-card,
+    .post-card.is-reverse {
+      grid-template-columns: 1fr;
+      padding: 14px;
+      gap: 14px;
+    }
+    .post-card.is-reverse .post-cover {
+      order: 0;
+    }
+    .post-card.is-reverse .post-body {
+      order: 1;
+    }
+    .post-body {
+      padding: 0 4px 4px;
+    }
+    .post-title {
+      font-size: 17px;
+    }
   }
 </style>

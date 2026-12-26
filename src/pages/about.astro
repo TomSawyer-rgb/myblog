@@ -1,94 +1,328 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Terminal from '../components/Terminal.astro';
-import SectionHead from '../components/SectionHead.astro';
-import PixelIcon, { type IconName } from '../components/PixelIcon.astro';
-
-
-// TODO: 联系方式补上你自己的 email / github
-const PIXEL_ITEMS: { icon: IconName; label: string }[] = [
-  { icon: 'terminal', label: 'tty' },
-  { icon: 'keyboard', label: 'code' },
-  { icon: 'coffee', label: 'coffee' },
-  { icon: 'chip', label: 'hack' },
-  { icon: 'board', label: 'diy' },
-  { icon: 'led', label: 'dream' },
-];
+import HeroBanner from '../components/HeroBanner.astro';
+import { SITE, SOCIAL } from '../data/site';
 ---
-<BaseLayout title="关于 · tomsawyer@blog:~$">
-  <section class="about">
-    <Terminal title="tomsawyer@blog: ~/about">
-      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">whoami</span></div>
-      <div class="t-line t-out-accent">tomsawyer</div>
-      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">cat about.txt</span></div>
-      <div class="t-line t-out">一个忧郁 boy。</div>
-      <div class="t-line t-out">这个世界很复杂——我想逃离，但也想了解。</div>
-      <div class="t-line t-out">Because my dream is around the world!!!</div>
-      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">uname -a</span></div>
-      <div class="t-line t-out">myblog v0.1 · Astro · 纯静态 · 磷光绿与像素</div>
-      <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cursor"></span></div>
-    </Terminal>
+<BaseLayout title={`关于 · ${SITE.name}`} description={`关于 ${SITE.name} 与联系方式`}>
+  <HeroBanner
+    variant="compact"
+    eyebrow="About"
+    title="关于我"
+    subtitle="一个想逃离复杂世界，却又忍不住去了解它的少年"
+  />
 
-    <div class="about-section">
-      <SectionHead cmd="cat now.md" comment="现在在做" />
-      <Terminal title="tomsawyer@blog: ~/now">
-        <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">cat now.md</span></div>
-        <div class="t-line t-out">- 从零手写这个博客(Astro + 终端风设计系统)</div>
-        <div class="t-line t-out">- 记录思考和学习过程</div>
-        <div class="t-line t-out-accent"># 下一行留给你：正在做的第三件事</div>
-        <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cursor"></span></div>
-      </Terminal>
-    </div>
-
-    <div class="about-section">
-      <SectionHead cmd="./contact --info" comment="联系方式" />
-      <Terminal title="tomsawyer@blog: ~/contact">
-        <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cmd-text">cat contact.txt</span></div>
-        <div class="t-line t-out"><span class="contact-key">2830888132@qq.com</span></div>
-        <div class="t-line t-out"><span class="contact-key">https://github.com/TomSawyer-rgb</span></div>
-        <div class="t-line t-cmd"><span class="t-prompt">$</span><span class="t-cursor"></span></div>
-      </Terminal>
-    </div>
-
-    <div class="pixel-row">
-      {PIXEL_ITEMS.map((p) => (
-        <div class="pixel-item">
-          <PixelIcon name={p.icon} />
-          <span class="pixel-label">{p.label}</span>
+  <main class="about-main">
+    <section class="about-grid">
+      <div class="glass-card about-card">
+        <div class="avatar-row">
+          <div class="avatar-ring">
+            <img src={SITE.avatarDay} alt={SITE.name} class="av av-day" />
+            <img src={SITE.avatarNight} alt={SITE.name} class="av av-night" />
+          </div>
+          <div>
+            <h2>{SITE.name}</h2>
+            <p class="muted">{SITE.bio}</p>
+          </div>
         </div>
-      ))}
-    </div>
-  </section>
+
+        <p class="about-text">
+          你好，陌生人。欢迎来到我的小世界。这里用来记录我在嵌入式开发、Linux、AI 工具链折腾过程中的学习笔记，以及偶尔冒出来的生活感悟。
+        </p>
+        <p class="about-text">
+          {SITE.subtitle}希望每一次记录都能留下一点微光，哪怕很久以后回头看，也能记得当时的自己为什么出发。
+        </p>
+      </div>
+
+      <div class="glass-card about-card">
+        <h2 class="section-title">现在在做</h2>
+        <ul class="now-list">
+          <li>学习嵌入式南向开发（交叉编译、驱动与工具链配置）</li>
+          <li>用 AI 工具辅助日常编程、整理效率工作流</li>
+          <li>持续打磨这个日系暮樱与星夜风格的个人博客</li>
+          <li>保持好奇，记录学习与生活里的灵感碎片</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="glass-card contact-card">
+      <h2 class="section-title">找到我</h2>
+      <p class="muted section-sub">欢迎交流技术、互换友链，或者随便聊聊。</p>
+
+      <div class="contact-grid">
+        <div class="contact-list">
+          <a href={SOCIAL.github.url} target="_blank" rel="noopener noreferrer" class="contact-item">
+            <span class="c-badge github">GitHub</span>
+            <span class="c-val">{SOCIAL.github.handle}</span>
+            <span class="c-act">打开 ↗</span>
+          </a>
+
+          <a href={SOCIAL.x.url} target="_blank" rel="noopener noreferrer" class="contact-item">
+            <span class="c-badge x">X</span>
+            <span class="c-val">{SOCIAL.x.handle}</span>
+            <span class="c-act">打开 ↗</span>
+          </a>
+
+          <button type="button" class="contact-item" data-social-modal="gmail">
+            <span class="c-badge gmail">Gmail</span>
+            <span class="c-val">{SOCIAL.gmail.address}</span>
+            <span class="c-act">查看 / 复制</span>
+          </button>
+
+          <button type="button" class="contact-item" data-social-modal="qq">
+            <span class="c-badge qq">QQ</span>
+            <span class="c-val">{SOCIAL.qq.id}</span>
+            <span class="c-act">查看 / 复制</span>
+          </button>
+
+          <button type="button" class="contact-item" data-social-modal="wechat">
+            <span class="c-badge wechat">微信</span>
+            <span class="c-val">{SOCIAL.wechat.id}（{SOCIAL.wechat.nickname}）</span>
+            <span class="c-act">放大二维码</span>
+          </button>
+        </div>
+
+        <div class="wechat-box">
+          <img src={SOCIAL.wechat.qr} alt="微信二维码（揽月闲）" loading="lazy" />
+          <div class="wechat-meta">
+            <strong>{SOCIAL.wechat.nickname}</strong>
+            <span>微信号：{SOCIAL.wechat.id}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-card site-info">
+      <h2 class="section-title">关于本站</h2>
+      <p class="about-text">
+        基于 Astro 纯静态构建，采用暮樱紫阳花（白昼）与夜樱紫罗兰（深夜）双形态设计，支持实时色相调节、按钮圆心径向星夜光圈切换动画、樱花光尘与流萤流星粒子背景、以及文章目录与全站快捷搜索（<code>Ctrl+K</code>）。
+      </p>
+    </section>
+  </main>
 </BaseLayout>
 
 <style>
-  .about-section {
-    margin-top: 46px;
-  }
-  .contact-key {
-    display: inline-block;
-    min-width: 7ch;
-    color: var(--term-text);
-  }
-  .contact-muted {
-    color: var(--term-dim);
-  }
-  .pixel-row {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin: 46px 0 10px;
-  }
-  .pixel-item {
+  .about-main {
+    max-width: 960px;
+    margin: -18px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 6;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
+    gap: 24px;
   }
-  .pixel-label {
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+  }
+
+  .about-card,
+  .contact-card,
+  .site-info {
+    padding: 28px 30px;
+  }
+
+  .avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .avatar-ring {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--sakura), var(--accent));
+    flex-shrink: 0;
+  }
+
+  .av {
+    position: absolute;
+    inset: 3px;
+    width: calc(100% - 6px);
+    height: calc(100% - 6px);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--surface-solid);
+  }
+
+  .av-night { opacity: 0; }
+  :global(:root[data-theme='dark']) .av-day { opacity: 0; }
+  :global(:root[data-theme='dark']) .av-night { opacity: 1; }
+
+  .avatar-row h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .muted {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .section-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .section-sub {
+    margin: -4px 0 18px;
+  }
+
+  .about-text {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--text);
+  }
+
+  .about-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-text code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .now-list {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+
+  .now-list li::marker {
+    color: var(--sakura);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 224px;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    font-size: 13.5px;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+
+  .contact-item:hover {
+    transform: translateX(3px);
+    border-color: var(--accent-border);
+  }
+
+  .c-badge {
+    min-width: 58px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .c-badge.github { background: var(--accent-soft); color: var(--accent-strong); }
+  .c-badge.x      { background: var(--accent-soft); color: var(--ink); }
+  .c-badge.gmail  { background: var(--sakura-soft); color: #d64545; }
+  .c-badge.qq     { background: var(--cyan-soft); color: var(--cyan-ink); }
+  .c-badge.wechat { background: rgba(7, 193, 96, 0.14); color: #07a855; }
+
+  :global(:root[data-theme='dark']) .c-badge.gmail { color: #ff9e94; }
+  :global(:root[data-theme='dark']) .c-badge.wechat { color: #5ce69b; }
+
+  .c-val {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .c-act {
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .wechat-box {
+    padding: 12px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 24px rgba(35, 38, 58, 0.08);
+    text-align: center;
+  }
+
+  .wechat-box img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .wechat-meta {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #23263a;
+    font-size: 12px;
+  }
+
+  .wechat-meta span {
+    color: #6b708b;
     font-family: var(--font-mono);
     font-size: 11px;
-    color: var(--muted);
+  }
+
+  @media (max-width: 780px) {
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .wechat-box {
+      max-width: 240px;
+      margin: 0 auto;
+    }
+    .about-card,
+    .contact-card,
+    .site-info {
+      padding: 22px 20px;
+    }
   }
 </style>
